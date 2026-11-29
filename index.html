@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT51 Computer Architecture: Complete Review & Problem-Solving Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { -webkit-text-size-adjust: 100%; }
+        body { overflow-wrap: break-word; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-x { -webkit-overflow-scrolling: touch; }
+        @media (max-width: 640px) {
+            /* 16px minimum stops iOS Safari from zooming in when a field is focused */
+            input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+            /* Full review table becomes stacked cards instead of a squeezed 6-column grid */
+            .review-table { display: block; width: 100%; }
+            .review-table thead { display: none; }
+            .review-table tbody { display: block; }
+            .review-table tbody tr { display: block; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; }
+            .review-table tbody tr:last-child { border-bottom: 0; }
+            .review-table td { display: block; width: auto; padding: 0 !important; border: 0 !important; white-space: normal !important; }
+            .review-table td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                margin-top: 8px;
+                font-size: 10px;
+                line-height: 1.2;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: #64748b;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-between antialiased selection:bg-slate-200 selection:text-slate-900">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3 sm:pt-4">
+            <div class="flex items-center justify-between gap-3 pb-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm tracking-tight flex-shrink-0">
+                        IT51
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-sm sm:text-lg font-bold text-slate-900 leading-tight">
+                            <span class="sm:hidden">IT51 Study Hub</span>
+                            <span class="hidden sm:inline">IT51 Computer Architecture &mdash; All-in-One Study Hub</span>
+                        </h1>
+                        <p class="hidden sm:block text-xs text-slate-500 font-medium">
+                            Modified True or False (64 Items) &amp; Cache Memory Problem Solving
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Header Status Badge -->
+                <div id="header-status-area" class="flex items-center gap-2 flex-shrink-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2 bg-slate-100 px-2 sm:px-3 py-1.5 rounded-lg border border-slate-200">
+                        <span class="hidden sm:inline text-xs font-semibold text-slate-500 uppercase tracking-wider">Exam Score</span>
+                        <span id="live-score" class="font-mono text-sm font-bold text-slate-900">0 / 0</span>
+                        <span id="live-accuracy" class="font-mono text-xs font-semibold text-slate-500">(0%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primary Mode Tabs -->
+            <nav class="grid grid-cols-2 gap-2 -mb-px md:flex md:space-x-6 overflow-x-auto no-scrollbar" aria-label="Primary Tabs">
+                <button type="button" id="main-tab-exam" onclick="switchPrimaryMode('exam')"
+                    class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2">
+                    <svg class="hidden md:block w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="md:hidden leading-tight">Part 1: True or False</span>
+                    <span class="hidden md:inline">Part 1: Modified True or False (64 Items)</span>
+                </button>
+                <button type="button" id="main-tab-solver" onclick="switchPrimaryMode('solver')"
+                    class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2">
+                    <svg class="hidden md:block w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="md:hidden leading-tight">Part 2: Cache Solving</span>
+                    <span class="hidden md:inline">Part 2: Cache Memory Problem Solving</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- PART 1: MODIFIED TRUE OR FALSE EXAM (ALL 4 MODULES — 64 ITEMS)            -->
+    <!-- ========================================================================= -->
+    <main id="section-exam" class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+
+        <!-- Module Filter Pills & Action Controls Bar -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Module / Drill Set</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="shuffleCurrentExam()"
+                        class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Shuffle Questions</span>
+                    </button>
+                    <button type="button" onclick="retryCurrentExam()"
+                        class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800">
+                        Retry Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2 pb-1">
+                <button type="button" id="pill-ALL" onclick="selectExamFilter('ALL')"
+                    class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white border border-slate-900">
+                    All Modules (64)
+                </button>
+                <button type="button" id="pill-QUICK" onclick="selectExamFilter('QUICK')"
+                    class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+                    Quick Drill (15 Random)
+                </button>
+                <button type="button" id="pill-Instruction Set" onclick="selectExamFilter('Instruction Set')"
+                    class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+                    Instruction Set (16)
+                </button>
+                <button type="button" id="pill-CPU Pipelining" onclick="selectExamFilter('CPU Pipelining')"
+                    class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+                    CPU Pipelining (16)
+                </button>
+                <button type="button" id="pill-Memory" onclick="selectExamFilter('Memory')"
+                    class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+                    Memory (16)
+                </button>
+                <button type="button" id="pill-Cache Memory" onclick="selectExamFilter('Cache Memory')"
+                    class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+                    Cache Memory (16)
+                </button>
+            </div>
+        </div>
+
+        <!-- ACTIVE QUIZ CARD -->
+        <div id="quiz-container" class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+
+            <!-- Progress Header -->
+            <div class="bg-slate-50 px-5 sm:px-6 py-3.5 border-b border-slate-200">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span id="question-counter" class="text-xs font-bold uppercase tracking-wider text-slate-800">
+                            Question 1 of 64
+                        </span>
+                        <span id="module-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">
+                            Instruction Set
+                        </span>
+                    </div>
+                    <span id="slide-reference" class="font-mono text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">
+                        Slide 2
+                    </span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-slate-900 h-1.5 rounded-full transition-all duration-200" style="width: 1.56%"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Body -->
+            <div class="p-5 sm:p-8">
+
+                <!-- Exact Rule Banner -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 mb-6">
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <span class="font-bold text-slate-900">Rule:</span> If the highlighted statement is <span class="font-bold text-slate-900">TRUE</span>, type <span class="font-mono font-bold text-slate-900">TRUE</span>. If it is <span class="font-bold text-slate-900">FALSE</span>, type the exact replacement word or phrase to make the statement true.
+                    </p>
+                </div>
+
+                <!-- Statement Card -->
+                <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 mb-6">
+                    <p id="question-text" class="text-base sm:text-xl font-medium text-slate-900 leading-relaxed">
+                        <!-- Injected via JS -->
+                    </p>
+                </div>
+
+                <!-- Single Text Input Field -->
+                <div class="mb-6">
+                    <label for="answer-input" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">
+                        Your Answer (type <span class="font-mono font-bold text-slate-900">TRUE</span> or replace <span id="target-phrase-label" class="font-bold text-amber-900 bg-amber-100 px-1.5 py-0.5 rounded border border-amber-300">highlighted text</span>):
+                    </label>
+                    <input type="text" id="answer-input" autocomplete="off" spellcheck="false"
+                        placeholder="Type TRUE or the exact replacement word/phrase..."
+                        class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-slate-900 font-semibold text-base placeholder:text-slate-400 placeholder:font-normal outline-none">
+                    <p id="validation-error" class="hidden text-xs font-semibold text-rose-600 mt-2">
+                        Please enter TRUE or a replacement word/phrase before checking your answer.
+                    </p>
+                </div>
+
+                <!-- Immediate Grading Feedback Card -->
+                <div id="feedback-box" class="hidden rounded-lg p-4 sm:p-5 mb-6 border">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="mt-0.5 flex-shrink-0"></div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span id="feedback-badge" class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide"></span>
+                                <span id="feedback-slide-tag" class="font-mono text-xs font-semibold text-slate-600"></span>
+                            </div>
+                            <div id="feedback-comparison" class="text-sm space-y-1 mb-2.5"></div>
+                            <div id="feedback-corrected-sentence" class="hidden text-sm bg-white border border-rose-200 rounded-lg p-3 mb-2.5 text-slate-900 leading-relaxed"></div>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="finishExamEarly()"
+                        class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100">
+                        Finish &amp; View Summary
+                    </button>
+
+                    <div>
+                        <button type="button" id="btn-submit" onclick="submitExamAnswer()"
+                            class="px-5 py-2.5 rounded-lg bg-slate-900 text-white font-semibold text-sm sm:text-base hover:bg-slate-800">
+                            Check Answer
+                        </button>
+
+                        <button type="button" id="btn-next" onclick="nextExamQuestion()"
+                            class="hidden px-5 py-2.5 rounded-lg bg-slate-900 text-white font-semibold text-sm sm:text-base hover:bg-slate-800 inline-flex items-center gap-2">
+                            <span id="btn-next-text">Next Question</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- END-OF-QUIZ SUMMARY SCREEN -->
+        <div id="summary-container" class="hidden bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div class="p-6 sm:p-8 text-center border-b border-slate-200 bg-slate-50">
+                <div id="score-badge-box" class="inline-flex flex-col items-center justify-center px-6 py-4 rounded-xl bg-slate-900 text-white mb-4">
+                    <span id="final-score-fraction" class="font-mono text-3xl font-extrabold leading-none">0 / 0</span>
+                    <span id="final-score-percentage" class="text-xs font-semibold uppercase tracking-wider opacity-80 mt-1.5">0% Score</span>
+                </div>
+                <h2 id="summary-heading" class="text-2xl font-bold text-slate-900 mb-1.5">Quiz Complete</h2>
+                <p id="summary-subheading" class="text-sm text-slate-600 max-w-lg mx-auto">
+                    Review your per-module mastery progress and full answer key below.
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                <!-- Per-Module Mastery Progress Bars -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3.5">Per-Module Mastery Progress</h3>
+                    <div id="module-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Summary Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-200">
+                    <button type="button" id="btn-retry-missed" onclick="retryMissedOnly()"
+                        class="hidden flex-1 px-5 py-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm sm:text-base">
+                        Retry Missed Only
+                    </button>
+                    <button type="button" onclick="retryCurrentExam()"
+                        class="flex-1 px-5 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base">
+                        Retry Quiz
+                    </button>
+                    <button type="button" onclick="selectExamFilter('ALL')"
+                        class="flex-1 px-5 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm sm:text-base">
+                        Load All 64 Items
+                    </button>
+                </div>
+
+                <!-- Full Review Table of All Answered Items -->
+                <div>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Full Review Table of Answered Items</h3>
+                        <span id="review-count-label" class="text-xs font-mono text-slate-500"></span>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                        <table class="review-table w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-700 uppercase text-xs font-bold">
+                                    <th class="py-3 px-3.5">#</th>
+                                    <th class="py-3 px-3.5">Module &amp; Slide</th>
+                                    <th class="py-3 px-3.5">Statement</th>
+                                    <th class="py-3 px-3.5">Your Answer</th>
+                                    <th class="py-3 px-3.5">Expected Answer</th>
+                                    <th class="py-3 px-3.5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="review-table-body" class="divide-y divide-slate-200 bg-white">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- PART 2: CACHE MEMORY PROBLEM SOLVING (INTERACTIVE TRAINER & SIMULATOR)    -->
+    <!-- ========================================================================= -->
+    <main id="section-solver" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Sub-Tab Navigation for Part 2 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-2 w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap gap-1.5">
+            <button type="button" id="subtab-2a" onclick="switchSolverSubTab('2a')"
+                class="w-full sm:w-auto text-center whitespace-normal px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white">
+                Sub-tab 2A: Average Access Time &amp; Hit Ratio (Slides 2&ndash;4)
+            </button>
+            <button type="button" id="subtab-2b" onclick="switchSolverSubTab('2b')"
+                class="w-full sm:w-auto text-center whitespace-normal px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+                Sub-tab 2B: Page / Block Replacement Grid (Slides 12&ndash;26)
+            </button>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- SUB-TAB 2A: AVERAGE ACCESS TIME & HIT RATIO (SLIDES 2-4)              -->
+        <!-- ===================================================================== -->
+        <section id="panel-2a" class="space-y-6">
+
+            <!-- Formula Reference Header -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
+                <div class="mb-4">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Average Access Time &amp; Hit Ratio (Slides 2&ndash;4)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Practice solving randomized exam word problems or verify custom parameters using both lecture formulas.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Form 1: Access Counts (Slide 2)</span>
+                            <span class="text-xs font-mono text-slate-500">n, x, t_c, t_m</span>
+                        </div>
+                        <p class="font-mono text-sm sm:text-base font-bold text-slate-900 bg-white px-3 py-2 rounded border border-slate-200 my-2">
+                            t<sub>a</sub> = (n &middot; t<sub>c</sub> + x &middot; t<sub>m</sub>) / n
+                        </p>
+                        <p class="text-xs text-slate-600">
+                            <strong>n</strong> = total references &bull; <strong>x</strong> = misses (not found in cache) &bull; <strong>h</strong> = (n &minus; x) / n
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Form 2: Hit Ratio (Slides 3&ndash;4)</span>
+                            <span class="text-xs font-mono text-slate-500">h, (1&minus;h), t_c, t_m</span>
+                        </div>
+                        <p class="font-mono text-sm sm:text-base font-bold text-slate-900 bg-white px-3 py-2 rounded border border-slate-200 my-2">
+                            t<sub>a</sub> = t<sub>c</sub> + (1 &minus; h) &middot; t<sub>m</sub>
+                        </p>
+                        <p class="text-xs text-slate-600">
+                            <strong>h</strong> = hit ratio &bull; <strong>(1 &minus; h)</strong> = miss ratio &bull; <strong>t<sub>c</sub></strong> = cache time &bull; <strong>t<sub>m</sub></strong> = memory time
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. INTERACTIVE PRACTICE PROBLEM GENERATOR -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">1. Interactive Practice Problem Generator</h3>
+                            <span id="prob-form-badge" class="px-2 py-0.5 rounded text-xs font-bold bg-slate-900 text-white">Form 1</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Solve the generated word problem below. Tolerance is &plusmn;0.01.</p>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <span id="prob-score-pill" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                            Solved: 0 / 0
+                        </span>
+                        <button type="button" onclick="generateAccessProblem()"
+                            class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            <span>New Random Problem</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Problem Statement Box -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Word Problem</p>
+                    <p id="access-problem-text" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed"></p>
+                    <div id="access-given-chips" class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-200"></div>
+                </div>
+
+                <!-- Student Input Fields -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="ans-hit-ratio" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Hit Ratio (<span class="font-mono">h</span>) <span class="text-slate-400 font-normal">(e.g., 0.85 or 85%)</span>
+                        </label>
+                        <input type="text" id="ans-hit-ratio" placeholder="0.85"
+                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 focus:border-slate-900 outline-none">
+                        <p id="feedback-h" class="text-xs font-semibold mt-1.5 hidden"></p>
+                    </div>
+
+                    <div>
+                        <label for="ans-miss-ratio" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Miss Ratio (<span class="font-mono">1 &minus; h</span>) <span class="text-slate-400 font-normal">(e.g., 0.15 or 15%)</span>
+                        </label>
+                        <input type="text" id="ans-miss-ratio" placeholder="0.15"
+                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 focus:border-slate-900 outline-none">
+                        <p id="feedback-m" class="text-xs font-semibold mt-1.5 hidden"></p>
+                    </div>
+
+                    <div>
+                        <label for="ans-avg-time" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Average Access Time (<span class="font-mono">t<sub>a</sub></span> in ns)
+                        </label>
+                        <input type="text" id="ans-avg-time" placeholder="20.0"
+                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 focus:border-slate-900 outline-none">
+                        <p id="feedback-ta" class="text-xs font-semibold mt-1.5 hidden"></p>
+                    </div>
+                </div>
+                <p id="access-input-warning" class="hidden text-xs font-semibold text-rose-600">
+                    Please enter values for Hit Ratio, Miss Ratio, and Average Access Time before grading.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="checkAccessProblem()"
+                        class="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">
+                        Check Solution
+                    </button>
+                    <button type="button" onclick="revealAccessSolution()"
+                        class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                        Show Step-by-Step Breakdown
+                    </button>
+                </div>
+
+                <!-- Worked Solution Breakdown -->
+                <div id="access-solution-box" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800">Step-by-Step Worked Solution</h4>
+                        <span id="access-result-tag" class="text-xs font-bold px-2.5 py-0.5 rounded"></span>
+                    </div>
+                    <div id="access-solution-steps" class="font-mono text-xs sm:text-sm text-slate-800 space-y-1.5 leading-relaxed"></div>
+                </div>
+            </div>
+
+            <!-- 2. CUSTOM FORMULA CALCULATOR -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">2. Custom Formula Calculator</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Switch between Mode A (access counts) and Mode B (hit ratio) for instant step-by-step substitution.</p>
+                    </div>
+
+                    <div class="grid w-full grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1 border border-slate-200 self-start sm:inline-flex sm:w-auto">
+                        <button type="button" id="calc-mode-a" onclick="setCalcMode('A')"
+                            class="min-w-0 px-2 sm:px-3 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 border border-slate-200 whitespace-normal leading-tight">
+                            Mode A: Given n, x, t_c, t_m
+                        </button>
+                        <button type="button" id="calc-mode-b" onclick="setCalcMode('B')"
+                            class="min-w-0 px-2 sm:px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 whitespace-normal leading-tight">
+                            Mode B: Given h, t_c, t_m
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cache Access Time (t<sub>c</sub>, ns)</label>
+                        <input type="number" step="any" id="calc-tc" value="5" oninput="runCustomCalc()"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold focus:border-slate-900 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Memory Access Time (t<sub>m</sub>, ns)</label>
+                        <input type="number" step="any" id="calc-tm" value="100" oninput="runCustomCalc()"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold focus:border-slate-900 outline-none">
+                    </div>
+                    <div id="calc-group-n">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Total References (n)</label>
+                        <input type="number" step="1" min="1" id="calc-n" value="100" oninput="runCustomCalc()"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold focus:border-slate-900 outline-none">
+                    </div>
+                    <div id="calc-group-x">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cache Misses (x)</label>
+                        <input type="number" step="1" min="0" id="calc-x" value="15" oninput="runCustomCalc()"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold focus:border-slate-900 outline-none">
+                    </div>
+                    <div id="calc-group-h" class="hidden sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Hit Ratio (h) &mdash; Decimal (0.85) or Percentage (85)</label>
+                        <input type="number" step="any" id="calc-h" value="0.85" oninput="runCustomCalc()"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold focus:border-slate-900 outline-none">
+                    </div>
+                </div>
+
+                <!-- Output Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <span class="text-xs font-semibold text-slate-500 uppercase">Hit Ratio (h)</span>
+                        <p id="calc-out-h" class="font-mono text-lg sm:text-xl font-bold text-slate-900 mt-1">0.8500 (85.00%)</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <span class="text-xs font-semibold text-slate-500 uppercase">Miss Ratio (1 &minus; h)</span>
+                        <p id="calc-out-m" class="font-mono text-lg sm:text-xl font-bold text-slate-900 mt-1">0.1500 (15.00%)</p>
+                    </div>
+                    <div class="bg-slate-900 text-white rounded-lg p-4">
+                        <span class="text-xs font-semibold text-slate-300 uppercase">Average Access Time (t<sub>a</sub>)</span>
+                        <p id="calc-out-ta" class="font-mono text-lg sm:text-xl font-bold mt-1">20.00 ns</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Substitution Steps</p>
+                    <div id="calc-steps" class="font-mono text-xs sm:text-sm text-slate-800 space-y-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SUB-TAB 2B: PAGE / BLOCK REPLACEMENT GRID (SLIDES 12-26)              -->
+        <!-- ===================================================================== -->
+        <section id="panel-2b" class="hidden space-y-6">
+
+            <!-- Controls & Lecture Presets Card -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Page / Block Replacement Grid (Slides 12&ndash;26)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Practice solving replacement tables manually or inspect step-by-step execution traces.</p>
+                    </div>
+
+                    <!-- Interactive Mode Toggle -->
+                    <div class="grid w-full grid-cols-1 gap-1 rounded-lg bg-slate-100 p-1 border border-slate-200 self-start sm:inline-flex sm:w-auto">
+                        <button type="button" id="btn-rep-practice" onclick="switchReplacementMode('practice')"
+                            class="w-full sm:w-auto px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-bold bg-white text-slate-900 border border-slate-200 whitespace-normal leading-tight">
+                            Solve-Yourself Practice Mode
+                        </button>
+                        <button type="button" id="btn-rep-trace" onclick="switchReplacementMode('trace')"
+                            class="w-full sm:w-auto px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-normal leading-tight">
+                            Step-by-Step Solution &amp; Trace Mode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- One-Click Lecture Presets -->
+                <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">One-Click Lecture Presets</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="applyReplacementPreset('slide16')"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
+                            Slide 16 FIFO Example (7,0,1,2,0,3,0,4,2 &mdash; 3 frames)
+                        </button>
+                        <button type="button" onclick="applyReplacementPreset('slide17a')"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
+                            Slide 17 FIFO Example #2 (1,2,3,4,1,2,5,1,2,3,4,5 &mdash; 3 frames)
+                        </button>
+                        <button type="button" onclick="applyReplacementPreset('slide17b')"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
+                            Slide 17 FIFO Example #2 (same string &mdash; 4 frames, Belady's anomaly)
+                        </button>
+                        <button type="button" onclick="applyReplacementPreset('slide20')"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
+                            Slide 20 Optimal Example (7,0,1,2,0,3,0,4,2 &mdash; 3 frames)
+                        </button>
+                        <button type="button" onclick="applyReplacementPreset('slide22')"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
+                            Slide 22 LRU Example (7,0,1,2,0,3,0,4,0,3,0,2 &mdash; 3 frames)
+                        </button>
+                        <button type="button" onclick="applyReplacementPreset('slide24')"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
+                            Slide 24 LFU Example (7,0,1,2,0,3,0,4,0,3,0,2 &mdash; 3 frames)
+                        </button>
+                        <button type="button" onclick="toggleAddressConverter()"
+                            class="px-3 py-1.5 rounded-lg border border-slate-900 bg-white hover:bg-slate-50 text-xs font-bold text-slate-900">
+                            Slide 12 Address-to-String Converter (0110, 0432, 0101, 0612...)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 12 Address-to-String Converter Drawer -->
+                <div id="address-converter-drawer" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Slide 12: CPU Address-to-Reference String Converter</span>
+                        <span class="font-mono text-xs text-slate-500">Page # = &lfloor;Address / Locations per Page&rfloor;</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">CPU Requested Addresses</label>
+                            <input type="text" id="addr-input" value="0110, 0432, 0101, 0612, 0102, 0103, 0101, 0611, 0102, 0103, 0302, 0104"
+                                oninput="updateAddressPreview()"
+                                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs font-medium outline-none focus:border-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Locations / Page</label>
+                            <input type="number" id="addr-page-size" value="100" min="1"
+                                oninput="updateAddressPreview()"
+                                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs font-semibold outline-none focus:border-slate-900">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <p id="addr-preview" class="font-mono text-xs text-slate-700">
+                            Reduced Reference String: <strong class="text-slate-900">1, 4, 1, 6, 1, 6, 1, 3, 1</strong>
+                        </p>
+                        <button type="button" onclick="applyConvertedAddresses()"
+                            class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                            Load into Grid
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Algorithm, Frames (2 to 6), and Reference String Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                    <div class="sm:col-span-4">
+                        <label for="rep-algo" class="block text-xs font-semibold text-slate-700 mb-1.5">Select Algorithm</label>
+                        <select id="rep-algo" onchange="rebuildReplacementSession()"
+                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-slate-900 outline-none">
+                            <option value="FIFO">FIFO (First-In First-Out &bull; Slide 15)</option>
+                            <option value="OPT">Optimal (OPT &bull; Slide 19)</option>
+                            <option value="LRU">LRU (Least Recently Used &bull; Slide 21)</option>
+                            <option value="LFU">LFU (Least Frequently Used + FIFO tie &bull; Slide 23)</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="rep-frames" class="block text-xs font-semibold text-slate-700 mb-1.5">Page Frames</label>
+                        <select id="rep-frames" onchange="rebuildReplacementSession()"
+                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white font-mono text-sm font-semibold text-slate-900 focus:border-slate-900 outline-none">
+                            <option value="2">2 Frames</option>
+                            <option value="3" selected>3 Frames</option>
+                            <option value="4">4 Frames</option>
+                            <option value="5">5 Frames</option>
+                            <option value="6">6 Frames</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-6">
+                        <label for="rep-ref-string" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Reference String <span class="text-slate-400 font-normal">(comma or space separated)</span>
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="rep-ref-string" value="7, 0, 1, 2, 0, 3, 0, 4, 2"
+                                class="w-full min-w-0 px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 focus:border-slate-900 outline-none">
+                            <button type="button" onclick="rebuildReplacementSession()"
+                                class="px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 whitespace-nowrap">
+                                Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <p id="rep-error-msg" class="hidden text-xs font-semibold text-rose-600"></p>
+            </div>
+
+            <!-- Algorithm Rule Banner -->
+            <div class="bg-white rounded-xl border border-slate-200 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <p id="algo-rule-summary" class="text-xs sm:text-sm text-slate-700"></p>
+                <span class="text-xs font-mono font-semibold text-slate-500 whitespace-nowrap">* = Page Fault &bull; &#10003; = Hit</span>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- MODE 1: SOLVE-YOURSELF PRACTICE MODE                              -->
+            <!-- ================================================================= -->
+            <div id="rep-practice-view" class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Solve-Yourself Practice Mode</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Click each column's status cell to toggle <strong class="text-slate-800">Hit (&#10003;)</strong> vs. <strong class="text-slate-800">Fault (*)</strong>, enter the resident page numbers in the frame slots, then click <strong>Grade My Grid</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="clearPracticeGrid()"
+                            class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                            Clear Grid
+                        </button>
+                        <button type="button" onclick="gradePracticeGrid()"
+                            class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+                            Grade My Grid
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Practice Table -->
+                <p class="flex items-center gap-1 text-[11px] font-medium text-slate-500 lg:hidden">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-4 5 4 5m8-10l4 5-4 5"></path>
+                    </svg>
+                    Swipe the table sideways to see every reference column.
+                </p>
+                <div class="overflow-x-auto scroll-x border border-slate-200 rounded-lg">
+                    <table id="practice-grid-table" class="w-full border-collapse text-center font-mono text-sm">
+                        <!-- Built via JS -->
+                    </table>
+                </div>
+
+                <!-- Practice Grading Summary -->
+                <div id="practice-result-banner" class="hidden rounded-lg border p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="practice-grade-badge" class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide"></span>
+                            <span id="practice-grade-text" class="text-sm font-bold text-slate-900"></span>
+                        </div>
+                        <button type="button" onclick="switchReplacementMode('trace')"
+                            class="text-xs font-bold text-slate-900 underline hover:text-slate-700 self-start sm:self-auto">
+                            View Step-by-Step Solution &amp; Trace &rarr;
+                        </button>
+                    </div>
+                    <div id="practice-metrics-row" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- MODE 2: STEP-BY-STEP SOLUTION & TRACE MODE                        -->
+            <!-- ================================================================= -->
+            <div id="rep-trace-view" class="hidden bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Step-by-Step Solution &amp; Trace Mode</h3>
+                        <p id="vis-step-counter" class="text-xs text-slate-500 mt-0.5">Step 1 of 13</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="visReset()"
+                            class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                            Reset
+                        </button>
+                        <button type="button" onclick="visPrev()"
+                            class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                            &larr; Prev
+                        </button>
+                        <button type="button" onclick="visNext()"
+                            class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+                            Next Step &rarr;
+                        </button>
+                        <button type="button" onclick="visSolveAll()"
+                            class="px-3.5 py-2 rounded-lg border border-slate-900 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-900">
+                            Show Full Solution
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Trace Grid Table -->
+                <p class="flex items-center gap-1 text-[11px] font-medium text-slate-500 lg:hidden">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-4 5 4 5m8-10l4 5-4 5"></path>
+                    </svg>
+                    Swipe the table sideways to follow every step.
+                </p>
+                <div class="overflow-x-auto scroll-x border border-slate-200 rounded-lg">
+                    <table id="visualizer-grid-table" class="w-full border-collapse text-center font-mono text-sm">
+                        <!-- Built via JS -->
+                    </table>
+                </div>
+                <p class="text-[11px] font-medium text-slate-500">
+                    Laid out like the lecture slides: the top frame holds the newest page (most recently used for LRU), and a
+                    crossed-out page below the column is the evicted victim.
+                </p>
+                <p id="vis-lfu-legend" class="hidden text-[11px] font-medium text-slate-500">
+                    LFU cell format: the big number is the resident <span class="font-mono font-semibold text-slate-700">page</span>,
+                    the small subscript is its <span class="font-mono font-semibold text-slate-700">reference count</span>
+                    (e.g. <span class="font-mono font-semibold text-slate-700">3<sub class="ml-0.5 text-[11px] font-semibold text-slate-600" style="line-height:0">2</sub></span>
+                    = page 3 used 2 times). The lowest count is evicted; ties go to the oldest resident page.
+                </p>
+
+                <!-- Step Reasoning Callout -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Step Execution Explanation</span>
+                    <p id="vis-reasoning-text" class="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed"></p>
+                </div>
+
+                <!-- Summary Badges: Total References, Page Faults (*), Cache Hits, Hit Ratio (%), Miss Ratio (%) -->
+                <div id="vis-metrics-row" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-8">
+        IT51 Computer Architecture &bull; Complete Review &amp; Problem-Solving Hub
+    </footer>
+
+    <script>
+        // =========================================================================
+        // PRIMARY TAB NAVIGATION (PART 1 EXAM VS. PART 2 CACHE SOLVER)
+        // =========================================================================
+        function switchPrimaryMode(mode) {
+            const tabExam = document.getElementById('main-tab-exam');
+            const tabSolver = document.getElementById('main-tab-solver');
+            const secExam = document.getElementById('section-exam');
+            const secSolver = document.getElementById('section-solver');
+            const statusArea = document.getElementById('header-status-area');
+
+            if (mode === 'exam') {
+                tabExam.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2";
+                tabSolver.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
+                secExam.classList.remove('hidden');
+                secSolver.classList.add('hidden');
+                statusArea.classList.remove('hidden');
+            } else {
+                tabSolver.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2";
+                tabExam.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
+                secSolver.classList.remove('hidden');
+                secExam.classList.add('hidden');
+                statusArea.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // PART 1: EXACT 64-QUESTION BANK (16 PER MODULE)
+        // =========================================================================
+        const masterQuestionBank = [
+            // MODULE 1: INSTRUCTION SET (16 items)
+            {
+                id: 1,
+                module: "Instruction Set",
+                slide: "Slide 2",
+                beforeText: "In the levels of representation, a ",
+                boldText: "Compiler",
+                afterText: " translates a High-Level Language program into an Assembly Language program.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 2: A Compiler translates High-Level Language code into Assembly Language, while an Assembler translates Assembly Language into Machine Language."
+            },
+            {
+                id: 2,
+                module: "Instruction Set",
+                slide: "Slide 2",
+                beforeText: "An ",
+                boldText: "Assembler",
+                afterText: " translates a High-Level Language program directly into Assembly Language.",
+                isTrue: false,
+                answer: "Compiler",
+                accepted: ["compiler", "a compiler"],
+                explanation: "Slide 2: The Compiler translates High-Level Language to Assembly Language; the Assembler translates Assembly Language to Machine Language."
+            },
+            {
+                id: 3,
+                module: "Instruction Set",
+                slide: "Slide 2",
+                beforeText: "Machine Interpretation translates Machine Language programs into ",
+                boldText: "Control Signal Specification",
+                afterText: ".",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 2: At the lowest level, Machine Interpretation generates the Control Signal Specification for hardware execution."
+            },
+            {
+                id: 4,
+                module: "Instruction Set",
+                slide: "Slide 3",
+                beforeText: "In instruction set design, ",
+                boldText: "hardware",
+                afterText: " is much easier to change compared to software.",
+                isTrue: false,
+                answer: "software",
+                accepted: ["software"],
+                explanation: "Slide 3: Software is much easier to change than hardware, with the Instruction Set serving as the interface between them."
+            },
+            {
+                id: 5,
+                module: "Instruction Set",
+                slide: "Slide 4",
+                beforeText: "The ",
+                boldText: "Instruction Set",
+                afterText: " is the set of machine-level instructions for a particular type of computer or hardware.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 4: By definition, an Instruction Set is the complete set of machine-level instructions supported by a specific processor architecture."
+            },
+            {
+                id: 6,
+                module: "Instruction Set",
+                slide: "Slide 6",
+                beforeText: "In the standard instruction cycle, ",
+                boldText: "operand fetch",
+                afterText: " is the very first step performed to obtain the instruction from program storage.",
+                isTrue: false,
+                answer: "instruction fetch",
+                accepted: ["instruction fetch", "fetch"],
+                explanation: "Slide 6: Instruction Fetch is the first step (obtaining the instruction from program storage); Operand Fetch is the third step after Instruction Decode."
+            },
+            {
+                id: 7,
+                module: "Instruction Set",
+                slide: "Slide 6",
+                beforeText: "The ",
+                boldText: "Instruction Decode",
+                afterText: " step determines the required actions and the instruction size.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 6: Instruction Decode analyzes the fetched instruction to determine required actions and instruction size."
+            },
+            {
+                id: 8,
+                module: "Instruction Set",
+                slide: "Slide 7",
+                beforeText: "Memory informs the CPU that it has completed its read or write request through a ",
+                boldText: "cache miss",
+                afterText: " signal during handshaking.",
+                isTrue: false,
+                answer: "Memory Function Complete (MFC)",
+                accepted: ["memory function complete", "mfc", "memory function complete (mfc)", "mfc signal"],
+                explanation: "Slide 7: During CPU-Memory handshaking, memory sends the Memory Function Complete (MFC) signal to synchronize with the CPU."
+            },
+            {
+                id: 9,
+                module: "Instruction Set",
+                slide: "Slides 9–10",
+                beforeText: "",
+                boldText: "Hardwired control",
+                afterText: " is a pure hardware mode of control that is fast and permanent, but involves complex circuit design and is costly to modify.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slides 9–10: Hardwired control executes directly via hardware circuits—making it fast, permanent, and costly to modify."
+            },
+            {
+                id: 10,
+                module: "Instruction Set",
+                slide: "Slide 10 & 21",
+                beforeText: "Hardwired control is easy to implement in a ",
+                boldText: "large",
+                afterText: " instruction set.",
+                isTrue: false,
+                answer: "small",
+                accepted: ["small", "reduced", "simple"],
+                explanation: "Slide 10 & 21: Hardwired control is difficult to implement in a large instruction set (like CISC) and much easier to adopt in a smaller/simpler RISC instruction set."
+            },
+            {
+                id: 11,
+                module: "Instruction Set",
+                slide: "Slide 11",
+                beforeText: "In microprogrammed control, the complete set of microinstructions for each instruction is stored in a ",
+                boldText: "RAM",
+                afterText: " called the control store.",
+                isTrue: false,
+                answer: "ROM",
+                accepted: ["rom", "read-only memory", "read only memory"],
+                explanation: "Slide 11: The control store in a microprogrammed control unit is implemented using Read-Only Memory (ROM)."
+            },
+            {
+                id: 12,
+                module: "Instruction Set",
+                slide: "Slide 12",
+                beforeText: "Decoding in microprogrammed control involves obtaining the starting address in the control store of the first ",
+                boldText: "control word",
+                afterText: " (or microinstruction).",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 12: The Instruction Register feeds address select logic to locate the starting address of the first control word in microprogram memory."
+            },
+            {
+                id: 13,
+                module: "Instruction Set",
+                slide: "Slide 13",
+                beforeText: "Microprogrammed control units are generally ",
+                boldText: "faster",
+                afterText: " than hardwired control units.",
+                isTrue: false,
+                answer: "slower",
+                accepted: ["slower", "slow"],
+                explanation: "Slide 13: Microprogrammed control is flexible and cheaper for complex instructions, but slower than pure hardwired control."
+            },
+            {
+                id: 14,
+                module: "Instruction Set",
+                slide: "Slide 14",
+                beforeText: "Microprogrammed control units saw widespread use after being introduced by ",
+                boldText: "IBM",
+                afterText: " in 1964.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 14: IBM introduced microprogrammed control units in 1964, popularizing them due to lower cost and ease of modifying instructions."
+            },
+            {
+                id: 15,
+                module: "Instruction Set",
+                slide: "Slide 18",
+                beforeText: "According to the ",
+                boldText: "80/20 rule",
+                afterText: " in CISC analysis, 80% of the instructions executed use only 20% of the instruction set.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 18: Empirical studies of CISC machines showed that 80% of executed instructions come from just 20% of the instruction set."
+            },
+            {
+                id: 16,
+                module: "Instruction Set",
+                slide: "Slides 20–22",
+                beforeText: "",
+                boldText: "CISC",
+                afterText: " architectures feature fewer instructions, more CPU registers, and simpler addressing modes to make hardwired control easier to adopt.",
+                isTrue: false,
+                answer: "RISC",
+                accepted: ["risc", "reduced instruction set computers", "reduced instruction set computer"],
+                explanation: "Slides 20–22: Reduced Instruction Set Computers (RISC) use fewer instructions, more CPU registers, and simpler addressing modes."
+            },
+
+            // MODULE 2: CPU PIPELINING (16 items)
+            {
+                id: 17,
+                module: "CPU Pipelining",
+                slide: "Slides 3–4",
+                beforeText: "In the laundry analogy, sequential laundry takes ",
+                boldText: "8 hours",
+                afterText: " for 4 loads, whereas pipelined laundry completes 4 loads in 3.5 hours.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slides 3–4: Sequential execution of four 2-hour loads takes 8 hours; overlapping stages via pipelining cuts total time to 3.5 hours."
+            },
+            {
+                id: 18,
+                module: "CPU Pipelining",
+                slide: "Slides 6 & 10",
+                beforeText: "Pipelining improves the ",
+                boldText: "latency",
+                afterText: " of a single instruction rather than the throughput of the entire workload.",
+                isTrue: false,
+                answer: "throughput",
+                accepted: ["throughput"],
+                explanation: "Slides 6 & 10: Pipelining does not reduce the latency (time per instruction) of a single task; it increases overall instruction throughput."
+            },
+            {
+                id: 19,
+                module: "CPU Pipelining",
+                slide: "Slide 6",
+                beforeText: "Under ideal conditions, the potential speedup of a pipeline equals the ",
+                boldText: "number of pipe stages",
+                afterText: ".",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 6: Ideal potential speedup is equal to the number of pipeline stages (N)."
+            },
+            {
+                id: 20,
+                module: "CPU Pipelining",
+                slide: "Slide 7",
+                beforeText: "The overall rate of a pipeline is limited by the ",
+                boldText: "fastest",
+                afterText: " pipeline stage.",
+                isTrue: false,
+                answer: "slowest",
+                accepted: ["slowest"],
+                explanation: "Slide 7: Because all stages advance together on the clock cycle, the slowest stage dictates the clock period and limits the pipeline rate."
+            },
+            {
+                id: 21,
+                module: "CPU Pipelining",
+                slide: "Slide 8",
+                beforeText: "In the 5-stage instruction cycle recap (F-D-O-E-S), ",
+                boldText: "O",
+                afterText: " stands for Operand Fetch.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 8: The five stages shown are Fetch (F), Decode (D), Operand Fetch (O), Execute (E), and Result Store (S)."
+            },
+            {
+                id: 22,
+                module: "CPU Pipelining",
+                slide: "Slide 10",
+                beforeText: "The ",
+                boldText: "depth",
+                afterText: " of a pipeline is the number of instructions it can overlap simultaneously.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 10: Pipeline depth refers to the number of stages / overlapped instructions in flight."
+            },
+            {
+                id: 23,
+                module: "CPU Pipelining",
+                slide: "Slide 12",
+                beforeText: "To support pipelining hardware requirements, an extra ",
+                boldText: "incrementer",
+                afterText: " is used to update the PC more often instead of relying on the ALU.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 12: Pipelined datapaths add a dedicated PC incrementer so the ALU is free for execution stages."
+            },
+            {
+                id: 24,
+                module: "CPU Pipelining",
+                slide: "Slide 14",
+                beforeText: "",
+                boldText: "Data hazards",
+                afterText: " occur when two instructions attempt to use the same hardware resource at the exact same clock cycle.",
+                isTrue: false,
+                answer: "Structural hazards",
+                accepted: ["structural hazards", "structural hazard", "structural"],
+                explanation: "Slide 14: Structural hazards arise from hardware resource conflicts (e.g., single memory used for both instruction fetch and data access)."
+            },
+            {
+                id: 25,
+                module: "CPU Pipelining",
+                slide: "Slide 15",
+                beforeText: "In a pipelined datapath, each functional unit can only be used ",
+                boldText: "once",
+                afterText: " per instruction and at the same stage for all instructions.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 15: To avoid structural conflicts, each functional unit must be used at most once per instruction and in a consistent stage."
+            },
+            {
+                id: 26,
+                module: "CPU Pipelining",
+                slide: "Slides 18–19",
+                beforeText: "Inserting a ",
+                boldText: "pipeline bubble",
+                afterText: " (or NOP stage) adds idle time into the pipeline to prevent structural conflicts such as two simultaneous memory stores.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slides 18–19: Inserting a bubble or NOP delays an instruction's stage to prevent resource collisions."
+            },
+            {
+                id: 27,
+                module: "CPU Pipelining",
+                slide: "Slides 20–21",
+                beforeText: "",
+                boldText: "Control hazards",
+                afterText: " occur due to data dependencies when an instruction attempts to use an operand before a prior instruction finishes computing it.",
+                isTrue: false,
+                answer: "Data hazards",
+                accepted: ["data hazards", "data hazard", "data dependencies", "data"],
+                explanation: "Slides 20–21: Data hazards stem from true data dependencies between instructions in the pipeline."
+            },
+            {
+                id: 28,
+                module: "CPU Pipelining",
+                slide: "Slides 22–23",
+                beforeText: "",
+                boldText: "Forwarding",
+                afterText: " allows a computed result to be sent directly from one pipeline stage to a subsequent instruction before it is written back to its destination register.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slides 22–23: Forwarding (bypassing) routes ALU results directly to dependent instructions without waiting for the Store stage."
+            },
+            {
+                id: 29,
+                module: "CPU Pipelining",
+                slide: "Slide 24",
+                beforeText: "",
+                boldText: "Pipeline scheduling",
+                afterText: " occurs when a compiler reorders compiled machine instructions to prevent data hazards and avoid stalls.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 24: Compilers perform static pipeline scheduling by rearranging independent instructions to fill delay slots."
+            },
+            {
+                id: 30,
+                module: "CPU Pipelining",
+                slide: "Slide 25",
+                beforeText: "A ",
+                boldText: "pipeline interlock",
+                afterText: " is special hardware used to detect data dependencies and automatically insert a stall when forwarding cannot eliminate the hazard.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 25: Hardware pipeline interlocks detect unresolved dependencies (such as load-use hazards) and stall the pipeline."
+            },
+            {
+                id: 31,
+                module: "CPU Pipelining",
+                slide: "Slides 26–27",
+                beforeText: "",
+                boldText: "Structural hazards",
+                afterText: " are caused by branch (decision) instructions where the next instruction is fetched before the branch condition is evaluated.",
+                isTrue: false,
+                answer: "Control hazards",
+                accepted: ["control hazards", "control hazard", "branch hazards", "control"],
+                explanation: "Slides 26–27: Control hazards (branch hazards) occur when branch decisions change the PC after subsequent instructions were already fetched."
+            },
+            {
+                id: 32,
+                module: "CPU Pipelining",
+                slide: "Slide 30",
+                beforeText: "Computing the branch target address in advance and determining whether a branch is taken beforehand are solutions to ",
+                boldText: "control hazards",
+                afterText: ".",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 30: Early branch resolution and target address pre-calculation minimize branch penalties in control hazards."
+            },
+
+            // MODULE 3: MEMORY (16 items)
+            {
+                id: 33,
+                module: "Memory",
+                slide: "Slide 3",
+                beforeText: "The memory hierarchy combines the ",
+                boldText: "principle of locality",
+                afterText: " with the rule that smaller memory is faster to balance cost and performance.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 3: Memory hierarchy leverages temporal/spatial locality alongside the speed advantage of smaller memories."
+            },
+            {
+                id: 34,
+                module: "Memory",
+                slide: "Slide 4",
+                beforeText: "As you move away from the CPU down the memory hierarchy, memory becomes ",
+                boldText: "faster",
+                afterText: " and smaller in capacity.",
+                isTrue: false,
+                answer: "slower",
+                accepted: ["slower", "slow"],
+                explanation: "Slide 4: Moving away from the CPU (Registers -> Cache -> Main Memory -> Disk), access time slows down and capacity increases."
+            },
+            {
+                id: 35,
+                module: "Memory",
+                slide: "Slide 4",
+                beforeText: "Level 2 Cache in the memory hierarchy is typically implemented using on-chip CMOS ",
+                boldText: "DRAM",
+                afterText: ".",
+                isTrue: false,
+                answer: "SRAM",
+                accepted: ["sram", "static ram", "on-chip cmos sram"],
+                explanation: "Slide 4: Cache memory uses fast on-chip CMOS SRAM, whereas Main Memory uses CMOS DRAM."
+            },
+            {
+                id: 36,
+                module: "Memory",
+                slide: "Slide 5",
+                beforeText: "",
+                boldText: "Access time",
+                afterText: " is the total time taken to read data from a memory location, consisting of the time to reach the location plus the time for data to become available.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 5: Memory access time is measured from the start of a read cycle until the data becomes available."
+            },
+            {
+                id: 37,
+                module: "Memory",
+                slide: "Slide 6",
+                beforeText: "In modern primary memory subsystems, ",
+                boldText: "L3",
+                afterText: " cache is located directly inside the CPU core alongside the registers, while L1 and L2 sit outside.",
+                isTrue: false,
+                answer: "L1/L2",
+                accepted: ["l1/l2", "l1 and l2", "l1", "l2"],
+                explanation: "Slide 6: L1 and L2 caches are integrated directly on the CPU chip, while L3 sits between L1/L2 and Main Memory."
+            },
+            {
+                id: 38,
+                module: "Memory",
+                slide: "Slide 7",
+                beforeText: "A memory system with 4,096 locations, each storing 12 bits, is named a ",
+                boldText: "4K word 12-bit",
+                afterText: " memory.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 7: Since 4096 = 4K words, a 4096 x 12-bit memory is called a 4K word 12-bit memory."
+            },
+            {
+                id: 39,
+                module: "Memory",
+                slide: "Slide 8",
+                beforeText: "When reading data from Main Memory, the CPU places the target memory address into the ",
+                boldText: "MDR",
+                afterText: " before sending it onto the Address Bus.",
+                isTrue: false,
+                answer: "MAR",
+                accepted: ["mar", "memory address register"],
+                explanation: "Slide 8: The Memory Address Register (MAR) holds the address sent over the Address Bus; the MDR receives the data from the Data Bus."
+            },
+            {
+                id: 40,
+                module: "Memory",
+                slide: "Slide 10",
+                beforeText: "",
+                boldText: "EEPROM",
+                afterText: " programs are erasable by exposing the chip to ultraviolet (UV) light through a quartz window.",
+                isTrue: false,
+                answer: "EPROM",
+                accepted: ["eprom", "erasable prom"],
+                explanation: "Slide 10: EPROM is erased via ultraviolet light, whereas EEPROM (Electrically Erasable PROM) is erased via an electrical charge."
+            },
+            {
+                id: 41,
+                module: "Memory",
+                slide: "Slide 12",
+                beforeText: "",
+                boldText: "Static RAM (SRAM)",
+                afterText: " is faster and more stable than DRAM, requires less frequent refreshing, and is more expensive.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 12: SRAM uses flip-flops that hold data without constant refresh cycles, making it faster and more expensive than DRAM."
+            },
+            {
+                id: 42,
+                module: "Memory",
+                slide: "Slide 12",
+                beforeText: "",
+                boldText: "Dynamic RAM (DRAM)",
+                afterText: " must be constantly refreshed or its stored contents will be lost.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 12: DRAM stores bits as charges in capacitors that leak, requiring constant periodic refresh cycles."
+            },
+            {
+                id: 43,
+                module: "Memory",
+                slide: "Slide 13",
+                beforeText: "",
+                boldText: "Non-volatile",
+                afterText: " memory devices require a continuous source of electrical power to retain their stored values.",
+                isTrue: false,
+                answer: "Volatile",
+                accepted: ["volatile", "volatile memory"],
+                explanation: "Slide 13: Volatile memory (like RAM) loses data without continuous power; non-volatile memory (like hard disks and flash drives) retains data."
+            },
+            {
+                id: 44,
+                module: "Memory",
+                slide: "Slide 14",
+                beforeText: "",
+                boldText: "Destructive read",
+                afterText: " is a characteristic of all DRAMs, requiring a two-phase read cycle and restore cycle to rewrite the original value back to the cell.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 14: Reading a DRAM capacitor discharges it, so memory circuitry immediately executes a restore cycle to rewrite the data."
+            },
+            {
+                id: 45,
+                module: "Memory",
+                slide: "Slide 15",
+                beforeText: "",
+                boldText: "Permanent",
+                afterText: " memory components, such as RAM sticks and internal hard disks, can be safely removed while the computer unit is powered on.",
+                isTrue: false,
+                answer: "Removable",
+                accepted: ["removable", "removable memory"],
+                explanation: "Slide 15: Removable elements (optical disks, USB drives, hot-swappable disks) can be removed without powering off; permanent components cannot."
+            },
+            {
+                id: 46,
+                module: "Memory",
+                slide: "Slide 17",
+                beforeText: "",
+                boldText: "SO-DIMM",
+                afterText: " (Small Outline DIMM) memory modules are compact form-factor modules designed specifically for laptops.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 17: SO-DIMM modules provide a smaller footprint than desktop DIMMs for use in laptops."
+            },
+            {
+                id: 47,
+                module: "Memory",
+                slide: "Slide 19",
+                beforeText: "",
+                boldText: "DDR4",
+                afterText: " (fourth-generation Double Data Rate) RAM is fully backward-compatible with DDR3 motherboard slots.",
+                isTrue: false,
+                answer: "not compatible",
+                accepted: ["not compatible", "incompatible", "not backward-compatible", "not backward compatible"],
+                explanation: "Slide 19: DDR4 has different pinouts, notch positions, and voltage specifications, making it incompatible with earlier DDR generations."
+            },
+            {
+                id: 48,
+                module: "Memory",
+                slide: "Slide 20",
+                beforeText: "",
+                boldText: "Video RAM (VRAM)",
+                afterText: ", also known as MPDRAM (Multiport Dynamic RAM), is specialized memory used by video adapters and 3D accelerators.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 20: VRAM / MPDRAM allows simultaneous read/write access for graphics rendering and display output."
+            },
+
+            // MODULE 4: CACHE MEMORY (16 items)
+            {
+                id: 49,
+                module: "Cache Memory",
+                slide: "Slide 2",
+                beforeText: "Data blocks are copied from Main Memory into cache so the system can avoid fetching data repeatedly from ",
+                boldText: "cache",
+                afterText: ".",
+                isTrue: false,
+                answer: "main memory",
+                accepted: ["main memory", "mm"],
+                explanation: "Slide 2: Caching keeps frequently accessed blocks in fast SRAM so the CPU avoids slow Main Memory accesses."
+            },
+            {
+                id: 50,
+                module: "Cache Memory",
+                slide: "Slide 2",
+                beforeText: "In the average access time formula t_a = (n·t_c + x·t_m) / n, the variable ",
+                boldText: "x",
+                afterText: " represents the number of times data is not found in the cache (misses).",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 2: n is total references, x is cache misses, t_c is cache access time, and t_m is main memory access time."
+            },
+            {
+                id: 51,
+                module: "Cache Memory",
+                slide: "Slide 3",
+                beforeText: "The ",
+                boldText: "cache hit ratio (h)",
+                afterText: " is the probability that a requested word will be found in the cache, calculated as hits divided by total references.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 3: h = (Number of times required word found in cache) / (Total number of references)."
+            },
+            {
+                id: 52,
+                module: "Cache Memory",
+                slide: "Slide 4",
+                beforeText: "In the formula t_a = t_c + (1 − h)t_m, the term (1 − h) represents the ",
+                boldText: "hit ratio",
+                afterText: ".",
+                isTrue: false,
+                answer: "miss ratio",
+                accepted: ["miss ratio", "miss rate", "cache miss ratio"],
+                explanation: "Slide 4: Since h is the hit ratio, (1 - h) is the miss ratio (probability of a cache miss)."
+            },
+            {
+                id: 53,
+                module: "Cache Memory",
+                slide: "Slide 5",
+                beforeText: "",
+                boldText: "Prefetch",
+                afterText: " fetches a block from main memory only when it is needed after a cache miss occurs.",
+                isTrue: false,
+                answer: "Demand fetch",
+                accepted: ["demand fetch"],
+                explanation: "Slide 5: Demand fetch loads a block on demand after a miss; Prefetch speculatively loads blocks before they are requested."
+            },
+            {
+                id: 54,
+                module: "Cache Memory",
+                slide: "Slide 5",
+                beforeText: "",
+                boldText: "Selective fetch",
+                afterText: " means not always fetching blocks into cache, leaving certain blocks stored in main memory instead.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 5: Selective fetch avoids polluting the cache with low-locality data by keeping those blocks in main memory."
+            },
+            {
+                id: 55,
+                module: "Cache Memory",
+                slide: "Slide 7",
+                beforeText: "Under the ",
+                boldText: "write-back",
+                afterText: " synchronization mechanism, every write operation to the cache is immediately cascaded to main memory.",
+                isTrue: false,
+                answer: "write-through",
+                accepted: ["write-through", "write through"],
+                explanation: "Slide 7: Write-through updates main memory on every write; write-back updates main memory only when a dirty block is replaced."
+            },
+            {
+                id: 56,
+                module: "Cache Memory",
+                slide: "Slide 10",
+                beforeText: "",
+                boldText: "Usage-based",
+                afterText: " cache replacement algorithms choose which page or block to replace based on how many times each page/block has been referenced.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 10: Usage-based policies (like LFU and MFU) track reference counts to select replacement victims."
+            },
+            {
+                id: 57,
+                module: "Cache Memory",
+                slide: "Slide 12",
+                beforeText: "The sequence of page numbers requested by the CPU after reducing full memory addresses by page size is called the ",
+                boldText: "reference string",
+                afterText: ".",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 12: Dividing memory addresses by page size yields the sequence of page numbers known as the reference string."
+            },
+            {
+                id: 58,
+                module: "Cache Memory",
+                slide: "Slide 15",
+                beforeText: "In the ",
+                boldText: "FIFO",
+                afterText: " replacement policy, incoming pages are inserted at the tail of the queue and evicted pages are removed from the tail of the queue.",
+                isTrue: false,
+                answer: "head",
+                accepted: ["head", "front"],
+                explanation: "Slide 15: FIFO treats memory as a queue—new pages enter at the tail and the oldest entry at the head is deleted."
+            },
+            {
+                id: 59,
+                module: "Cache Memory",
+                slide: "Slide 18",
+                beforeText: "",
+                boldText: "Belady's Anomaly",
+                afterText: " states that increasing the number of allocated page frames can paradoxically increase the page fault rate for certain algorithms like FIFO.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 18: Belady's anomaly proves that more page frames do not always guarantee fewer page faults."
+            },
+            {
+                id: 60,
+                module: "Cache Memory",
+                slide: "Slide 19",
+                beforeText: "The ",
+                boldText: "Optimal Algorithm",
+                afterText: " guarantees the lowest page fault rate by replacing the page that has not been used for the longest period in the past.",
+                isTrue: false,
+                answer: "will not be used for the longest period of time",
+                accepted: ["will not be used for the longest period of time", "will not be used for the longest time", "will not be used longest in the future", "in the future"],
+                explanation: "Slide 19: Optimal looks forward in the reference string and evicts the page that will not be used for the longest period in the future."
+            },
+            {
+                id: 61,
+                module: "Cache Memory",
+                slide: "Slide 21",
+                beforeText: "",
+                boldText: "Least Recently Used (LRU)",
+                afterText: " approximates the Optimal algorithm by replacing the page that has not been used for the longest period of time.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 21: LRU uses past recency to approximate Optimal, moving referenced pages to the tail of the queue."
+            },
+            {
+                id: 62,
+                module: "Cache Memory",
+                slide: "Slide 23",
+                beforeText: "In ",
+                boldText: "Least Frequently Used (LFU)",
+                afterText: " replacement, when two pages tie for the smallest reference count, Random replacement is used to resolve the tie.",
+                isTrue: false,
+                answer: "FIFO",
+                accepted: ["fifo", "first-in first-out", "first in first out"],
+                explanation: "Slide 23: LFU breaks ties among pages with the lowest frequency count using FIFO (oldest resident page)."
+            },
+            {
+                id: 63,
+                module: "Cache Memory",
+                slide: "Slide 23",
+                beforeText: "A known problem with LFU is that a page heavily referenced early on may never be used again yet stay in cache; this is solved by using a ",
+                boldText: "decaying counter",
+                afterText: ".",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 23: A decaying counter periodically reduces old reference counts so stale pages can eventually be evicted."
+            },
+            {
+                id: 64,
+                module: "Cache Memory",
+                slide: "Slide 26",
+                beforeText: "",
+                boldText: "Most Frequently Used (MFU)",
+                afterText: " replaces the page with the highest reference count based on the argument that a page with the smallest count was just brought in and has yet to be used.",
+                isTrue: true,
+                answer: "TRUE",
+                accepted: ["true", "t"],
+                explanation: "Slide 26: MFU operates opposite to LFU, evicting the highest-count page (with FIFO tie-breaking)."
+            }
+        ];
+
+        // =========================================================================
+        // PART 1 EXAM STATE & LOGIC
+        // =========================================================================
+        let activeExamFilter = 'ALL';
+        let sessionQuestions = [];
+        let currentIndex = 0;
+        let isSubmitted = false;
+        let examScore = 0;
+        let userHistory = [];
+
+        const allModulesList = ["Instruction Set", "CPU Pipelining", "Memory", "Cache Memory"];
+
+        function shuffleArray(arr) {
+            const copy = arr.map(item => ({ ...item }));
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function selectExamFilter(filterKey) {
+            activeExamFilter = filterKey;
+            const keys = ['ALL', 'QUICK', 'Instruction Set', 'CPU Pipelining', 'Memory', 'Cache Memory'];
+            keys.forEach(k => {
+                const btn = document.getElementById(`pill-${k}`);
+                if (!btn) return;
+                if (k === filterKey) {
+                    btn.className = "whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white border border-slate-900";
+                } else {
+                    btn.className = "whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50";
+                }
+            });
+            initExamSession(null);
+        }
+
+        function initExamSession(customSubset = null) {
+            let pool = [];
+            if (customSubset && Array.isArray(customSubset) && customSubset.length > 0) {
+                pool = customSubset.map(q => ({ ...q }));
+            } else if (activeExamFilter === 'ALL') {
+                pool = masterQuestionBank.map(q => ({ ...q }));
+            } else if (activeExamFilter === 'QUICK') {
+                pool = shuffleArray(masterQuestionBank).slice(0, 15);
+            } else {
+                pool = masterQuestionBank.filter(q => q.module === activeExamFilter).map(q => ({ ...q }));
+            }
+
+            sessionQuestions = pool;
+            currentIndex = 0;
+            examScore = 0;
+            userHistory = [];
+
+            document.getElementById('summary-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            updateExamLiveScore();
+            renderExamQuestion();
+        }
+
+        function shuffleCurrentExam() {
+            const shuffled = shuffleArray(sessionQuestions);
+            initExamSession(shuffled);
+        }
+
+        function retryCurrentExam() {
+            initExamSession(null);
+        }
+
+        function retryMissedOnly() {
+            const missed = userHistory.filter(h => !h.isCorrect).map(h => h.question);
+            if (missed.length === 0) {
+                retryCurrentExam();
+            } else {
+                initExamSession(missed);
+            }
+        }
+
+        function finishExamEarly() {
+            showExamSummary();
+        }
+
+        function normalizeExamText(str) {
+            return str
+                .toLowerCase()
+                .trim()
+                .replace(/['’]/g, "")
+                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function renderExamQuestion() {
+            const q = sessionQuestions[currentIndex];
+            isSubmitted = false;
+
+            document.getElementById('question-counter').textContent = `Question ${currentIndex + 1} of ${sessionQuestions.length}`;
+            document.getElementById('module-badge').textContent = q.module;
+            document.getElementById('slide-reference').textContent = `${q.module} • ${q.slide}`;
+
+            const pct = ((currentIndex + 1) / sessionQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const questionEl = document.getElementById('question-text');
+            questionEl.innerHTML = `${escapeHtml(q.beforeText)}<span id="highlighted-phrase" class="bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded border border-amber-300">${escapeHtml(q.boldText)}</span>${escapeHtml(q.afterText)}`;
+
+            document.getElementById('target-phrase-label').textContent = `"${q.boldText}"`;
+
+            const answerInput = document.getElementById('answer-input');
+            answerInput.value = '';
+            answerInput.disabled = false;
+            answerInput.className = "w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-slate-900 font-semibold text-base placeholder:text-slate-400 placeholder:font-normal outline-none";
+
+            document.getElementById('validation-error').classList.add('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('btn-next').classList.add('hidden');
+
+            const btnSubmit = document.getElementById('btn-submit');
+            btnSubmit.classList.remove('hidden');
+
+            setTimeout(() => {
+                if (window.innerWidth >= 768) answerInput.focus({ preventScroll: true });
+            }, 40);
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                const examVisible = !document.getElementById('section-exam').classList.contains('hidden') &&
+                                    !document.getElementById('quiz-container').classList.contains('hidden');
+                if (!examVisible) return;
+
+                e.preventDefault();
+                if (!isSubmitted) {
+                    submitExamAnswer();
+                } else {
+                    nextExamQuestion();
+                }
+            }
+        });
+
+        function submitExamAnswer() {
+            if (isSubmitted) return;
+
+            const q = sessionQuestions[currentIndex];
+            const answerInput = document.getElementById('answer-input');
+            const validationError = document.getElementById('validation-error');
+            const rawUserText = answerInput.value.trim();
+
+            if (rawUserText === "") {
+                validationError.classList.remove('hidden');
+                answerInput.focus();
+                return;
+            }
+
+            validationError.classList.add('hidden');
+            isSubmitted = true;
+            answerInput.disabled = true;
+
+            const normInput = normalizeExamText(rawUserText);
+            let isCorrect = false;
+
+            if (q.isTrue) {
+                isCorrect = normInput === "true" || normInput === "t";
+            } else {
+                if (normInput !== "true" && normInput !== "t") {
+                    const validPool = [q.answer, ...q.accepted].map(normalizeExamText);
+                    isCorrect = validPool.includes(normInput);
+                }
+            }
+
+            if (isCorrect) {
+                examScore++;
+                answerInput.className = "w-full px-4 py-3 rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold text-base outline-none";
+            } else {
+                answerInput.className = "w-full px-4 py-3 rounded-lg border-2 border-rose-600 bg-rose-50 text-rose-950 font-bold text-base outline-none";
+            }
+
+            userHistory.push({
+                question: q,
+                userText: rawUserText,
+                isCorrect: isCorrect
+            });
+
+            updateExamLiveScore();
+
+            // Turn highlighted phrase green if correct or red if incorrect
+            const phraseSpan = document.getElementById('highlighted-phrase');
+            if (isCorrect) {
+                phraseSpan.className = "bg-emerald-100 text-emerald-950 font-bold px-1.5 py-0.5 rounded border border-emerald-400";
+            } else {
+                phraseSpan.className = "bg-rose-100 text-rose-950 font-bold px-1.5 py-0.5 rounded border border-rose-400";
+            }
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackBadge = document.getElementById('feedback-badge');
+            const feedbackSlideTag = document.getElementById('feedback-slide-tag');
+            const feedbackComparison = document.getElementById('feedback-comparison');
+            const feedbackCorrectedSentence = document.getElementById('feedback-corrected-sentence');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            feedbackBox.classList.remove('hidden');
+            feedbackSlideTag.textContent = `${q.module} (${q.slide})`;
+
+            if (isCorrect) {
+                feedbackBox.className = "rounded-lg p-4 sm:p-5 mb-6 border border-emerald-300 bg-emerald-50 text-emerald-950";
+                feedbackIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+                feedbackBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide bg-emerald-600 text-white";
+                feedbackBadge.textContent = "Correct!";
+                feedbackComparison.innerHTML = `<p><span class="font-semibold">Expected Answer:</span> <span class="font-bold">${escapeHtml(q.answer)}</span></p>`;
+                feedbackCorrectedSentence.classList.add('hidden');
+            } else {
+                feedbackBox.className = "rounded-lg p-4 sm:p-5 mb-6 border border-rose-300 bg-rose-50 text-rose-950";
+                feedbackIcon.innerHTML = `<svg class="w-5 h-5 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                feedbackBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide bg-rose-600 text-white";
+                feedbackBadge.textContent = "Incorrect";
+                feedbackComparison.innerHTML = `
+                    <p><span class="font-semibold">Your Answer:</span> <span class="underline">${escapeHtml(rawUserText)}</span></p>
+                    <p><span class="font-semibold">Expected Answer:</span> <span class="font-bold text-emerald-900">${escapeHtml(q.answer)}</span></p>
+                `;
+
+                if (!q.isTrue) {
+                    feedbackCorrectedSentence.classList.remove('hidden');
+                    feedbackCorrectedSentence.innerHTML = `<span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-0.5">Full Corrected Statement:</span>${escapeHtml(q.beforeText)}<strong class="font-bold text-emerald-800">${escapeHtml(q.answer)}</strong>${escapeHtml(q.afterText)}`;
+                } else {
+                    feedbackCorrectedSentence.classList.add('hidden');
+                }
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+
+            document.getElementById('btn-submit').classList.add('hidden');
+            const btnNext = document.getElementById('btn-next');
+            const btnNextText = document.getElementById('btn-next-text');
+            btnNextText.textContent = currentIndex === sessionQuestions.length - 1 ? "View Final Summary" : "Next Question";
+            btnNext.classList.remove('hidden');
+            btnNext.focus();
+        }
+
+        function nextExamQuestion() {
+            if (currentIndex < sessionQuestions.length - 1) {
+                currentIndex++;
+                renderExamQuestion();
+            } else {
+                showExamSummary();
+            }
+        }
+
+        function updateExamLiveScore() {
+            const attempted = userHistory.length;
+            const acc = attempted > 0 ? Math.round((examScore / attempted) * 100) : 0;
+            document.getElementById('live-score').textContent = `${examScore} / ${attempted}`;
+            document.getElementById('live-accuracy').textContent = `(${acc}%)`;
+        }
+
+        function showExamSummary() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('summary-container').classList.remove('hidden');
+
+            const attempted = userHistory.length;
+            const pct = attempted > 0 ? Math.round((examScore / attempted) * 100) : 0;
+
+            document.getElementById('final-score-fraction').textContent = `${examScore} / ${attempted}`;
+            document.getElementById('final-score-percentage').textContent = `${pct}% Score`;
+
+            const badgeBox = document.getElementById('score-badge-box');
+            const heading = document.getElementById('summary-heading');
+            const subheading = document.getElementById('summary-subheading');
+
+            if (attempted === 0) {
+                heading.textContent = "No Items Answered Yet";
+                subheading.textContent = "Answer questions in Part 1 to view your per-module mastery progress.";
+                badgeBox.className = "inline-flex flex-col items-center justify-center px-6 py-4 rounded-xl bg-slate-900 text-white mb-4";
+            } else if (pct === 100) {
+                heading.textContent = "Perfect Score — 100%!";
+                subheading.textContent = "Outstanding work! You nailed every Modified True or False statement.";
+                badgeBox.className = "inline-flex flex-col items-center justify-center px-6 py-4 rounded-xl bg-emerald-700 text-white mb-4";
+            } else if (pct >= 75) {
+                heading.textContent = "Great Performance!";
+                subheading.textContent = "Review your per-module progress below and use Retry Missed Only to master the remaining items.";
+                badgeBox.className = "inline-flex flex-col items-center justify-center px-6 py-4 rounded-xl bg-slate-900 text-white mb-4";
+            } else {
+                heading.textContent = "Keep Practicing";
+                subheading.textContent = "Check the corrected answers and slide explanations below before your quiz.";
+                badgeBox.className = "inline-flex flex-col items-center justify-center px-6 py-4 rounded-xl bg-amber-700 text-white mb-4";
+            }
+
+            // Show/Hide Retry Missed Only button
+            const missedCount = userHistory.filter(h => !h.isCorrect).length;
+            const retryMissedBtn = document.getElementById('btn-retry-missed');
+            if (missedCount > 0) {
+                retryMissedBtn.classList.remove('hidden');
+                retryMissedBtn.textContent = `Retry Missed Only (${missedCount})`;
+            } else {
+                retryMissedBtn.classList.add('hidden');
+            }
+
+            // Render Per-Module Mastery Progress Bars
+            const breakdownGrid = document.getElementById('module-breakdown-grid');
+            breakdownGrid.innerHTML = '';
+
+            allModulesList.forEach(modName => {
+                const modItems = userHistory.filter(h => h.question.module === modName);
+                const modTotal = modItems.length;
+                const modCorrect = modItems.filter(h => h.isCorrect).length;
+                const modPct = modTotal > 0 ? Math.round((modCorrect / modTotal) * 100) : 0;
+
+                let barColor = "bg-slate-400";
+                if (modTotal > 0) {
+                    if (modPct >= 85) barColor = "bg-emerald-600";
+                    else if (modPct >= 60) barColor = "bg-amber-500";
+                    else barColor = "bg-rose-600";
+                }
+
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-lg border border-slate-200 bg-slate-50";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-sm font-bold text-slate-900">${modName}</span>
+                        <span class="font-mono text-xs font-bold text-slate-700">
+                            ${modTotal > 0 ? `${modCorrect}/${modTotal} (${modPct}%)` : 'Not attempted'}
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div class="${barColor} h-2 rounded-full" style="width: ${modTotal > 0 ? modPct : 0}%"></div>
+                    </div>
+                `;
+                breakdownGrid.appendChild(card);
+            });
+
+            // Render Full Review Table
+            document.getElementById('review-count-label').textContent = `${userHistory.length} item(s) reviewed`;
+            const tbody = document.getElementById('review-table-body');
+            tbody.innerHTML = '';
+
+            if (userHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-500">No items answered in this session yet.</td></tr>`;
+                return;
+            }
+
+            userHistory.forEach((item, idx) => {
+                const q = item.question;
+                const tr = document.createElement('tr');
+                tr.className = item.isCorrect ? "bg-emerald-50/30" : "bg-rose-50/30";
+                tr.innerHTML = `
+                    <td data-label="Item" class="py-3 px-3.5 font-mono font-bold text-slate-700 align-top">${idx + 1}</td>
+                    <td data-label="Module" class="py-3 px-3.5 align-top whitespace-nowrap">
+                        <span class="font-bold text-slate-900 block">${q.module}</span>
+                        <span class="font-mono text-xs text-slate-500">${q.slide}</span>
+                    </td>
+                    <td data-label="Statement" class="py-3 px-3.5 text-slate-900 align-top leading-relaxed">
+                        ${escapeHtml(q.beforeText)}<strong class="font-bold px-1 rounded ${item.isCorrect ? 'bg-emerald-100 text-emerald-950' : 'bg-rose-100 text-rose-950'}">${escapeHtml(q.boldText)}</strong>${escapeHtml(q.afterText)}
+                        <p class="text-xs text-slate-500 mt-1">${escapeHtml(q.explanation)}</p>
+                    </td>
+                    <td data-label="Your Answer" class="py-3 px-3.5 font-semibold text-slate-800 align-top">${escapeHtml(item.userText)}</td>
+                    <td data-label="Expected Answer" class="py-3 px-3.5 font-bold text-emerald-900 align-top">${escapeHtml(q.answer)}</td>
+                    <td data-label="Status" class="py-3 px-3.5 align-top whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold uppercase ${item.isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">
+                            ${item.isCorrect ? 'Correct' : 'Incorrect'}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // =========================================================================
+        // PART 2 SUB-TAB NAVIGATION (2A ACCESS TIME VS. 2B REPLACEMENT GRID)
+        // =========================================================================
+        function switchSolverSubTab(tab) {
+            const btn2a = document.getElementById('subtab-2a');
+            const btn2b = document.getElementById('subtab-2b');
+            const panel2a = document.getElementById('panel-2a');
+            const panel2b = document.getElementById('panel-2b');
+
+            if (tab === '2a') {
+                btn2a.className = "w-full sm:w-auto text-center whitespace-normal px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white";
+                btn2b.className = "w-full sm:w-auto text-center whitespace-normal px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+                panel2a.classList.remove('hidden');
+                panel2b.classList.add('hidden');
+            } else {
+                btn2b.className = "w-full sm:w-auto text-center whitespace-normal px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white";
+                btn2a.className = "w-full sm:w-auto text-center whitespace-normal px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+                panel2b.classList.remove('hidden');
+                panel2a.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // SUB-TAB 2A: AVERAGE ACCESS TIME & HIT RATIO GENERATOR + CALCULATOR
+        // =========================================================================
+        let currentAccessProblem = null;
+        let accessSolvedCount = 0;
+        let accessAttemptCount = 0;
+        let accessProblemScored = false;
+        let customCalcMode = 'A';
+
+        function generateAccessProblem() {
+            accessProblemScored = false;
+            const formType = Math.random() < 0.55 ? 1 : 2;
+            const tcOptions = [2, 4, 5, 8, 10, 12, 15];
+            const tmOptions = [50, 60, 80, 100, 120, 150, 200];
+
+            const tc = tcOptions[Math.floor(Math.random() * tcOptions.length)];
+            const tm = tmOptions[Math.floor(Math.random() * tmOptions.length)];
+
+            let n, x, hits, h, m, ta, text, chips;
+
+            if (formType === 1) {
+                const nOptions = [50, 80, 100, 120, 200, 250, 400, 500];
+                n = nOptions[Math.floor(Math.random() * nOptions.length)];
+                const missPctOptions = [0.05, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25, 0.30];
+                const missPct = missPctOptions[Math.floor(Math.random() * missPctOptions.length)];
+                x = Math.max(1, Math.round(n * missPct));
+                hits = n - x;
+                h = hits / n;
+                m = x / n;
+                ta = (n * tc + x * tm) / n;
+
+                if (Math.random() < 0.4) {
+                    text = `During program execution, a CPU performs ${n} memory references. Out of those references, ${hits} words are found in the cache (hits) while the rest are fetched from main memory. Given a cache access time t_c = ${tc} ns and main memory access time t_m = ${tm} ns, compute the Hit Ratio (h), Miss Ratio (1 − h), and Average Access Time (t_a).`;
+                    chips = [`n = ${n}`, `Hits = ${hits} (Misses x = ${x})`, `t_c = ${tc} ns`, `t_m = ${tm} ns`];
+                } else {
+                    text = `Suppose a data reference is repeated n = ${n} times, and x = ${x} times the data is not found in the cache. If cache access time is ${tc} ns and main memory access time is ${tm} ns, calculate the Hit Ratio (h), Miss Ratio (1 − h), and Average Access Time (t_a).`;
+                    chips = [`n = ${n}`, `x = ${x} misses`, `t_c = ${tc} ns`, `t_m = ${tm} ns`];
+                }
+            } else {
+                const hOptions = [0.75, 0.80, 0.82, 0.85, 0.88, 0.90, 0.92, 0.95, 0.96];
+                h = hOptions[Math.floor(Math.random() * hOptions.length)];
+                m = +(1 - h).toFixed(4);
+                ta = tc + m * tm;
+
+                const usePct = Math.random() < 0.5;
+                const hLabel = usePct ? `${Math.round(h * 100)}%` : `${h}`;
+                text = `A cache memory system achieves a hit ratio of ${hLabel}. The cache access time is ${tc} ns and the main memory access time is ${tm} ns. Compute the Hit Ratio (h), Miss Ratio (1 − h), and Average Access Time (t_a).`;
+                chips = [`Hit Ratio = ${hLabel}`, `t_c = ${tc} ns`, `t_m = ${tm} ns`];
+            }
+
+            currentAccessProblem = { formType, n, x, hits, tc, tm, h, m, ta };
+            document.getElementById('prob-form-badge').textContent = formType === 1 ? "Form 1 (Slide 2)" : "Form 2 (Slide 4)";
+            document.getElementById('access-problem-text').textContent = text;
+            document.getElementById('access-given-chips').innerHTML = chips.map(c =>
+                `<span class="font-mono text-xs font-semibold bg-white border border-slate-200 text-slate-800 px-2.5 py-1 rounded">${c}</span>`
+            ).join('');
+
+            ['ans-hit-ratio', 'ans-miss-ratio', 'ans-avg-time'].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = '';
+                el.className = "w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 focus:border-slate-900 outline-none";
+            });
+            ['feedback-h', 'feedback-m', 'feedback-ta', 'access-input-warning', 'access-solution-box'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        function parseRatioValue(raw) {
+            if (!raw) return NaN;
+            let s = raw.trim().replace(/ns/gi, '').trim();
+            if (s.endsWith('%')) {
+                const num = parseFloat(s.slice(0, -1));
+                return isNaN(num) ? NaN : num / 100;
+            }
+            if (s.includes('/')) {
+                const parts = s.split('/');
+                if (parts.length === 2) {
+                    const a = parseFloat(parts[0]);
+                    const b = parseFloat(parts[1]);
+                    return (!isNaN(a) && !isNaN(b) && b !== 0) ? a / b : NaN;
+                }
+            }
+            const val = parseFloat(s);
+            if (!isNaN(val) && val > 1 && val <= 100) return val / 100;
+            return val;
+        }
+
+        function parseNumericValue(raw) {
+            if (!raw) return NaN;
+            return parseFloat(raw.trim().replace(/ns/gi, '').trim());
+        }
+
+        function checkAccessProblem() {
+            const rawH = document.getElementById('ans-hit-ratio').value.trim();
+            const rawM = document.getElementById('ans-miss-ratio').value.trim();
+            const rawTa = document.getElementById('ans-avg-time').value.trim();
+            const warn = document.getElementById('access-input-warning');
+
+            if (!rawH || !rawM || !rawTa) {
+                warn.classList.remove('hidden');
+                return;
+            }
+            warn.classList.add('hidden');
+
+            const userH = parseRatioValue(rawH);
+            const userM = parseRatioValue(rawM);
+            const userTa = parseNumericValue(rawTa);
+
+            const p = currentAccessProblem;
+            // Tolerance ±0.01 as specified
+            const okH = !isNaN(userH) && Math.abs(userH - p.h) <= 0.01;
+            const okM = !isNaN(userM) && Math.abs(userM - p.m) <= 0.01;
+            const okTa = !isNaN(userTa) && Math.abs(userTa - p.ta) <= 0.01;
+
+            markAccessField('ans-hit-ratio', 'feedback-h', okH, `${p.h.toFixed(4)} (${(p.h * 100).toFixed(2)}%)`);
+            markAccessField('ans-miss-ratio', 'feedback-m', okM, `${p.m.toFixed(4)} (${(p.m * 100).toFixed(2)}%)`);
+            markAccessField('ans-avg-time', 'feedback-ta', okTa, `${Number(p.ta.toFixed(4))} ns`);
+
+            const allOk = okH && okM && okTa;
+            if (!accessProblemScored) {
+                accessAttemptCount++;
+                if (allOk) accessSolvedCount++;
+                accessProblemScored = true;
+                document.getElementById('prob-score-pill').textContent = `Solved: ${accessSolvedCount} / ${accessAttemptCount}`;
+            }
+
+            renderAccessWorkedSolution(allOk ? 'Correct!' : 'Review Corrections');
+        }
+
+        function markAccessField(inpId, fbId, isOk, expectedStr) {
+            const inp = document.getElementById(inpId);
+            const fb = document.getElementById(fbId);
+            fb.classList.remove('hidden');
+            if (isOk) {
+                inp.className = "w-full px-3.5 py-2.5 rounded-lg border-2 border-emerald-600 bg-emerald-50 font-mono text-sm font-bold text-emerald-950 outline-none";
+                fb.className = "text-xs font-semibold mt-1.5 text-emerald-700";
+                fb.textContent = `Correct (${expectedStr})`;
+            } else {
+                inp.className = "w-full px-3.5 py-2.5 rounded-lg border-2 border-rose-600 bg-rose-50 font-mono text-sm font-bold text-rose-950 outline-none";
+                fb.className = "text-xs font-semibold mt-1.5 text-rose-700";
+                fb.textContent = `Expected: ${expectedStr}`;
+            }
+        }
+
+        function revealAccessSolution() {
+            renderAccessWorkedSolution('Step-by-Step Solution');
+        }
+
+        function renderAccessWorkedSolution(badgeText) {
+            const p = currentAccessProblem;
+            const box = document.getElementById('access-solution-box');
+            const tag = document.getElementById('access-result-tag');
+            const steps = document.getElementById('access-solution-steps');
+
+            box.classList.remove('hidden');
+            if (badgeText === 'Correct!') {
+                tag.className = "text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-600 text-white";
+            } else if (badgeText === 'Review Corrections') {
+                tag.className = "text-xs font-bold px-2.5 py-0.5 rounded bg-rose-600 text-white";
+            } else {
+                tag.className = "text-xs font-bold px-2.5 py-0.5 rounded bg-slate-800 text-white";
+            }
+            tag.textContent = badgeText;
+
+            if (p.formType === 1) {
+                steps.innerHTML = `
+                    <p><strong>1. Hit Ratio (h):</strong> h = (n &minus; x) / n = (${p.n} &minus; ${p.x}) / ${p.n} = ${p.hits} / ${p.n} = <strong>${p.h.toFixed(4)}</strong> (${(p.h * 100).toFixed(2)}%)</p>
+                    <p><strong>2. Miss Ratio (1 &minus; h):</strong> 1 &minus; h = x / n = ${p.x} / ${p.n} = <strong>${p.m.toFixed(4)}</strong> (${(p.m * 100).toFixed(2)}%)</p>
+                    <p><strong>3. Average Access Time (Form 1, Slide 2):</strong></p>
+                    <p class="pl-4">t<sub>a</sub> = (n &middot; t<sub>c</sub> + x &middot; t<sub>m</sub>) / n = (${p.n} &times; ${p.tc} + ${p.x} &times; ${p.tm}) / ${p.n} = (${p.n * p.tc} + ${p.x * p.tm}) / ${p.n} = <strong>${Number(p.ta.toFixed(4))} ns</strong></p>
+                `;
+            } else {
+                steps.innerHTML = `
+                    <p><strong>1. Hit Ratio (h):</strong> Given h = <strong>${p.h.toFixed(4)}</strong> (${(p.h * 100).toFixed(2)}%)</p>
+                    <p><strong>2. Miss Ratio (1 &minus; h):</strong> 1 &minus; ${p.h} = <strong>${p.m.toFixed(4)}</strong> (${(p.m * 100).toFixed(2)}%)</p>
+                    <p><strong>3. Average Access Time (Form 2, Slide 4):</strong></p>
+                    <p class="pl-4">t<sub>a</sub> = t<sub>c</sub> + (1 &minus; h) &middot; t<sub>m</sub> = ${p.tc} + (${p.m}) &times; ${p.tm} = ${p.tc} + ${Number((p.m * p.tm).toFixed(4))} = <strong>${Number(p.ta.toFixed(4))} ns</strong></p>
+                `;
+            }
+        }
+
+        function setCalcMode(mode) {
+            customCalcMode = mode;
+            const btnA = document.getElementById('calc-mode-a');
+            const btnB = document.getElementById('calc-mode-b');
+            const gN = document.getElementById('calc-group-n');
+            const gX = document.getElementById('calc-group-x');
+            const gH = document.getElementById('calc-group-h');
+
+            if (mode === 'A') {
+                btnA.className = "min-w-0 px-2 sm:px-3 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 border border-slate-200 whitespace-normal leading-tight";
+                btnB.className = "min-w-0 px-2 sm:px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 whitespace-normal leading-tight";
+                gN.classList.remove('hidden');
+                gX.classList.remove('hidden');
+                gH.classList.add('hidden');
+            } else {
+                btnB.className = "min-w-0 px-2 sm:px-3 py-1.5 rounded-md text-xs font-bold bg-white text-slate-900 border border-slate-200 whitespace-normal leading-tight";
+                btnA.className = "min-w-0 px-2 sm:px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 whitespace-normal leading-tight";
+                gN.classList.add('hidden');
+                gX.classList.add('hidden');
+                gH.classList.remove('hidden');
+            }
+            runCustomCalc();
+        }
+
+        function runCustomCalc() {
+            const tc = parseFloat(document.getElementById('calc-tc').value) || 0;
+            const tm = parseFloat(document.getElementById('calc-tm').value) || 0;
+            const outH = document.getElementById('calc-out-h');
+            const outM = document.getElementById('calc-out-m');
+            const outTa = document.getElementById('calc-out-ta');
+            const steps = document.getElementById('calc-steps');
+
+            if (customCalcMode === 'A') {
+                const n = Math.max(1, parseFloat(document.getElementById('calc-n').value) || 1);
+                const x = Math.min(n, Math.max(0, parseFloat(document.getElementById('calc-x').value) || 0));
+                const h = (n - x) / n;
+                const m = x / n;
+                const ta = (n * tc + x * tm) / n;
+
+                outH.textContent = `${h.toFixed(4)} (${(h * 100).toFixed(2)}%)`;
+                outM.textContent = `${m.toFixed(4)} (${(m * 100).toFixed(2)}%)`;
+                outTa.textContent = `${Number(ta.toFixed(4))} ns`;
+                steps.innerHTML = `
+                    <p>h = (${n} &minus; ${x}) / ${n} = ${h.toFixed(4)} &nbsp;|&nbsp; Miss Ratio (1 &minus; h) = ${x} / ${n} = ${m.toFixed(4)}</p>
+                    <p>t<sub>a</sub> = (${n} &times; ${tc} + ${x} &times; ${tm}) / ${n} = ${n * tc + x * tm} / ${n} = <strong>${Number(ta.toFixed(4))} ns</strong></p>
+                `;
+            } else {
+                let rawH = parseFloat(document.getElementById('calc-h').value);
+                if (isNaN(rawH)) rawH = 0;
+                const h = rawH > 1 ? Math.min(1, rawH / 100) : Math.max(0, rawH);
+                const m = 1 - h;
+                const ta = tc + m * tm;
+
+                outH.textContent = `${h.toFixed(4)} (${(h * 100).toFixed(2)}%)`;
+                outM.textContent = `${m.toFixed(4)} (${(m * 100).toFixed(2)}%)`;
+                outTa.textContent = `${Number(ta.toFixed(4))} ns`;
+                steps.innerHTML = `
+                    <p>Miss Ratio (1 &minus; h) = 1 &minus; ${h.toFixed(4)} = ${m.toFixed(4)}</p>
+                    <p>t<sub>a</sub> = ${tc} + (${m.toFixed(4)} &times; ${tm}) = ${tc} + ${Number((m * tm).toFixed(4))} = <strong>${Number(ta.toFixed(4))} ns</strong></p>
+                `;
+            }
+        }
+
+        // =========================================================================
+        // SUB-TAB 2B: PAGE / BLOCK REPLACEMENT SIMULATOR & PRACTICE GRID
+        // =========================================================================
+        let currentRefString = [];
+        let currentFrameCount = 3;
+        let currentAlgo = 'FIFO';
+        let simulatedSteps = [];
+        let visStepIndex = 0;
+        let practiceFaultState = [];
+
+        const algoDescriptions = {
+            FIFO: "<strong>FIFO (Slide 15):</strong> Memory is treated as a queue. New pages enter at the tail, and when a page fault occurs on a full cache, the oldest resident page at the head is evicted.",
+            OPT: "<strong>Optimal (OPT &bull; Slide 19):</strong> Looks ahead in the reference string and evicts the page that will not be used for the longest period of time in the future.",
+            LRU: "<strong>Least Recently Used (LRU &bull; Slide 21):</strong> Approximates Optimal by evicting the page that has not been used for the longest period of time in the past.",
+            LFU: "<strong>Least Frequently Used (LFU &bull; Slide 23):</strong> Tracks reference counts per resident page. Evicts the page with the lowest frequency count; <strong>FIFO</strong> resolves any ties."
+        };
+
+        function switchReplacementMode(mode) {
+            const bPrac = document.getElementById('btn-rep-practice');
+            const bTrace = document.getElementById('btn-rep-trace');
+            const vPrac = document.getElementById('rep-practice-view');
+            const vTrace = document.getElementById('rep-trace-view');
+
+            if (mode === 'practice') {
+                bPrac.className = "w-full sm:w-auto px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-bold bg-white text-slate-900 border border-slate-200 whitespace-normal leading-tight";
+                bTrace.className = "w-full sm:w-auto px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-normal leading-tight";
+                vPrac.classList.remove('hidden');
+                vTrace.classList.add('hidden');
+            } else {
+                bTrace.className = "w-full sm:w-auto px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-bold bg-white text-slate-900 border border-slate-200 whitespace-normal leading-tight";
+                bPrac.className = "w-full sm:w-auto px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-normal leading-tight";
+                vTrace.classList.remove('hidden');
+                vPrac.classList.add('hidden');
+                renderVisualizerTable();
+            }
+        }
+
+        function applyReplacementPreset(preset) {
+            const refInput = document.getElementById('rep-ref-string');
+            const frameSel = document.getElementById('rep-frames');
+            const algoSel = document.getElementById('rep-algo');
+
+            if (preset === 'slide16') {
+                refInput.value = "7, 0, 1, 2, 0, 3, 0, 4, 2";
+                frameSel.value = "3";
+                algoSel.value = "FIFO";
+            } else if (preset === 'slide17a') {
+                refInput.value = "1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5";
+                frameSel.value = "3";
+                algoSel.value = "FIFO";
+            } else if (preset === 'slide17b') {
+                refInput.value = "1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5";
+                frameSel.value = "4";
+                algoSel.value = "FIFO";
+            } else if (preset === 'slide20') {
+                refInput.value = "7, 0, 1, 2, 0, 3, 0, 4, 2";
+                frameSel.value = "3";
+                algoSel.value = "OPT";
+            } else if (preset === 'slide22') {
+                refInput.value = "7, 0, 1, 2, 0, 3, 0, 4, 0, 3, 0, 2";
+                frameSel.value = "3";
+                algoSel.value = "LRU";
+            } else if (preset === 'slide24') {
+                refInput.value = "7, 0, 1, 2, 0, 3, 0, 4, 0, 3, 0, 2";
+                frameSel.value = "3";
+                algoSel.value = "LFU";
+            }
+            rebuildReplacementSession();
+        }
+
+        function toggleAddressConverter() {
+            const drawer = document.getElementById('address-converter-drawer');
+            drawer.classList.toggle('hidden');
+            updateAddressPreview();
+        }
+
+        function computeReducedAddresses() {
+            const raw = document.getElementById('addr-input').value;
+            const pageSize = Math.max(1, parseInt(document.getElementById('addr-page-size').value, 10) || 100);
+            const tokens = raw.split(/[\s,]+/).filter(Boolean);
+            const pages = tokens.map(t => Math.floor(parseInt(t, 10) / pageSize)).filter(n => !isNaN(n));
+            const reduced = [];
+            for (const p of pages) {
+                if (reduced.length === 0 || reduced[reduced.length - 1] !== p) {
+                    reduced.push(p);
+                }
+            }
+            return reduced;
+        }
+
+        function updateAddressPreview() {
+            const reduced = computeReducedAddresses();
+            document.getElementById('addr-preview').innerHTML =
+                `Reduced Reference String: <strong class="text-slate-900">${reduced.join(', ') || '(empty)'}</strong>`;
+        }
+
+        function applyConvertedAddresses() {
+            const reduced = computeReducedAddresses();
+            if (reduced.length === 0) return;
+            document.getElementById('rep-ref-string').value = reduced.join(', ');
+            rebuildReplacementSession();
+        }
+
+        function parseRefString(raw) {
+            const tokens = raw.split(/[\s,]+/).filter(Boolean);
+            const nums = [];
+            for (const tok of tokens) {
+                const v = parseInt(tok, 10);
+                if (isNaN(v) || v < 0) return null;
+                nums.push(v);
+            }
+            return nums;
+        }
+
+        function simulateReplacement(refString, frameCount, algo) {
+            const steps = [];
+            let slots = Array(frameCount).fill(null);
+
+            for (let t = 0; t < refString.length; t++) {
+                const page = refString[t];
+                const hitIdx = slots.findIndex(s => s && s.page === page);
+
+                if (hitIdx !== -1) {
+                    slots[hitIdx].lastUsed = t;
+                    slots[hitIdx].freq += 1;
+
+                    const snapshot = slots.map(s => s ? { ...s } : null);
+                    steps.push({
+                        step: t,
+                        page,
+                        isFault: false,
+                        evicted: null,
+                        targetSlot: hitIdx,
+                        slots: snapshot,
+                        reason: `Cache Hit (✓): Page ${page} is already resident in the cache.` +
+                                (algo === 'LFU' ? ` Reference counter for page ${page} incremented to ${slots[hitIdx].freq}.` : '') +
+                                (algo === 'LRU' ? ` Updated recency timestamp to step ${t + 1}.` : '')
+                    });
+                } else {
+                    const emptyIdx = slots.findIndex(s => s === null);
+                    let victimIdx = -1;
+                    let evictedPage = null;
+                    let reason = "";
+
+                    if (emptyIdx !== -1) {
+                        victimIdx = emptyIdx;
+                        slots[victimIdx] = { page, loadedAt: t, lastUsed: t, freq: 1 };
+                        reason = `Page Fault (*): An empty frame was available; loaded page ${page} directly.`;
+                    } else {
+                        if (algo === 'FIFO') {
+                            victimIdx = 0;
+                            for (let i = 1; i < frameCount; i++) {
+                                if (slots[i].loadedAt < slots[victimIdx].loadedAt) victimIdx = i;
+                            }
+                            evictedPage = slots[victimIdx].page;
+                            reason = `Page Fault (*): Cache full. FIFO evicts page ${evictedPage} (loaded earliest at step ${slots[victimIdx].loadedAt + 1}) and loads page ${page}.`;
+                        } else if (algo === 'LRU') {
+                            victimIdx = 0;
+                            for (let i = 1; i < frameCount; i++) {
+                                if (slots[i].lastUsed < slots[victimIdx].lastUsed) victimIdx = i;
+                            }
+                            evictedPage = slots[victimIdx].page;
+                            reason = `Page Fault (*): Cache full. LRU evicts page ${evictedPage} (least recently used at step ${slots[victimIdx].lastUsed + 1}) and loads page ${page}.`;
+                        } else if (algo === 'OPT') {
+                            let farthestNextUse = -1;
+                            victimIdx = 0;
+                            for (let i = 0; i < frameCount; i++) {
+                                const cand = slots[i].page;
+                                let nextIdx = Infinity;
+                                for (let k = t + 1; k < refString.length; k++) {
+                                    if (refString[k] === cand) {
+                                        nextIdx = k;
+                                        break;
+                                    }
+                                }
+                                if (nextIdx > farthestNextUse) {
+                                    farthestNextUse = nextIdx;
+                                    victimIdx = i;
+                                } else if (nextIdx === farthestNextUse && slots[i].loadedAt < slots[victimIdx].loadedAt) {
+                                    victimIdx = i;
+                                }
+                            }
+                            evictedPage = slots[victimIdx].page;
+                            const lookaheadNote = farthestNextUse === Infinity
+                                ? `page ${evictedPage} is never referenced again`
+                                : `page ${evictedPage} is not needed until step ${farthestNextUse + 1}`;
+                            reason = `Page Fault (*): Cache full. Optimal evicts page ${evictedPage} (${lookaheadNote}) and loads page ${page}.`;
+                        } else if (algo === 'LFU') {
+                            victimIdx = 0;
+                            for (let i = 1; i < frameCount; i++) {
+                                if (slots[i].freq < slots[victimIdx].freq) {
+                                    victimIdx = i;
+                                } else if (slots[i].freq === slots[victimIdx].freq && slots[i].loadedAt < slots[victimIdx].loadedAt) {
+                                    victimIdx = i;
+                                }
+                            }
+                            evictedPage = slots[victimIdx].page;
+                            const oldFreq = slots[victimIdx].freq;
+                            reason = `Page Fault (*): Cache full. LFU evicts page ${evictedPage} (lowest count = ${oldFreq}, FIFO tie-breaker applied) and loads page ${page} with count 1.`;
+                        }
+                        slots[victimIdx] = { page, loadedAt: t, lastUsed: t, freq: 1 };
+                    }
+
+                    const snapshot = slots.map(s => s ? { ...s } : null);
+                    steps.push({
+                        step: t,
+                        page,
+                        isFault: true,
+                        evicted: evictedPage,
+                        targetSlot: victimIdx,
+                        slots: snapshot,
+                        reason
+                    });
+                }
+            }
+
+            return steps;
+        }
+
+        function rebuildReplacementSession() {
+            const rawRef = document.getElementById('rep-ref-string').value;
+            const parsed = parseRefString(rawRef);
+            const errEl = document.getElementById('rep-error-msg');
+
+            if (!parsed || parsed.length === 0 || parsed.length > 20) {
+                errEl.textContent = "Please enter 1 to 20 valid non-negative integers separated by commas or spaces.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            currentRefString = parsed;
+            currentFrameCount = parseInt(document.getElementById('rep-frames').value, 10);
+            currentAlgo = document.getElementById('rep-algo').value;
+
+            document.getElementById('algo-rule-summary').innerHTML = algoDescriptions[currentAlgo];
+
+            simulatedSteps = simulateReplacement(currentRefString, currentFrameCount, currentAlgo);
+            visStepIndex = 0;
+            practiceFaultState = Array(currentRefString.length).fill(true);
+
+            buildPracticeGrid();
+            renderVisualizerTable();
+        }
+
+        function buildPracticeGrid() {
+            const table = document.getElementById('practice-grid-table');
+            document.getElementById('practice-result-banner').classList.add('hidden');
+
+            let html = `<thead>`;
+            html += `<tr class="bg-slate-900 text-white">`;
+            html += `<th class="sticky left-0 z-20 bg-slate-900 py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider border-r border-slate-700 min-w-[125px]">Reference</th>`;
+            currentRefString.forEach(p => {
+                html += `<th class="py-2.5 px-2 font-bold text-base border-r border-slate-700 last:border-r-0 min-w-[54px]">${p}</th>`;
+            });
+            html += `</tr>`;
+
+            // Clickable Status Cell: Hit (✓) vs. Fault (*)
+            html += `<tr class="bg-slate-100 border-b border-slate-200">`;
+            html += `<th class="sticky left-0 z-20 bg-slate-100 py-2 px-3 text-left text-xs font-bold text-slate-700 border-r border-slate-200">Status (Click)</th>`;
+            currentRefString.forEach((_, col) => {
+                practiceFaultState[col] = true;
+                html += `<td id="prac-status-cell-${col}" class="p-1.5 border-r border-slate-200 last:border-r-0">
+                    <button type="button" id="prac-fault-btn-${col}" onclick="togglePracticeFault(${col})"
+                        title="Click to toggle Fault (*) vs Hit (✓)"
+                        class="w-full py-1 px-1.5 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200">
+                        * Fault
+                    </button>
+                </td>`;
+            });
+            html += `</tr></thead><tbody>`;
+
+            for (let r = 0; r < currentFrameCount; r++) {
+                html += `<tr class="border-b border-slate-200 last:border-b-0 bg-white">`;
+                html += `<td class="sticky left-0 z-10 py-2.5 px-3 text-left text-xs font-bold text-slate-600 bg-slate-50 border-r border-slate-200">Frame ${r + 1}</td>`;
+                currentRefString.forEach((_, col) => {
+                    html += `<td id="prac-cell-${r}-${col}" class="p-1.5 border-r border-slate-200 last:border-r-0">
+                        <input type="text" inputmode="numeric" maxlength="3" id="prac-input-${r}-${col}"
+                            placeholder="—"
+                            class="w-11 h-9 text-center rounded border border-slate-300 font-mono text-sm font-bold text-slate-900 focus:border-slate-900 outline-none">
+                    </td>`;
+                });
+                html += `</tr>`;
+            }
+            html += `</tbody>`;
+            table.innerHTML = html;
+        }
+
+        function togglePracticeFault(col) {
+            practiceFaultState[col] = !practiceFaultState[col];
+            const btn = document.getElementById(`prac-fault-btn-${col}`);
+            if (practiceFaultState[col]) {
+                btn.className = "w-full py-1 px-1.5 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200";
+                btn.textContent = "* Fault";
+            } else {
+                btn.className = "w-full py-1 px-1.5 rounded text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50";
+                btn.textContent = "✓ Hit";
+            }
+        }
+
+        function clearPracticeGrid() {
+            buildPracticeGrid();
+        }
+
+        function gradePracticeGrid() {
+            let totalChecks = 0;
+            let correctChecks = 0;
+
+            for (let col = 0; col < simulatedSteps.length; col++) {
+                const expectedStep = simulatedSteps[col];
+                const userFault = practiceFaultState[col];
+                const statusCell = document.getElementById(`prac-status-cell-${col}`);
+                const faultBtn = document.getElementById(`prac-fault-btn-${col}`);
+
+                totalChecks++;
+                if (userFault === expectedStep.isFault) {
+                    correctChecks++;
+                    statusCell.className = "p-1.5 border-r border-slate-200 last:border-r-0 bg-emerald-50";
+                    faultBtn.className = "w-full py-1 px-1.5 rounded text-xs font-bold bg-emerald-600 text-white border border-emerald-700";
+                } else {
+                    statusCell.className = "p-1.5 border-r border-slate-200 last:border-r-0 bg-rose-50";
+                    faultBtn.className = "w-full py-1 px-1.5 rounded text-xs font-bold bg-rose-600 text-white border border-rose-700";
+                }
+
+                // Set-membership grading per column so vertical slot arrangement does not unfairly penalize
+                const expectedPages = expectedStep.slots.filter(s => s !== null).map(s => s.page);
+                const expectedCounts = {};
+                expectedPages.forEach(p => expectedCounts[p] = (expectedCounts[p] || 0) + 1);
+
+                const userInputs = [];
+                for (let r = 0; r < currentFrameCount; r++) {
+                    const inp = document.getElementById(`prac-input-${r}-${col}`);
+                    const raw = inp.value.trim();
+                    const parsed = raw === '' ? null : parseInt(raw, 10);
+                    userInputs.push({ r, inp, parsed });
+                }
+
+                const matchedRows = new Set();
+                userInputs.forEach(item => {
+                    const expSlot = expectedStep.slots[item.r];
+                    const expVal = expSlot ? expSlot.page : null;
+                    if (item.parsed === expVal) {
+                        matchedRows.add(item.r);
+                        if (expVal !== null) expectedCounts[expVal]--;
+                    }
+                });
+
+                userInputs.forEach(item => {
+                    totalChecks++;
+                    const td = document.getElementById(`prac-cell-${item.r}-${col}`);
+                    let isCellRight = false;
+
+                    if (matchedRows.has(item.r)) {
+                        isCellRight = true;
+                    } else if (item.parsed !== null && expectedCounts[item.parsed] > 0) {
+                        expectedCounts[item.parsed]--;
+                        isCellRight = true;
+                    }
+
+                    if (isCellRight) {
+                        correctChecks++;
+                        td.className = "p-1.5 border-r border-slate-200 last:border-r-0 bg-emerald-50";
+                        item.inp.className = "w-11 h-9 text-center rounded border-2 border-emerald-600 bg-white font-mono text-sm font-bold text-emerald-950 outline-none";
+                    } else {
+                        td.className = "p-1.5 border-r border-slate-200 last:border-r-0 bg-rose-50";
+                        item.inp.className = "w-11 h-9 text-center rounded border-2 border-rose-600 bg-white font-mono text-sm font-bold text-rose-950 outline-none";
+                    }
+                });
+            }
+
+            const totalRefs = simulatedSteps.length;
+            const totalFaults = simulatedSteps.filter(s => s.isFault).length;
+            const totalHits = totalRefs - totalFaults;
+            const hitRatioPct = ((totalHits / totalRefs) * 100).toFixed(1);
+            const missRatioPct = ((totalFaults / totalRefs) * 100).toFixed(1);
+            const cellAccuracy = Math.round((correctChecks / totalChecks) * 100);
+
+            const banner = document.getElementById('practice-result-banner');
+            const badge = document.getElementById('practice-grade-badge');
+            const gradeText = document.getElementById('practice-grade-text');
+            const metricsRow = document.getElementById('practice-metrics-row');
+
+            banner.classList.remove('hidden');
+            if (cellAccuracy === 100) {
+                banner.className = "rounded-lg border border-emerald-300 bg-emerald-50/70 p-4 sm:p-5 space-y-4";
+                badge.className = "px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide bg-emerald-600 text-white";
+                badge.textContent = "100% Perfect Grid";
+                gradeText.textContent = `All ${totalChecks} cells & status markers match the exact solution!`;
+            } else {
+                banner.className = "rounded-lg border border-amber-300 bg-amber-50/60 p-4 sm:p-5 space-y-4";
+                badge.className = "px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide bg-amber-600 text-white";
+                badge.textContent = `${cellAccuracy}% Cell Accuracy`;
+                gradeText.textContent = `${correctChecks} of ${totalChecks} cells matched. Red cells indicate errors.`;
+            }
+
+            metricsRow.innerHTML = renderSummaryBadgesHTML(totalRefs, totalFaults, totalHits, hitRatioPct, missRatioPct);
+        }
+
+        function renderSummaryBadgesHTML(totalRefs, faults, hits, hitPct, missPct) {
+            return `
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Total References</span>
+                    <p class="font-mono text-base sm:text-lg font-bold text-slate-900 mt-0.5">${totalRefs}</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Page Faults (*)</span>
+                    <p class="font-mono text-base sm:text-lg font-bold text-rose-700 mt-0.5">${faults}</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Cache Hits (&#10003;)</span>
+                    <p class="font-mono text-base sm:text-lg font-bold text-emerald-700 mt-0.5">${hits}</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Hit Ratio (%)</span>
+                    <p class="font-mono text-base sm:text-lg font-bold text-emerald-700 mt-0.5">${hitPct}%</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Miss Ratio (%)</span>
+                    <p class="font-mono text-base sm:text-lg font-bold text-rose-700 mt-0.5">${missPct}%</p>
+                </div>
+            `;
+        }
+
+        // Step-by-Step Solution & Trace Mode Controls
+        function visNext() {
+            if (visStepIndex < simulatedSteps.length - 1) {
+                visStepIndex++;
+                renderVisualizerTable();
+            }
+        }
+
+        function visPrev() {
+            if (visStepIndex > 0) {
+                visStepIndex--;
+                renderVisualizerTable();
+            }
+        }
+
+        function visReset() {
+            visStepIndex = 0;
+            renderVisualizerTable();
+        }
+
+        function visSolveAll() {
+            visStepIndex = simulatedSteps.length - 1;
+            renderVisualizerTable();
+        }
+
+        function renderVisualizerTable() {
+            const table = document.getElementById('visualizer-grid-table');
+            const totalSteps = simulatedSteps.length;
+            document.getElementById('vis-step-counter').textContent = `Showing Step ${visStepIndex + 1} of ${totalSteps}`;
+
+            let html = `<thead>`;
+            html += `<tr class="bg-slate-900 text-white">`;
+            html += `<th class="sticky left-0 z-20 bg-slate-900 py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider border-r border-slate-700 min-w-[125px]">Reference</th>`;
+            currentRefString.forEach((p, col) => {
+                const isActive = col === visStepIndex;
+                html += `<th class="py-2.5 px-2 font-bold text-base border-r border-slate-700 last:border-r-0 min-w-[56px] ${isActive ? 'bg-amber-400 text-slate-950' : ''}">${p}</th>`;
+            });
+            html += `</tr>`;
+
+            html += `<tr class="bg-slate-100 border-b border-slate-200">`;
+            html += `<th class="sticky left-0 z-20 bg-slate-100 py-2 px-3 text-left text-xs font-bold text-slate-700 border-r border-slate-200">Status</th>`;
+            simulatedSteps.forEach((st, col) => {
+                if (col > visStepIndex) {
+                    html += `<td class="py-2 px-2 text-xs text-slate-300 border-r border-slate-200 last:border-r-0">&middot;</td>`;
+                } else if (st.isFault) {
+                    html += `<td class="py-2 px-2 text-xs font-bold text-rose-700 bg-rose-50 border-r border-slate-200 last:border-r-0">* Fault</td>`;
+                } else {
+                    html += `<td class="py-2 px-2 text-xs font-bold text-emerald-700 bg-emerald-50 border-r border-slate-200 last:border-r-0">&#10003; Hit</td>`;
+                }
+            });
+            html += `</tr></thead><tbody>`;
+
+            const displaySteps = simulatedSteps.map(st => {
+                const key = currentAlgo === 'LRU' ? 'lastUsed' : 'loadedAt';
+                return st.slots.filter(Boolean).sort((a, b) => b[key] - a[key]);
+            });
+
+            for (let r = 0; r < currentFrameCount; r++) {
+                html += `<tr class="border-b border-slate-200 last:border-b-0 bg-white">`;
+                html += `<td class="sticky left-0 z-10 py-2.5 px-3 text-left text-xs font-bold text-slate-600 bg-slate-50 border-r border-slate-200">Frame ${r + 1}</td>`;
+
+                simulatedSteps.forEach((st, col) => {
+                    if (col > visStepIndex) {
+                        html += `<td class="py-2.5 px-2 text-slate-300 border-r border-slate-200 last:border-r-0">—</td>`;
+                    } else {
+                        const slot = displaySteps[col][r];
+                        const isTarget = !!slot && st.slots[st.targetSlot] === slot && col === visStepIndex;
+
+                        let cellBg = "";
+                        if (isTarget) {
+                            cellBg = st.isFault ? "bg-amber-100 text-amber-950 font-extrabold" : "bg-emerald-100 text-emerald-950 font-extrabold";
+                        }
+
+                        if (!slot) {
+                            html += `<td class="py-2.5 px-2 text-slate-300 border-r border-slate-200 last:border-r-0">—</td>`;
+                        } else {
+                            const freqSub = currentAlgo === 'LFU'
+                                ? `<sub class="ml-0.5 text-[11px] font-semibold text-slate-600" style="line-height:0">${slot.freq}</sub>`
+                                : '';
+                            html += `<td class="py-2.5 px-2 font-bold text-slate-900 border-r border-slate-200 last:border-r-0 ${cellBg}">${slot.page}${freqSub}</td>`;
+                        }
+                    }
+                });
+                html += `</tr>`;
+            }
+
+            html += `<tr class="bg-white">`;
+            html += `<td class="sticky left-0 z-10 py-1.5 px-3 text-left text-xs font-bold text-rose-700 bg-rose-50 border-r border-slate-200">Evicted</td>`;
+            simulatedSteps.forEach((st, col) => {
+                if (col > visStepIndex) {
+                    html += `<td class="py-1.5 px-2 text-slate-300 border-r border-slate-200 last:border-r-0">—</td>`;
+                } else if (st.evicted !== null) {
+                    html += `<td class="py-1.5 px-2 text-sm font-semibold italic text-rose-700 line-through decoration-rose-500 border-r border-slate-200 last:border-r-0">${st.evicted}</td>`;
+                } else {
+                    html += `<td class="py-1.5 px-2 border-r border-slate-200 last:border-r-0"></td>`;
+                }
+            });
+            html += `</tr>`;
+            html += `</tbody>`;
+            table.innerHTML = html;
+
+            document.getElementById('vis-lfu-legend').classList.toggle('hidden', currentAlgo !== 'LFU');
+            document.getElementById('vis-reasoning-text').textContent = simulatedSteps[visStepIndex].reason;
+
+            const revealed = simulatedSteps.slice(0, visStepIndex + 1);
+            const refsSoFar = revealed.length;
+            const faultsSoFar = revealed.filter(s => s.isFault).length;
+            const hitsSoFar = refsSoFar - faultsSoFar;
+            const hitPct = ((hitsSoFar / refsSoFar) * 100).toFixed(1);
+            const missPct = ((faultsSoFar / refsSoFar) * 100).toFixed(1);
+
+            document.getElementById('vis-metrics-row').innerHTML = renderSummaryBadgesHTML(refsSoFar, faultsSoFar, hitsSoFar, hitPct, missPct);
+        }
+
+        function escapeHtml(unsafe) {
+            return String(unsafe)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        window.onload = function () {
+            initExamSession(null);
+            generateAccessProblem();
+            runCustomCalc();
+            rebuildReplacementSession();
+        };
+    </script>
+</body>
+</html>
