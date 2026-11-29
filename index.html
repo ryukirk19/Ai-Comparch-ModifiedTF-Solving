@@ -64,7 +64,7 @@
                             <span class="hidden sm:inline">IT51 Computer Architecture &mdash; All-in-One Study Hub</span>
                         </h1>
                         <p class="hidden sm:block text-xs text-slate-500 font-medium">
-                            Modified True or False (64 Items) &amp; Cache Memory Problem Solving
+                            Modified T/F (64 Items) &bull; Cache Problem Solving &bull; Cache &amp; Memory Basics
                         </p>
                     </div>
                 </div>
@@ -80,14 +80,14 @@
             </div>
 
             <!-- Primary Mode Tabs -->
-            <nav class="grid grid-cols-2 gap-2 -mb-px md:flex md:space-x-6 overflow-x-auto no-scrollbar" aria-label="Primary Tabs">
+            <nav class="grid grid-cols-3 gap-2 -mb-px md:flex md:space-x-6 overflow-x-auto no-scrollbar" aria-label="Primary Tabs">
                 <button type="button" id="main-tab-exam" onclick="switchPrimaryMode('exam')"
                     class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2">
                     <svg class="hidden md:block w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <span class="md:hidden leading-tight">Part 1: True or False</span>
-                    <span class="hidden md:inline">Part 1: Modified True or False (64 Items)</span>
+                    <span class="hidden md:inline">Part 1: Modified T/F (64 Items)</span>
                 </button>
                 <button type="button" id="main-tab-solver" onclick="switchPrimaryMode('solver')"
                     class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2">
@@ -95,7 +95,15 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                     </svg>
                     <span class="md:hidden leading-tight">Part 2: Cache Solving</span>
-                    <span class="hidden md:inline">Part 2: Cache Memory Problem Solving</span>
+                    <span class="hidden md:inline">Part 2: Cache Problem Solving</span>
+                </button>
+                <button type="button" id="main-tab-cache" onclick="switchPrimaryMode('cache')"
+                    class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2">
+                    <svg class="hidden md:block w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                    </svg>
+                    <span class="md:hidden leading-tight">Part 3: Cache Basics</span>
+                    <span class="hidden md:inline">Part 3: Cache &amp; Memory Basics</span>
                 </button>
             </nav>
         </div>
@@ -583,6 +591,10 @@
                             class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
                             Slide 24 LFU Example (7,0,1,2,0,3,0,4,0,3,0,2 &mdash; 3 frames)
                         </button>
+                        <button type="button" onclick="applyReplacementPreset('slide25')"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800">
+                            Slide 25 LFU Example continued (&hellip;1,2,6,2,1,2,1,2,5,2,8 &mdash; 3 frames)
+                        </button>
                         <button type="button" onclick="toggleAddressConverter()"
                             class="px-3 py-1.5 rounded-lg border border-slate-900 bg-white hover:bg-slate-50 text-xs font-bold text-slate-900">
                             Slide 12 Address-to-String Converter (0110, 0432, 0101, 0612...)
@@ -599,7 +611,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div class="sm:col-span-3">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">CPU Requested Addresses</label>
-                            <input type="text" id="addr-input" value="0110, 0432, 0101, 0612, 0102, 0103, 0101, 0611, 0102, 0103, 0302, 0104"
+                            <input type="text" id="addr-input" value="0110, 0432, 0101, 0612, 0102, 0103, 0104, 0101, 0611, 0102, 0103, 0302"
                                 oninput="updateAddressPreview()"
                                 class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs font-medium outline-none focus:border-slate-900">
                         </div>
@@ -612,7 +624,7 @@
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <p id="addr-preview" class="font-mono text-xs text-slate-700">
-                            Reduced Reference String: <strong class="text-slate-900">1, 4, 1, 6, 1, 6, 1, 3, 1</strong>
+                            Reduced Reference String: <strong class="text-slate-900">1, 4, 1, 6, 1, 6, 1, 3</strong>
                         </p>
                         <button type="button" onclick="applyConvertedAddresses()"
                             class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
@@ -631,6 +643,8 @@
                             <option value="OPT">Optimal (OPT &bull; Slide 19)</option>
                             <option value="LRU">LRU (Least Recently Used &bull; Slide 21)</option>
                             <option value="LFU">LFU (Least Frequently Used + FIFO tie &bull; Slide 23)</option>
+                            <option value="MFU">MFU (Most Frequently Used + FIFO tie &bull; Slide 26)</option>
+                            <option value="RANDOM">Random (Slide 14)</option>
                         </select>
                     </div>
 
@@ -677,7 +691,7 @@
                     <div>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900">Solve-Yourself Practice Mode</h3>
                         <p class="text-xs text-slate-500 mt-0.5">
-                            Click each column's status cell to toggle <strong class="text-slate-800">Hit (&#10003;)</strong> vs. <strong class="text-slate-800">Fault (*)</strong>, enter the resident page numbers in the frame slots, then click <strong>Grade My Grid</strong>.
+                            Click each column's status cell to toggle <strong class="text-slate-800">Hit (&#10003;)</strong> vs. <strong class="text-slate-800">Fault (*)</strong>, enter the resident page numbers in the frame slots, then click <strong>Grade My Grid</strong>. Like the lecture table, <strong class="text-slate-800">Frame 1 holds the newest page</strong> (most recently used for LRU), so the slots match the Step-by-Step solution row for row.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -737,12 +751,12 @@
                             class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
                             Reset
                         </button>
-                        <button type="button" onclick="visPrev()"
-                            class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                        <button type="button" id="btn-vis-prev" onclick="visPrev()"
+                            class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed">
                             &larr; Prev
                         </button>
-                        <button type="button" onclick="visNext()"
-                            class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+                        <button type="button" id="btn-vis-next" onclick="visNext()"
+                            class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed">
                             Next Step &rarr;
                         </button>
                         <button type="button" onclick="visSolveAll()"
@@ -769,10 +783,10 @@
                     crossed-out page below the column is the evicted victim.
                 </p>
                 <p id="vis-lfu-legend" class="hidden text-[11px] font-medium text-slate-500">
-                    LFU cell format: the big number is the resident <span class="font-mono font-semibold text-slate-700">page</span>,
+                    Counted cell format: the big number is the resident <span class="font-mono font-semibold text-slate-700">page</span>,
                     the small subscript is its <span class="font-mono font-semibold text-slate-700">reference count</span>
                     (e.g. <span class="font-mono font-semibold text-slate-700">3<sub class="ml-0.5 text-[11px] font-semibold text-slate-600" style="line-height:0">2</sub></span>
-                    = page 3 used 2 times). The lowest count is evicted; ties go to the oldest resident page.
+                    = page 3 used 2 times). LFU evicts the lowest count and MFU the highest; ties go to the oldest resident page.
                 </p>
 
                 <!-- Step Reasoning Callout -->
@@ -791,6 +805,328 @@
 
     </main>
 
+    <!-- ========================================================================= -->
+    <!-- PART 3: CACHE & MEMORY BASICS (INTERACTIVE)                               -->
+    <!-- ========================================================================= -->
+    <main id="section-cache" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Memory Hierarchy Explorer -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Cache &amp; Memory Basics &mdash; Interactive</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        From your notes: cache holds groups copied <strong class="text-slate-700">via block</strong> from main memory, and as you go down a level the size gets bigger while speed gets slower.
+                    </p>
+                </div>
+                <span class="text-xs font-mono font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded whitespace-nowrap self-start">smaller = faster</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
+                <div class="space-y-2">
+                    <button type="button" id="hier-0" onclick="selectHierarchyLevel(0)"
+                        class="w-full text-left rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-4 py-3">
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-slate-900">CPU Registers</span>
+                            <span class="text-[11px] font-mono font-semibold text-slate-500">&lt; 1 ns</span>
+                        </span>
+                        <span class="block text-[11px] text-slate-500 mt-0.5">a few hundred bytes &bull; inside the CPU</span>
+                    </button>
+                    <button type="button" id="hier-1" onclick="selectHierarchyLevel(1)"
+                        class="w-full text-left rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-4 py-3">
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-slate-900">Cache Memory</span>
+                            <span class="text-[11px] font-mono font-semibold text-slate-500">t<sub>c</sub></span>
+                        </span>
+                        <span class="block text-[11px] text-slate-500 mt-0.5">KB &ndash; MB &bull; copies of recent blocks</span>
+                    </button>
+                    <button type="button" id="hier-2" onclick="selectHierarchyLevel(2)"
+                        class="w-full text-left rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-4 py-3">
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-slate-900">Main Memory (RAM)</span>
+                            <span class="text-[11px] font-mono font-semibold text-slate-500">t<sub>m</sub></span>
+                        </span>
+                        <span class="block text-[11px] text-slate-500 mt-0.5">GB &bull; everything we need is here</span>
+                    </button>
+                    <button type="button" id="hier-3" onclick="selectHierarchyLevel(3)"
+                        class="w-full text-left rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-4 py-3">
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-slate-900">Secondary Storage</span>
+                            <span class="text-[11px] font-mono font-semibold text-slate-500">ms</span>
+                        </span>
+                        <span class="block text-[11px] text-slate-500 mt-0.5">TB &bull; permanent copies</span>
+                    </button>
+                </div>
+                <div id="hier-detail" class="bg-slate-50 border border-slate-200 rounded-lg p-5"></div>
+            </div>
+        </div>
+
+        <!-- Block Transfer Simulator -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">1. Cache &harr; Main Memory Block Transfer</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Click any main-memory block, or use the guided trace to step through a reference string and watch the cache fill.</p>
+                </div>
+                <button type="button" onclick="resetCacheDemo()"
+                    class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 self-start sm:self-auto">
+                    Reset Demo
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:max-w-md">
+                <div>
+                    <label for="cache-tc" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">t<sub>c</sub> (cache, ns)</label>
+                    <input type="number" id="cache-tc" value="10" min="0" placeholder="10" autocomplete="off" oninput="onCacheCostsChanged()" onblur="normalizeCacheCosts()"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 outline-none focus:border-slate-900">
+                </div>
+                <div>
+                    <label for="cache-tm" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">t<sub>m</sub> (memory, ns)</label>
+                    <input type="number" id="cache-tm" value="100" min="0" placeholder="100" autocomplete="off" oninput="onCacheCostsChanged()" onblur="normalizeCacheCosts()"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 outline-none focus:border-slate-900">
+                </div>
+            </div>
+
+            <!-- Guided step-by-step trace for this simulator -->
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-2.5">
+                <div class="flex flex-col lg:flex-row lg:items-end gap-2.5">
+                    <div class="flex-grow">
+                        <label for="cache-guide-ref" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Guided Reference String (blocks)</label>
+                        <input type="text" id="cache-guide-ref" value="1, 6, 7, 11, 1, 6, 1, 13, 1" placeholder="e.g., 1, 6, 7, 11, 1, 6, 1, 13, 1" autocomplete="off" oninput="rebuildCacheGuide()"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs font-medium outline-none focus:border-slate-900">
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="btn-cguide-prev" onclick="cacheGuidePrev()"
+                            class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed">
+                            &larr; Prev
+                        </button>
+                        <button type="button" id="btn-cguide-next" onclick="cacheGuideNext()"
+                            class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed">
+                            Next Step &rarr;
+                        </button>
+                        <button type="button" onclick="cacheGuideSolveAll()"
+                            class="px-3.5 py-2 rounded-lg border border-slate-900 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-900">
+                            Show Full Solution
+                        </button>
+                    </div>
+                </div>
+                <p id="cache-guide-error" class="hidden text-xs font-semibold text-rose-600"></p>
+                <div class="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3">
+                    <span id="cache-guide-counter" class="text-[11px] font-mono font-bold text-slate-600 whitespace-nowrap">Step 0 of 9</span>
+                    <p id="cache-guide-reason" class="text-xs text-slate-800 leading-relaxed">Press Next Step to start the guided trace.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                    <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Processor</p>
+                            <p class="text-sm font-bold">CPU requests one block</p>
+                        </div>
+                        <span class="font-mono text-[11px] bg-white/10 border border-white/20 rounded px-2 py-1">address in</span>
+                    </div>
+                    <p class="text-center text-slate-400 text-[11px] font-mono">checked first &darr; t<sub>c</sub></p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Cache</span>
+                            <span class="text-[11px] font-mono text-slate-500">4 blocks</span>
+                        </div>
+                        <div id="cache-slots" class="grid grid-cols-2 gap-2"></div>
+                        <p class="text-[11px] text-slate-500 mt-2">Hit &rarr; read from here. Miss &rarr; copy the block up from main memory.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Main Memory</span>
+                        <span class="text-[11px] font-mono text-slate-500">t<sub>m</sub> access</span>
+                    </div>
+                    <div id="mm-grid" class="grid grid-cols-3 gap-2"></div>
+                    <p class="text-[11px] text-slate-500 mt-2">15 blocks &bull; data moves between levels in groups called blocks.</p>
+                </div>
+            </div>
+
+            <div id="cache-stats" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">References (n)</span>
+                    <p id="cache-stat-n" class="font-mono text-base sm:text-lg font-bold text-slate-900 mt-0.5">0</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Hits</span>
+                    <p id="cache-stat-hits" class="font-mono text-base sm:text-lg font-bold text-emerald-700 mt-0.5">0</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Misses (x)</span>
+                    <p id="cache-stat-misses" class="font-mono text-base sm:text-lg font-bold text-rose-700 mt-0.5">0</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Hit Ratio (h)</span>
+                    <p id="cache-stat-h" class="font-mono text-base sm:text-lg font-bold text-emerald-700 mt-0.5">&mdash;</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3 col-span-2 sm:col-span-1">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Avg Access (t<sub>a</sub>)</span>
+                    <p id="cache-stat-ta" class="font-mono text-base sm:text-lg font-bold text-slate-900 mt-0.5">&mdash;</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Average Access Time</p>
+                <p id="cache-formula" class="font-mono text-xs sm:text-sm font-semibold text-slate-900"></p>
+                <p class="text-[11px] text-slate-500 mt-1">h = (n &minus; x) / n &bull; every reference pays t<sub>c</sub>; only misses add t<sub>m</sub>.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Access Log</span>
+                <ul id="cache-log" class="space-y-1.5 text-xs text-slate-700"></ul>
+            </div>
+        </div>
+
+        <!-- Step-by-Step Trace -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">2. Step-by-Step Solution &amp; Trace</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Follow one reference string column by column: status, cache contents, evicted block, and the reason for every step. This worksheet is separate from the guided trace above and supports 1&ndash;8 slots.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="cacheTraceReset()"
+                        class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                        Reset
+                    </button>
+                    <button type="button" id="btn-ctrace-prev" onclick="cacheTracePrev()"
+                        class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed">
+                        &larr; Prev
+                    </button>
+                    <button type="button" id="btn-ctrace-next" onclick="cacheTraceNext()"
+                        class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed">
+                        Next Step &rarr;
+                    </button>
+                    <button type="button" onclick="cacheTraceSolveAll()"
+                        class="px-3.5 py-2 rounded-lg border border-slate-900 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-900">
+                        Show Full Solution
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                    <label for="cache-trace-ref" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Reference String (blocks)</label>
+                    <input type="text" id="cache-trace-ref" value="1, 6, 7, 11, 1, 6, 1, 13, 1" autocomplete="off" oninput="rebuildCacheTrace()"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs font-medium outline-none focus:border-slate-900">
+                </div>
+                <div>
+                    <label for="cache-trace-slots" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Cache Slots</label>
+                    <input type="number" id="cache-trace-slots" value="4" min="1" max="8" autocomplete="off" oninput="rebuildCacheTrace()"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold outline-none focus:border-slate-900">
+                </div>
+            </div>
+            <p id="cache-trace-error" class="hidden text-xs font-semibold text-rose-600"></p>
+
+            <p class="flex items-center gap-1 text-[11px] font-medium text-slate-500 lg:hidden">
+                <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-4 5 4 5m8-10l4 5-4 5"></path>
+                </svg>
+                Swipe the table sideways to follow every step.
+            </p>
+            <div class="overflow-x-auto scroll-x border border-slate-200 rounded-lg">
+                <table id="cache-trace-table" class="w-full border-collapse text-center font-mono text-sm"></table>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Step Explanation</span>
+                    <span id="cache-trace-counter" class="text-[11px] font-semibold text-slate-500">Showing Step 1 of 9</span>
+                </div>
+                <p id="cache-trace-reason" class="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed"></p>
+            </div>
+
+            <div id="cache-trace-metrics" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">References (n)</span>
+                    <p id="trace-stat-n" class="font-mono text-base sm:text-lg font-bold text-slate-900 mt-0.5">0</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Hits</span>
+                    <p id="trace-stat-hits" class="font-mono text-base sm:text-lg font-bold text-emerald-700 mt-0.5">0</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Misses (x)</span>
+                    <p id="trace-stat-misses" class="font-mono text-base sm:text-lg font-bold text-rose-700 mt-0.5">0</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Hit Ratio (h)</span>
+                    <p id="trace-stat-h" class="font-mono text-base sm:text-lg font-bold text-emerald-700 mt-0.5">&mdash;</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-3 col-span-2 sm:col-span-1">
+                    <span class="text-[11px] font-bold uppercase text-slate-500 block">Avg Access (t<sub>a</sub>)</span>
+                    <p id="trace-stat-ta" class="font-mono text-base sm:text-lg font-bold text-slate-900 mt-0.5">&mdash;</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Address to Block Calculator -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">3. Memory Address &rarr; Block Number</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Slide 12 numbers pages from 0 (page = &lfloor;address / locations per block&rfloor;). The demo grid is labeled 1&ndash;15 like your notebook, so its block number is the page number + 1.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                    <label for="cache-addr" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Address</label>
+                    <input type="number" id="cache-addr" value="110" min="0" autocomplete="off" oninput="updateCacheAddressResult()"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 outline-none focus:border-slate-900">
+                </div>
+                <div>
+                    <label for="cache-block-size" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Locations / Block</label>
+                    <input type="number" id="cache-block-size" value="100" min="1" autocomplete="off" oninput="updateCacheAddressResult()"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-semibold text-slate-900 outline-none focus:border-slate-900">
+                </div>
+                <div class="flex items-end">
+                    <button type="button" onclick="requestBlockFromAddress()"
+                        class="w-full px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                        Request This Block
+                    </button>
+                </div>
+                <div class="flex items-end">
+                    <p class="text-[11px] font-mono text-slate-500 leading-snug">Page = &lfloor;address / block size&rfloor; (Slide 12, starts at 0)<br>Block label = page + 1 (grid 1&ndash;15)</p>
+                </div>
+            </div>
+            <div id="cache-addr-result" class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-700"></div>
+        </div>
+
+        <!-- Concept Check -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-3">
+            <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">4. Check Yourself</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Cover the answer, say it out loud, then reveal.</p>
+            </div>
+            <div id="concept-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="border border-slate-200 rounded-lg p-4">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900">A smaller memory level is generally faster than a larger one.</p>
+                    <button type="button" id="concept-btn-0" onclick="toggleConcept(0)" class="mt-2 text-xs font-bold text-slate-900 underline hover:text-slate-700">Show answer</button>
+                    <p id="concept-ans-0" class="hidden mt-2 text-xs text-slate-700"><strong class="text-emerald-700">TRUE</strong> &mdash; registers &gt; cache &gt; RAM &gt; disk in speed; smaller is faster.</p>
+                </div>
+                <div class="border border-slate-200 rounded-lg p-4">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900">The CPU checks main memory first, then the cache.</p>
+                    <button type="button" id="concept-btn-1" onclick="toggleConcept(1)" class="mt-2 text-xs font-bold text-slate-900 underline hover:text-slate-700">Show answer</button>
+                    <p id="concept-ans-1" class="hidden mt-2 text-xs text-slate-700"><strong class="text-rose-700">FALSE</strong> &mdash; the cache is checked first; main memory is the slower backup that holds everything.</p>
+                </div>
+                <div class="border border-slate-200 rounded-lg p-4">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900">On a cache miss, the needed block is copied from main memory into the cache.</p>
+                    <button type="button" id="concept-btn-2" onclick="toggleConcept(2)" class="mt-2 text-xs font-bold text-slate-900 underline hover:text-slate-700">Show answer</button>
+                    <p id="concept-ans-2" class="hidden mt-2 text-xs text-slate-700"><strong class="text-emerald-700">TRUE</strong> &mdash; groups move via block; the miss pays t<sub>m</sub> for the copy.</p>
+                </div>
+                <div class="border border-slate-200 rounded-lg p-4">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900">t<sub>m</sub> is the time to read the cache.</p>
+                    <button type="button" id="concept-btn-3" onclick="toggleConcept(3)" class="mt-2 text-xs font-bold text-slate-900 underline hover:text-slate-700">Show answer</button>
+                    <p id="concept-ans-3" class="hidden mt-2 text-xs text-slate-700"><strong class="text-rose-700">FALSE</strong> &mdash; t<sub>c</sub> is the cache access time; t<sub>m</sub> is the main-memory access time.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
     <!-- Footer -->
     <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-8">
         IT51 Computer Architecture &bull; Complete Review &amp; Problem-Solving Hub
@@ -798,28 +1134,25 @@
 
     <script>
         // =========================================================================
-        // PRIMARY TAB NAVIGATION (PART 1 EXAM VS. PART 2 CACHE SOLVER)
+        // PRIMARY TAB NAVIGATION (PART 1 EXAM, PART 2 SOLVER, PART 3 CACHE BASICS)
         // =========================================================================
         function switchPrimaryMode(mode) {
-            const tabExam = document.getElementById('main-tab-exam');
-            const tabSolver = document.getElementById('main-tab-solver');
-            const secExam = document.getElementById('section-exam');
-            const secSolver = document.getElementById('section-solver');
-            const statusArea = document.getElementById('header-status-area');
+            const tabActive = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2";
+            const tabIdle = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
 
-            if (mode === 'exam') {
-                tabExam.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2";
-                tabSolver.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
-                secExam.classList.remove('hidden');
-                secSolver.classList.add('hidden');
-                statusArea.classList.remove('hidden');
-            } else {
-                tabSolver.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2";
-                tabExam.className = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
-                secSolver.classList.remove('hidden');
-                secExam.classList.add('hidden');
-                statusArea.classList.add('hidden');
-            }
+            ['exam', 'solver', 'cache'].forEach(m => {
+                const tab = document.getElementById('main-tab-' + m);
+                const section = document.getElementById('section-' + m);
+                if (m === mode) {
+                    tab.className = tabActive;
+                    section.classList.remove('hidden');
+                } else {
+                    tab.className = tabIdle;
+                    section.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('header-status-area').classList.toggle('hidden', mode !== 'exam');
         }
 
         // =========================================================================
@@ -915,12 +1248,12 @@
                 id: 8,
                 module: "Instruction Set",
                 slide: "Slide 7",
-                beforeText: "Memory informs the CPU that it has completed its read or write request through a ",
+                beforeText: "During CPU-memory handshaking, memory informs the CPU that it has completed its read or write request by sending the ",
                 boldText: "cache miss",
-                afterText: " signal during handshaking.",
+                afterText: " signal.",
                 isTrue: false,
-                answer: "Memory Function Complete (MFC)",
-                accepted: ["memory function complete", "mfc", "memory function complete (mfc)", "mfc signal"],
+                answer: "MFC",
+                accepted: ["mfc", "memory function complete", "memory function complete (mfc)"],
                 explanation: "Slide 7: During CPU-Memory handshaking, memory sends the Memory Function Complete (MFC) signal to synchronize with the CPU."
             },
             {
@@ -1039,7 +1372,7 @@
                 slide: "Slides 6 & 10",
                 beforeText: "Pipelining improves the ",
                 boldText: "latency",
-                afterText: " of a single instruction rather than the throughput of the entire workload.",
+                afterText: " of the entire workload rather than the time taken by an individual instruction.",
                 isTrue: false,
                 answer: "throughput",
                 accepted: ["throughput"],
@@ -1233,7 +1566,7 @@
                 slide: "Slide 4",
                 beforeText: "As you move away from the CPU down the memory hierarchy, memory becomes ",
                 boldText: "faster",
-                afterText: " and smaller in capacity.",
+                afterText: " and larger in capacity.",
                 isTrue: false,
                 answer: "slower",
                 accepted: ["slower", "slow"],
@@ -1267,13 +1600,13 @@
                 id: 37,
                 module: "Memory",
                 slide: "Slide 6",
-                beforeText: "In modern primary memory subsystems, ",
+                beforeText: "In the primary memory subsystem, the ",
                 boldText: "L3",
-                afterText: " cache is located directly inside the CPU core alongside the registers, while L1 and L2 sit outside.",
+                afterText: " cache is located inside the CPU itself, alongside the processor.",
                 isTrue: false,
                 answer: "L1/L2",
                 accepted: ["l1/l2", "l1 and l2", "l1", "l2"],
-                explanation: "Slide 6: L1 and L2 caches are integrated directly on the CPU chip, while L3 sits between L1/L2 and Main Memory."
+                explanation: "Slide 6: The diagram places L1/L2 cache inside the CPU oval, with L3 as a separate cache block outside the CPU and Main Memory beyond that."
             },
             {
                 id: 38,
@@ -1363,13 +1696,13 @@
                 id: 45,
                 module: "Memory",
                 slide: "Slide 15",
-                beforeText: "",
-                boldText: "Permanent",
-                afterText: " memory components, such as RAM sticks and internal hard disks, can be safely removed while the computer unit is powered on.",
+                beforeText: "Optical disks, USB drives, and hot swappable disks are examples of ",
+                boldText: "permanent",
+                afterText: " memory elements.",
                 isTrue: false,
                 answer: "Removable",
                 accepted: ["removable", "removable memory"],
-                explanation: "Slide 15: Removable elements (optical disks, USB drives, hot-swappable disks) can be removed without powering off; permanent components cannot."
+                explanation: "Slide 15: Removable elements (optical disks, USB drives, hot swappable disks) can be removed without powering off; permanent components such as RAM and hard disks cannot."
             },
             {
                 id: 46,
@@ -1387,12 +1720,12 @@
                 id: 47,
                 module: "Memory",
                 slide: "Slide 19",
-                beforeText: "",
-                boldText: "DDR4",
-                afterText: " (fourth-generation Double Data Rate) RAM is fully backward-compatible with DDR3 motherboard slots.",
+                beforeText: "DDR4 (fourth-generation Double Data Rate) RAM is ",
+                boldText: "backward-compatible",
+                afterText: " with DDR3 motherboard slots.",
                 isTrue: false,
-                answer: "not compatible",
-                accepted: ["not compatible", "incompatible", "not backward-compatible", "not backward compatible"],
+                answer: "incompatible",
+                accepted: ["incompatible", "not compatible", "not backward-compatible", "not backward compatible"],
                 explanation: "Slide 19: DDR4 has different pinouts, notch positions, and voltage specifications, making it incompatible with earlier DDR generations."
             },
             {
@@ -1521,9 +1854,9 @@
                 id: 58,
                 module: "Cache Memory",
                 slide: "Slide 15",
-                beforeText: "In the ",
-                boldText: "FIFO",
-                afterText: " replacement policy, incoming pages are inserted at the tail of the queue and evicted pages are removed from the tail of the queue.",
+                beforeText: "In the FIFO replacement policy, incoming pages are inserted at the tail of the queue and evicted pages are removed from the ",
+                boldText: "tail of the queue",
+                afterText: ".",
                 isTrue: false,
                 answer: "head",
                 accepted: ["head", "front"],
@@ -1546,12 +1879,12 @@
                 module: "Cache Memory",
                 slide: "Slide 19",
                 beforeText: "The ",
-                boldText: "Optimal Algorithm",
-                afterText: " guarantees the lowest page fault rate by replacing the page that has not been used for the longest period in the past.",
+                boldText: "LRU",
+                afterText: " algorithm guarantees the lowest page fault rate by replacing the page that will not be used for the longest period of time in the future.",
                 isTrue: false,
-                answer: "will not be used for the longest period of time",
-                accepted: ["will not be used for the longest period of time", "will not be used for the longest time", "will not be used longest in the future", "in the future"],
-                explanation: "Slide 19: Optimal looks forward in the reference string and evicts the page that will not be used for the longest period in the future."
+                answer: "Optimal",
+                accepted: ["optimal", "opt", "optimal algorithm", "the optimal algorithm"],
+                explanation: "Slide 19: The Optimal algorithm looks forward in the reference string and evicts the page that will not be used for the longest period in the future. Slide 21: LRU only approximates it using past use."
             },
             {
                 id: 61,
@@ -1569,9 +1902,9 @@
                 id: 62,
                 module: "Cache Memory",
                 slide: "Slide 23",
-                beforeText: "In ",
-                boldText: "Least Frequently Used (LFU)",
-                afterText: " replacement, when two pages tie for the smallest reference count, Random replacement is used to resolve the tie.",
+                beforeText: "In Least Frequently Used (LFU) replacement, when two pages tie for the smallest reference count, ",
+                boldText: "Random",
+                afterText: " replacement is used to resolve the tie.",
                 isTrue: false,
                 answer: "FIFO",
                 accepted: ["fifo", "first-in first-out", "first in first out"],
@@ -1625,6 +1958,11 @@
         }
 
         function selectExamFilter(filterKey) {
+            const quizVisible = !document.getElementById('quiz-container').classList.contains('hidden');
+            if (quizVisible && userHistory.length > 0 &&
+                !confirm("Start a new set? Your current exam progress will be lost.")) {
+                return;
+            }
             activeExamFilter = filterKey;
             const keys = ['ALL', 'QUICK', 'Instruction Set', 'CPU Pipelining', 'Memory', 'Cache Memory'];
             keys.forEach(k => {
@@ -1668,7 +2006,7 @@
         }
 
         function retryCurrentExam() {
-            initExamSession(null);
+            initExamSession(sessionQuestions);
         }
 
         function retryMissedOnly() {
@@ -1853,7 +2191,7 @@
         function updateExamLiveScore() {
             const attempted = userHistory.length;
             const acc = attempted > 0 ? Math.round((examScore / attempted) * 100) : 0;
-            document.getElementById('live-score').textContent = `${examScore} / ${attempted}`;
+            document.getElementById('live-score').textContent = `${examScore} / ${sessionQuestions.length}`;
             document.getElementById('live-accuracy').textContent = `(${acc}%)`;
         }
 
@@ -1862,10 +2200,12 @@
             document.getElementById('summary-container').classList.remove('hidden');
 
             const attempted = userHistory.length;
+            const total = sessionQuestions.length;
             const pct = attempted > 0 ? Math.round((examScore / attempted) * 100) : 0;
+            const finished = attempted === total;
 
-            document.getElementById('final-score-fraction').textContent = `${examScore} / ${attempted}`;
-            document.getElementById('final-score-percentage').textContent = `${pct}% Score`;
+            document.getElementById('final-score-fraction').textContent = `${examScore} / ${total}`;
+            document.getElementById('final-score-percentage').textContent = attempted > 0 ? `${pct}% Accuracy` : `0% Score`;
 
             const badgeBox = document.getElementById('score-badge-box');
             const heading = document.getElementById('summary-heading');
@@ -1874,6 +2214,10 @@
             if (attempted === 0) {
                 heading.textContent = "No Items Answered Yet";
                 subheading.textContent = "Answer questions in Part 1 to view your per-module mastery progress.";
+                badgeBox.className = "inline-flex flex-col items-center justify-center px-6 py-4 rounded-xl bg-slate-900 text-white mb-4";
+            } else if (!finished) {
+                heading.textContent = "Quiz Ended Early";
+                subheading.textContent = `You answered ${attempted} of ${total} items with ${pct}% accuracy. Finish the remaining items to complete the score.`;
                 badgeBox.className = "inline-flex flex-col items-center justify-center px-6 py-4 rounded-xl bg-slate-900 text-white mb-4";
             } else if (pct === 100) {
                 heading.textContent = "Perfect Score — 100%!";
@@ -1997,10 +2341,12 @@
         let accessSolvedCount = 0;
         let accessAttemptCount = 0;
         let accessProblemScored = false;
+        let accessProblemSolved = false;
         let customCalcMode = 'A';
 
         function generateAccessProblem() {
             accessProblemScored = false;
+            accessProblemSolved = false;
             const formType = Math.random() < 0.55 ? 1 : 2;
             const tcOptions = [2, 4, 5, 8, 10, 12, 15];
             const tmOptions = [50, 60, 80, 100, 120, 150, 200];
@@ -2111,10 +2457,13 @@
             const allOk = okH && okM && okTa;
             if (!accessProblemScored) {
                 accessAttemptCount++;
-                if (allOk) accessSolvedCount++;
                 accessProblemScored = true;
-                document.getElementById('prob-score-pill').textContent = `Solved: ${accessSolvedCount} / ${accessAttemptCount}`;
             }
+            if (allOk && !accessProblemSolved) {
+                accessSolvedCount++;
+                accessProblemSolved = true;
+            }
+            document.getElementById('prob-score-pill').textContent = `Solved: ${accessSolvedCount} / ${accessAttemptCount}`;
 
             renderAccessWorkedSolution(allOk ? 'Correct!' : 'Review Corrections');
         }
@@ -2248,7 +2597,9 @@
             FIFO: "<strong>FIFO (Slide 15):</strong> Memory is treated as a queue. New pages enter at the tail, and when a page fault occurs on a full cache, the oldest resident page at the head is evicted.",
             OPT: "<strong>Optimal (OPT &bull; Slide 19):</strong> Looks ahead in the reference string and evicts the page that will not be used for the longest period of time in the future.",
             LRU: "<strong>Least Recently Used (LRU &bull; Slide 21):</strong> Approximates Optimal by evicting the page that has not been used for the longest period of time in the past.",
-            LFU: "<strong>Least Frequently Used (LFU &bull; Slide 23):</strong> Tracks reference counts per resident page. Evicts the page with the lowest frequency count; <strong>FIFO</strong> resolves any ties."
+            LFU: "<strong>Least Frequently Used (LFU &bull; Slide 23):</strong> Tracks reference counts per resident page. Evicts the page with the lowest frequency count; <strong>FIFO</strong> resolves any ties.",
+            MFU: "<strong>Most Frequently Used (MFU &bull; Slide 26):</strong> Tracks reference counts per resident page and evicts the page with the highest count, reasoning that a page with the smallest count has just been loaded and has yet to be used. <strong>FIFO</strong> resolves any ties.",
+            RANDOM: "<strong>Random (Slide 14):</strong> Picks the victim page at random at fault time. There is no relationship between the pages or their use; the choice is made by a random number generator."
         };
 
         function switchReplacementMode(mode) {
@@ -2300,6 +2651,10 @@
                 refInput.value = "7, 0, 1, 2, 0, 3, 0, 4, 0, 3, 0, 2";
                 frameSel.value = "3";
                 algoSel.value = "LFU";
+            } else if (preset === 'slide25') {
+                refInput.value = "7, 0, 1, 2, 0, 3, 0, 4, 0, 3, 0, 2, 1, 2, 6, 2, 1, 2, 1, 2, 5, 2, 8";
+                frameSel.value = "3";
+                algoSel.value = "LFU";
             }
             rebuildReplacementSession();
         }
@@ -2310,24 +2665,39 @@
             updateAddressPreview();
         }
 
-        function computeReducedAddresses() {
+        function parseAddressInputs() {
             const raw = document.getElementById('addr-input').value;
-            const pageSize = Math.max(1, parseInt(document.getElementById('addr-page-size').value, 10) || 100);
+            const sizeRaw = parseInt(document.getElementById('addr-page-size').value, 10);
+            const pageSize = isNaN(sizeRaw) ? 100 : Math.max(1, sizeRaw);
             const tokens = raw.split(/[\s,]+/).filter(Boolean);
-            const pages = tokens.map(t => Math.floor(parseInt(t, 10) / pageSize)).filter(n => !isNaN(n));
-            const reduced = [];
-            for (const p of pages) {
-                if (reduced.length === 0 || reduced[reduced.length - 1] !== p) {
-                    reduced.push(p);
+            const pages = [];
+            const invalid = [];
+            tokens.forEach(t => {
+                const v = Number(t);
+                if (!Number.isInteger(v) || v < 0) {
+                    invalid.push(t);
+                    return;
                 }
-            }
-            return reduced;
+                pages.push(Math.floor(v / pageSize));
+            });
+            const reduced = [];
+            pages.forEach(p => {
+                if (reduced.length === 0 || reduced[reduced.length - 1] !== p) reduced.push(p);
+            });
+            return { reduced, invalid };
+        }
+
+        function computeReducedAddresses() {
+            return parseAddressInputs().reduced;
         }
 
         function updateAddressPreview() {
-            const reduced = computeReducedAddresses();
+            const { reduced, invalid } = parseAddressInputs();
+            const warning = invalid.length > 0
+                ? ` <span class="text-rose-600">(ignored invalid token${invalid.length > 1 ? 's' : ''}: ${escapeHtml(invalid.join(', '))})</span>`
+                : '';
             document.getElementById('addr-preview').innerHTML =
-                `Reduced Reference String: <strong class="text-slate-900">${reduced.join(', ') || '(empty)'}</strong>`;
+                `Reduced Reference String: <strong class="text-slate-900">${reduced.join(', ') || '(empty)'}</strong>${warning}`;
         }
 
         function applyConvertedAddresses() {
@@ -2348,9 +2718,16 @@
             return nums;
         }
 
+        let randomState = 12345;
+        function nextRandom() {
+            randomState = (randomState * 1664525 + 1013904223) >>> 0;
+            return randomState / 4294967296;
+        }
+
         function simulateReplacement(refString, frameCount, algo) {
             const steps = [];
             let slots = Array(frameCount).fill(null);
+            if (algo === 'RANDOM') randomState = 12345;
 
             for (let t = 0; t < refString.length; t++) {
                 const page = refString[t];
@@ -2433,6 +2810,22 @@
                             evictedPage = slots[victimIdx].page;
                             const oldFreq = slots[victimIdx].freq;
                             reason = `Page Fault (*): Cache full. LFU evicts page ${evictedPage} (lowest count = ${oldFreq}, FIFO tie-breaker applied) and loads page ${page} with count 1.`;
+                        } else if (algo === 'MFU') {
+                            victimIdx = 0;
+                            for (let i = 1; i < frameCount; i++) {
+                                if (slots[i].freq > slots[victimIdx].freq) {
+                                    victimIdx = i;
+                                } else if (slots[i].freq === slots[victimIdx].freq && slots[i].loadedAt < slots[victimIdx].loadedAt) {
+                                    victimIdx = i;
+                                }
+                            }
+                            evictedPage = slots[victimIdx].page;
+                            const oldFreq = slots[victimIdx].freq;
+                            reason = `Page Fault (*): Cache full. MFU evicts page ${evictedPage} (highest count = ${oldFreq}, FIFO tie-breaker applied) and loads page ${page} with count 1.`;
+                        } else if (algo === 'RANDOM') {
+                            victimIdx = Math.floor(nextRandom() * frameCount);
+                            evictedPage = slots[victimIdx].page;
+                            reason = `Page Fault (*): Cache full. Random replacement evicts page ${evictedPage} (chosen by the random number generator) and loads page ${page}.`;
                         }
                         slots[victimIdx] = { page, loadedAt: t, lastUsed: t, freq: 1 };
                     }
@@ -2453,14 +2846,29 @@
             return steps;
         }
 
+        function clearReplacementOutputs() {
+            currentRefString = [];
+            simulatedSteps = [];
+            visStepIndex = 0;
+            practiceFaultState = [];
+            document.getElementById('practice-grid-table').innerHTML = '';
+            document.getElementById('visualizer-grid-table').innerHTML = '';
+            document.getElementById('practice-result-banner').classList.add('hidden');
+            document.getElementById('vis-step-counter').textContent = 'Showing Step 0 of 0';
+            document.getElementById('vis-reasoning-text').textContent = '';
+            document.getElementById('vis-metrics-row').innerHTML = '';
+            document.getElementById('vis-lfu-legend').classList.add('hidden');
+        }
+
         function rebuildReplacementSession() {
             const rawRef = document.getElementById('rep-ref-string').value;
             const parsed = parseRefString(rawRef);
             const errEl = document.getElementById('rep-error-msg');
 
-            if (!parsed || parsed.length === 0 || parsed.length > 20) {
-                errEl.textContent = "Please enter 1 to 20 valid non-negative integers separated by commas or spaces.";
+            if (!parsed || parsed.length === 0 || parsed.length > 30) {
+                errEl.textContent = "Please enter 1 to 30 valid non-negative integers separated by commas or spaces.";
                 errEl.classList.remove('hidden');
+                clearReplacementOutputs();
                 return;
             }
             errEl.classList.add('hidden');
@@ -2539,6 +2947,8 @@
         }
 
         function gradePracticeGrid() {
+            if (simulatedSteps.length === 0) return;
+
             let totalChecks = 0;
             let correctChecks = 0;
 
@@ -2558,50 +2968,28 @@
                     faultBtn.className = "w-full py-1 px-1.5 rounded text-xs font-bold bg-rose-600 text-white border border-rose-700";
                 }
 
-                // Set-membership grading per column so vertical slot arrangement does not unfairly penalize
-                const expectedPages = expectedStep.slots.filter(s => s !== null).map(s => s.page);
-                const expectedCounts = {};
-                expectedPages.forEach(p => expectedCounts[p] = (expectedCounts[p] || 0) + 1);
+                // Row order matches the step-by-step trace: newest resident page on top
+                const sortKey = currentAlgo === 'LRU' ? 'lastUsed' : 'loadedAt';
+                const expectedOrder = expectedStep.slots.filter(Boolean).sort((a, b) => b[sortKey] - a[sortKey]);
 
-                const userInputs = [];
                 for (let r = 0; r < currentFrameCount; r++) {
-                    const inp = document.getElementById(`prac-input-${r}-${col}`);
-                    const raw = inp.value.trim();
-                    const parsed = raw === '' ? null : parseInt(raw, 10);
-                    userInputs.push({ r, inp, parsed });
-                }
-
-                const matchedRows = new Set();
-                userInputs.forEach(item => {
-                    const expSlot = expectedStep.slots[item.r];
-                    const expVal = expSlot ? expSlot.page : null;
-                    if (item.parsed === expVal) {
-                        matchedRows.add(item.r);
-                        if (expVal !== null) expectedCounts[expVal]--;
-                    }
-                });
-
-                userInputs.forEach(item => {
                     totalChecks++;
-                    const td = document.getElementById(`prac-cell-${item.r}-${col}`);
-                    let isCellRight = false;
-
-                    if (matchedRows.has(item.r)) {
-                        isCellRight = true;
-                    } else if (item.parsed !== null && expectedCounts[item.parsed] > 0) {
-                        expectedCounts[item.parsed]--;
-                        isCellRight = true;
-                    }
+                    const inp = document.getElementById(`prac-input-${r}-${col}`);
+                    const td = document.getElementById(`prac-cell-${r}-${col}`);
+                    const raw = inp.value.trim();
+                    const parsed = raw === '' ? null : (Number.isInteger(Number(raw)) ? Number(raw) : NaN);
+                    const expectedPage = expectedOrder[r] ? expectedOrder[r].page : null;
+                    const isCellRight = expectedPage === null ? raw === '' : parsed === expectedPage;
 
                     if (isCellRight) {
                         correctChecks++;
                         td.className = "p-1.5 border-r border-slate-200 last:border-r-0 bg-emerald-50";
-                        item.inp.className = "w-11 h-9 text-center rounded border-2 border-emerald-600 bg-white font-mono text-sm font-bold text-emerald-950 outline-none";
+                        inp.className = "w-11 h-9 text-center rounded border-2 border-emerald-600 bg-white font-mono text-sm font-bold text-emerald-950 outline-none";
                     } else {
                         td.className = "p-1.5 border-r border-slate-200 last:border-r-0 bg-rose-50";
-                        item.inp.className = "w-11 h-9 text-center rounded border-2 border-rose-600 bg-white font-mono text-sm font-bold text-rose-950 outline-none";
+                        inp.className = "w-11 h-9 text-center rounded border-2 border-rose-600 bg-white font-mono text-sm font-bold text-rose-950 outline-none";
                     }
-                });
+                }
             }
 
             const totalRefs = simulatedSteps.length;
@@ -2673,11 +3061,13 @@
         }
 
         function visReset() {
+            if (simulatedSteps.length === 0) return;
             visStepIndex = 0;
             renderVisualizerTable();
         }
 
         function visSolveAll() {
+            if (simulatedSteps.length === 0) return;
             visStepIndex = simulatedSteps.length - 1;
             renderVisualizerTable();
         }
@@ -2685,6 +3075,18 @@
         function renderVisualizerTable() {
             const table = document.getElementById('visualizer-grid-table');
             const totalSteps = simulatedSteps.length;
+            const prevBtn = document.getElementById('btn-vis-prev');
+            const nextBtn = document.getElementById('btn-vis-next');
+            if (prevBtn) prevBtn.disabled = totalSteps === 0 || visStepIndex === 0;
+            if (nextBtn) nextBtn.disabled = totalSteps === 0 || visStepIndex >= totalSteps - 1;
+
+            if (totalSteps === 0) {
+                table.innerHTML = '';
+                document.getElementById('vis-step-counter').textContent = 'Showing Step 0 of 0';
+                document.getElementById('vis-reasoning-text').textContent = '';
+                document.getElementById('vis-metrics-row').innerHTML = '';
+                return;
+            }
             document.getElementById('vis-step-counter').textContent = `Showing Step ${visStepIndex + 1} of ${totalSteps}`;
 
             let html = `<thead>`;
@@ -2733,7 +3135,7 @@
                         if (!slot) {
                             html += `<td class="py-2.5 px-2 text-slate-300 border-r border-slate-200 last:border-r-0">—</td>`;
                         } else {
-                            const freqSub = currentAlgo === 'LFU'
+                            const freqSub = (currentAlgo === 'LFU' || currentAlgo === 'MFU')
                                 ? `<sub class="ml-0.5 text-[11px] font-semibold text-slate-600" style="line-height:0">${slot.freq}</sub>`
                                 : '';
                             html += `<td class="py-2.5 px-2 font-bold text-slate-900 border-r border-slate-200 last:border-r-0 ${cellBg}">${slot.page}${freqSub}</td>`;
@@ -2758,7 +3160,7 @@
             html += `</tbody>`;
             table.innerHTML = html;
 
-            document.getElementById('vis-lfu-legend').classList.toggle('hidden', currentAlgo !== 'LFU');
+            document.getElementById('vis-lfu-legend').classList.toggle('hidden', currentAlgo !== 'LFU' && currentAlgo !== 'MFU');
             document.getElementById('vis-reasoning-text').textContent = simulatedSteps[visStepIndex].reason;
 
             const revealed = simulatedSteps.slice(0, visStepIndex + 1);
@@ -2769,6 +3171,616 @@
             const missPct = ((faultsSoFar / refsSoFar) * 100).toFixed(1);
 
             document.getElementById('vis-metrics-row').innerHTML = renderSummaryBadgesHTML(refsSoFar, faultsSoFar, hitsSoFar, hitPct, missPct);
+        }
+
+        // =========================================================================
+        // PART 3: CACHE & MEMORY BASICS
+        // =========================================================================
+        const hierarchyLevels = [
+            { name: "CPU Registers", size: "a few hundred bytes", speed: "< 1 ns", role: "The fastest storage, built inside the CPU. It holds the values being used right now.", note: "Tiny, so only the current instruction's operands fit." },
+            { name: "Cache Memory", size: "KB – MB", speed: "t_c = 2–15 ns", role: "A small, fast copy of recently used main-memory blocks. The CPU checks it before main memory.", note: "Hit → served at t_c. Miss → the block is copied up from main memory." },
+            { name: "Main Memory (RAM)", size: "GB", speed: "t_m = 50–200 ns", role: "Everything we need is here. It is the backup that holds the full program and data.", note: "Bigger than cache but slower; a miss pays t_m." },
+            { name: "Secondary Storage", size: "TB", speed: "milliseconds", role: "Permanent copies of programs and files; much larger and much slower than RAM.", note: "Going down the hierarchy: bigger capacity, slower access." }
+        ];
+
+        function selectHierarchyLevel(idx) {
+            hierarchyLevels.forEach((lv, i) => {
+                document.getElementById('hier-' + i).className = "w-full text-left rounded-lg border px-4 py-3 " +
+                    (i === idx ? "border-slate-900 ring-2 ring-slate-900 bg-white" : "border-slate-200 bg-white hover:bg-slate-50");
+            });
+            const lv = hierarchyLevels[idx];
+            document.getElementById('hier-detail').innerHTML = `
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Level ${idx + 1} of 4</span>
+                <h3 class="text-base font-bold text-slate-900 mt-1">${lv.name}</h3>
+                <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">${lv.role}</p>
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <div class="bg-white border border-slate-200 rounded-lg p-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Size</span>
+                        <span class="font-mono text-sm font-bold text-slate-900">${lv.size}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Speed</span>
+                        <span class="font-mono text-sm font-bold text-slate-900">${lv.speed}</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-3">${lv.note}</p>
+            `;
+        }
+
+        const cacheDemo = {
+            slots: [null, null, null, null],
+            order: [],
+            refs: 0,
+            hits: 0,
+            misses: 0,
+            log: [],
+            last: null
+        };
+
+        const cacheGuide = {
+            steps: [],
+            index: -1,
+            manual: false
+        };
+
+        function cacheTc() {
+            const v = parseFloat(document.getElementById('cache-tc').value);
+            return isNaN(v) || v < 0 ? 10 : v;
+        }
+
+        function cacheTm() {
+            const v = parseFloat(document.getElementById('cache-tm').value);
+            return isNaN(v) || v < 0 ? 100 : v;
+        }
+
+        function requestBlock(block) {
+            const tc = cacheTc();
+            const tm = cacheTm();
+            if (cacheGuide.steps.length > 0 && cacheGuide.index >= 0) {
+                cacheGuide.manual = true;
+            }
+            cacheDemo.refs++;
+
+            const slot = cacheDemo.slots.indexOf(block);
+            if (slot !== -1) {
+                cacheDemo.hits++;
+                cacheDemo.last = { block: block, hit: true, slot: slot, victim: null };
+                cacheDemo.log.unshift(`Hit: block ${block} was already in cache slot ${slot + 1}. Pay t_c = ${tc} ns.`);
+            } else {
+                cacheDemo.misses++;
+                let slotIdx = cacheDemo.slots.indexOf(null);
+                let victim = null;
+                if (slotIdx === -1) {
+                    victim = cacheDemo.order.shift();
+                    slotIdx = cacheDemo.slots.indexOf(victim);
+                }
+                cacheDemo.slots[slotIdx] = block;
+                cacheDemo.order.push(block);
+                cacheDemo.last = { block: block, hit: false, slot: slotIdx, victim: victim };
+                cacheDemo.log.unshift(
+                    `Miss: block ${block} is not in cache. ` +
+                    (victim === null
+                        ? `Copy it from main memory into empty slot ${slotIdx + 1}`
+                        : `Copy it from main memory into slot ${slotIdx + 1}, evicting block ${victim}`) +
+                    `. Pay t_m = ${tm} ns.`
+                );
+            }
+            renderCacheDemo();
+            renderCacheGuide();
+        }
+
+        function renderCacheDemo() {
+            const last = cacheDemo.last;
+
+            document.getElementById('cache-slots').innerHTML = cacheDemo.slots.map((block, i) => {
+                if (block === null) {
+                    return `<div class="h-14 rounded-lg border-2 border-dashed border-slate-300 bg-white flex flex-col items-center justify-center">
+                        <span class="text-[10px] font-semibold text-slate-400">slot ${i + 1}</span>
+                        <span class="text-[11px] font-semibold text-slate-400">empty</span>
+                    </div>`;
+                }
+                const isLast = last && last.slot === i;
+                const state = isLast
+                    ? (last.hit ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-300" : "border-rose-500 bg-rose-50 ring-2 ring-rose-300")
+                    : "border-slate-300 bg-white";
+                return `<div class="h-14 rounded-lg border-2 ${state} flex flex-col items-center justify-center">
+                    <span class="font-mono text-lg font-bold text-slate-900 leading-none">${block}</span>
+                    <span class="text-[10px] font-semibold text-slate-500 mt-0.5">slot ${i + 1}</span>
+                </div>`;
+            }).join('');
+
+            document.getElementById('mm-grid').innerHTML = Array.from({ length: 15 }, (_, i) => {
+                const block = i + 1;
+                const resident = cacheDemo.slots.includes(block);
+                const isLast = last && last.block === block;
+                let cls = "h-10 rounded-lg border font-mono text-sm font-bold transition-colors ";
+                if (isLast) {
+                    cls += "border-rose-500 bg-rose-50 text-rose-800 ring-2 ring-rose-300";
+                } else if (resident) {
+                    cls += "border-emerald-300 bg-emerald-50 text-emerald-800";
+                } else {
+                    cls += "border-slate-300 bg-white text-slate-700 hover:bg-slate-100";
+                }
+                return `<button type="button" onclick="requestBlock(${block})" class="${cls}">${block}</button>`;
+            }).join('');
+
+            const n = cacheDemo.refs;
+            const x = cacheDemo.misses;
+            const tc = cacheTc();
+            const tm = cacheTm();
+            const ta = n === 0 ? null : (cacheDemo.hits * tc + cacheDemo.misses * tm) / n;
+
+            document.getElementById('cache-stat-n').textContent = n;
+            document.getElementById('cache-stat-hits').textContent = cacheDemo.hits;
+            document.getElementById('cache-stat-misses').textContent = x;
+            document.getElementById('cache-stat-h').textContent = n === 0 ? '—' : ((cacheDemo.hits / n) * 100).toFixed(1) + '%';
+            document.getElementById('cache-stat-ta').textContent = n === 0 ? '—' : ta.toFixed(2) + ' ns';
+
+            document.getElementById('cache-formula').textContent = n === 0
+                ? 't_a = (n · t_c + x · t_m) / n — click a block to begin.'
+                : `t_a = (n·t_c + x·t_m) / n = (${cacheDemo.hits}×${tc} + ${x}×${tm}) / ${n} = ${ta.toFixed(2)} ns`;
+
+            document.getElementById('cache-log').innerHTML = cacheDemo.log.length === 0
+                ? '<li class="text-slate-400">Click a block in main memory to start.</li>'
+                : cacheDemo.log.slice(0, 6).map(line => `<li class="flex gap-2"><span class="font-mono text-slate-400">&rsaquo;</span><span>${line}</span></li>`).join('');
+
+            updateCacheAddressResult();
+        }
+
+        function resetCacheDemo() {
+            cacheDemo.slots = [null, null, null, null];
+            cacheDemo.order = [];
+            cacheDemo.refs = 0;
+            cacheDemo.hits = 0;
+            cacheDemo.misses = 0;
+            cacheDemo.log = [];
+            cacheDemo.last = null;
+            cacheGuide.index = -1;
+            cacheGuide.manual = false;
+            renderCacheDemo();
+            renderCacheGuide();
+        }
+
+        function onCacheCostsChanged() {
+            if (cacheGuide.index >= 0 && !cacheGuide.manual) {
+                applyCacheGuideState();
+            } else {
+                renderCacheDemo();
+            }
+            renderCacheTrace();
+        }
+
+        function normalizeCacheCosts() {
+            const tcInput = document.getElementById('cache-tc');
+            const tmInput = document.getElementById('cache-tm');
+            const tcVal = parseFloat(tcInput.value);
+            const tmVal = parseFloat(tmInput.value);
+            if (tcInput.value.trim() === '' || isNaN(tcVal) || tcVal < 0) tcInput.value = '10';
+            if (tmInput.value.trim() === '' || isNaN(tmVal) || tmVal < 0) tmInput.value = '100';
+            onCacheCostsChanged();
+        }
+
+        function restoreCacheDefaults() {
+            normalizeCacheCosts();
+            const defaults = {
+                'cache-guide-ref': '1, 6, 7, 11, 1, 6, 1, 13, 1',
+                'cache-trace-ref': '1, 6, 7, 11, 1, 6, 1, 13, 1',
+                'cache-trace-slots': '4',
+                'cache-addr': '110',
+                'cache-block-size': '100'
+            };
+            Object.keys(defaults).forEach(id => {
+                const el = document.getElementById(id);
+                if (el.value.trim() === '') el.value = defaults[id];
+            });
+        }
+
+        function rebuildCacheGuide() {
+            const raw = document.getElementById('cache-guide-ref').value.trim();
+            const err = document.getElementById('cache-guide-error');
+
+            if (raw === '') {
+                err.classList.add('hidden');
+                cacheGuide.steps = [];
+                cacheGuide.index = -1;
+                cacheGuide.manual = false;
+                renderCacheGuide();
+                return;
+            }
+
+            const refs = parseCacheTraceRefs(raw);
+            if (!refs || refs.length > 30) {
+                err.textContent = "Please enter 1 to 30 non-negative integers separated by commas or spaces.";
+                err.classList.remove('hidden');
+                cacheGuide.steps = [];
+                cacheGuide.index = -1;
+                cacheGuide.manual = false;
+                renderCacheGuide();
+                return;
+            }
+
+            err.classList.add('hidden');
+            cacheGuide.steps = simulateCacheTrace(refs, 4);
+            resetCacheDemo();
+        }
+
+        function applyCacheGuideState() {
+            const idx = cacheGuide.index;
+            cacheDemo.slots = [null, null, null, null];
+            cacheDemo.order = [];
+            cacheDemo.refs = 0;
+            cacheDemo.hits = 0;
+            cacheDemo.misses = 0;
+            cacheDemo.log = [];
+            cacheDemo.last = null;
+
+            if (idx >= 0) {
+                const st = cacheGuide.steps[idx];
+                cacheDemo.slots = st.slots.slice();
+                cacheDemo.order = st.order.slice();
+                cacheDemo.last = { block: st.block, hit: st.isHit, slot: st.slotIdx, victim: st.evicted };
+                for (let i = 0; i <= idx; i++) {
+                    const s = cacheGuide.steps[i];
+                    cacheDemo.refs++;
+                    if (s.isHit) {
+                        cacheDemo.hits++;
+                    } else {
+                        cacheDemo.misses++;
+                    }
+                    const cost = s.isHit ? `t_c = ${cacheTc()} ns` : `t_m = ${cacheTm()} ns`;
+                    cacheDemo.log.unshift(
+                        s.isHit
+                            ? `Hit: block ${s.block} was already in cache slot ${s.slotIdx + 1}. Pay ${cost}.`
+                            : `Miss: block ${s.block} is not in cache. ` +
+                              (s.evicted === null
+                                  ? `Copy it from main memory into empty slot ${s.slotIdx + 1}`
+                                  : `Copy it from main memory into slot ${s.slotIdx + 1}, evicting block ${s.evicted}`) +
+                              `. Pay ${cost}.`
+                    );
+                }
+            }
+
+            renderCacheDemo();
+            renderCacheGuide();
+        }
+
+        function renderCacheGuide() {
+            const total = cacheGuide.steps.length;
+            const idx = cacheGuide.index;
+            const prevBtn = document.getElementById('btn-cguide-prev');
+            const nextBtn = document.getElementById('btn-cguide-next');
+            const counter = document.getElementById('cache-guide-counter');
+            const reason = document.getElementById('cache-guide-reason');
+
+            if (prevBtn) prevBtn.disabled = total === 0 || cacheGuide.manual || idx <= -1;
+            if (nextBtn) nextBtn.disabled = total === 0 || cacheGuide.manual || idx >= total - 1;
+
+            if (total === 0) {
+                counter.textContent = 'Step 0 of 0';
+                reason.textContent = 'Enter a valid reference string to start the guided trace.';
+                return;
+            }
+
+            if (cacheGuide.manual) {
+                counter.textContent = 'Manual mode';
+                reason.textContent = 'You clicked a block, so the guided trace paused. Edit the reference string or press Reset Demo to restart it.';
+                return;
+            }
+
+            if (idx === -1) {
+                counter.textContent = `Step 0 of ${total}`;
+                reason.textContent = 'Press Next Step to start the guided trace.';
+                return;
+            }
+
+            const st = cacheGuide.steps[idx];
+            counter.textContent = `Step ${idx + 1} of ${total}`;
+            reason.textContent = `Step ${idx + 1}: ${st.reason} Pay ${st.isHit ? 't_c' : 't_m'} = ${st.isHit ? cacheTc() : cacheTm()} ns.`;
+        }
+
+        function cacheGuideNext() {
+            if (cacheGuide.manual || cacheGuide.steps.length === 0) return;
+            if (cacheGuide.index < cacheGuide.steps.length - 1) {
+                cacheGuide.index++;
+                applyCacheGuideState();
+            }
+        }
+
+        function cacheGuidePrev() {
+            if (cacheGuide.manual || cacheGuide.steps.length === 0) return;
+            if (cacheGuide.index > -1) {
+                cacheGuide.index--;
+                applyCacheGuideState();
+            }
+        }
+
+        function cacheGuideSolveAll() {
+            if (cacheGuide.manual || cacheGuide.steps.length === 0) return;
+            cacheGuide.index = cacheGuide.steps.length - 1;
+            applyCacheGuideState();
+        }
+
+        function updateCacheAddressResult() {
+            const box = document.getElementById('cache-addr-result');
+            const rawAddr = parseInt(document.getElementById('cache-addr').value, 10);
+            const sizeRaw = parseInt(document.getElementById('cache-block-size').value, 10);
+            const blockSize = isNaN(sizeRaw) || sizeRaw < 1 ? 100 : sizeRaw;
+
+            if (isNaN(rawAddr) || rawAddr < 0) {
+                box.innerHTML = '<span class="text-slate-500">Enter a non-negative address to see its page, block, and offset.</span>';
+                return;
+            }
+
+            const page = Math.floor(rawAddr / blockSize);
+            const block = page + 1;
+            const offset = rawAddr % blockSize;
+            const startAddress = page * blockSize;
+            const endAddress = startAddress + blockSize - 1;
+            const slot = cacheDemo.slots.indexOf(block);
+            const inDemo = block <= 15;
+
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 font-mono">
+                    <span class="px-2 py-1 rounded bg-white border border-slate-200">address ${rawAddr}</span>
+                    <span class="text-slate-400">&rarr;</span>
+                    <span class="px-2 py-1 rounded bg-white border border-slate-200">page ${page} (Slide 12)</span>
+                    <span class="px-2 py-1 rounded bg-white border border-slate-200">block ${block}${inDemo ? '' : ' (outside 15-block demo)'}</span>
+                    <span class="px-2 py-1 rounded bg-white border border-slate-200">offset ${offset}</span>
+                    <span class="${slot !== -1 ? 'text-emerald-700' : 'text-rose-700'} font-bold">${slot !== -1 ? 'in cache slot ' + (slot + 1) : 'not in cache'}</span>
+                </div>
+                <p class="mt-2 font-mono text-[11px] text-slate-700">Addresses ${startAddress}–${endAddress} &rarr; page ${page} &rarr; block ${block} in this grid.</p>
+                <p class="text-[11px] text-slate-500 mt-1">
+                    Slide 12 numbers pages from 0, so page 1 covers ${blockSize}–${2 * blockSize - 1}. The notebook grid starts at 1, so that same block is block 2 here:
+                    block 1 = 0–${blockSize - 1}, block 2 = ${blockSize}–${2 * blockSize - 1}, block 3 = ${2 * blockSize}–${3 * blockSize - 1}, and so on.
+                </p>
+            `;
+        }
+
+        function requestBlockFromAddress() {
+            const rawAddr = parseInt(document.getElementById('cache-addr').value, 10);
+            const sizeRaw = parseInt(document.getElementById('cache-block-size').value, 10);
+            const blockSize = isNaN(sizeRaw) || sizeRaw < 1 ? 100 : sizeRaw;
+            if (isNaN(rawAddr) || rawAddr < 0) {
+                updateCacheAddressResult();
+                return;
+            }
+            const block = Math.floor(rawAddr / blockSize) + 1;
+            if (block > 15) {
+                document.getElementById('cache-addr-result').innerHTML =
+                    `<span class="text-rose-600 font-semibold">Block ${block} is outside the 15-block demo. Use an address from 0 to ${15 * blockSize - 1}.</span>`;
+                return;
+            }
+            requestBlock(block);
+        }
+
+        function toggleConcept(idx) {
+            const ans = document.getElementById('concept-ans-' + idx);
+            const btn = document.getElementById('concept-btn-' + idx);
+            ans.classList.toggle('hidden');
+            btn.textContent = ans.classList.contains('hidden') ? 'Show answer' : 'Hide answer';
+        }
+
+        // =========================================================================
+        // PART 3: STEP-BY-STEP CACHE TRACE
+        // =========================================================================
+        const cacheTrace = { refs: [], steps: [], index: 0, slotCount: 4 };
+
+        function parseCacheTraceRefs(raw) {
+            const tokens = raw.split(/[\s,]+/).filter(Boolean);
+            if (tokens.length === 0) return null;
+            const nums = [];
+            for (const tok of tokens) {
+                const v = parseInt(tok, 10);
+                if (isNaN(v) || v < 0) return null;
+                nums.push(v);
+            }
+            return nums;
+        }
+
+        function simulateCacheTrace(refs, slotCount) {
+            const slots = Array(slotCount).fill(null);
+            const order = [];
+            const steps = [];
+
+            refs.forEach((block, t) => {
+                const slotIdx = slots.indexOf(block);
+                if (slotIdx !== -1) {
+                    steps.push({
+                        step: t,
+                        block: block,
+                        isHit: true,
+                        slotIdx: slotIdx,
+                        evicted: null,
+                        slots: slots.slice(),
+                        order: order.slice(),
+                        reason: `Block ${block} is already in cache slot ${slotIdx + 1} → HIT. The CPU reads it straight from the cache.`
+                    });
+                } else {
+                    let target = slots.indexOf(null);
+                    let evicted = null;
+                    if (target === -1) {
+                        evicted = order.shift();
+                        target = slots.indexOf(evicted);
+                    }
+                    slots[target] = block;
+                    order.push(block);
+                    const loadText = evicted === null
+                        ? `Slot ${target + 1} is empty, so copy block ${block} from main memory into slot ${target + 1}.`
+                        : `The cache is full, so FIFO evicts block ${evicted} (loaded earliest) and copies block ${block} into slot ${target + 1}.`;
+                    steps.push({
+                        step: t,
+                        block: block,
+                        isHit: false,
+                        slotIdx: target,
+                        evicted: evicted,
+                        slots: slots.slice(),
+                        order: order.slice(),
+                        reason: `Block ${block} is not in the cache → MISS. ${loadText}`
+                    });
+                }
+            });
+
+            return steps;
+        }
+
+        function rebuildCacheTrace() {
+            const raw = document.getElementById('cache-trace-ref').value.trim();
+            const slotRaw = parseInt(document.getElementById('cache-trace-slots').value, 10);
+            const slotCount = isNaN(slotRaw) ? 4 : Math.min(8, Math.max(1, slotRaw));
+            const err = document.getElementById('cache-trace-error');
+
+            if (raw === '') {
+                err.classList.add('hidden');
+                cacheTrace.refs = [];
+                cacheTrace.steps = [];
+                cacheTrace.index = 0;
+                renderCacheTrace();
+                return;
+            }
+
+            const refs = parseCacheTraceRefs(raw);
+            if (!refs || refs.length > 30) {
+                err.textContent = "Please enter 1 to 30 non-negative integers separated by commas or spaces.";
+                err.classList.remove('hidden');
+                cacheTrace.refs = [];
+                cacheTrace.steps = [];
+                cacheTrace.index = 0;
+                renderCacheTrace();
+                return;
+            }
+
+            err.classList.add('hidden');
+            cacheTrace.refs = refs;
+            cacheTrace.slotCount = slotCount;
+            cacheTrace.steps = simulateCacheTrace(refs, slotCount);
+            cacheTrace.index = 0;
+            renderCacheTrace();
+        }
+
+        function renderCacheTrace() {
+            const table = document.getElementById('cache-trace-table');
+            const total = cacheTrace.steps.length;
+            const idx = cacheTrace.index;
+            const prevBtn = document.getElementById('btn-ctrace-prev');
+            const nextBtn = document.getElementById('btn-ctrace-next');
+
+            if (prevBtn) prevBtn.disabled = total === 0 || idx === 0;
+            if (nextBtn) nextBtn.disabled = total === 0 || idx >= total - 1;
+
+            document.getElementById('cache-trace-counter').textContent =
+                total === 0 ? 'Showing Step 0 of 0' : `Showing Step ${idx + 1} of ${total}`;
+
+            if (total === 0) {
+                table.innerHTML = '';
+                document.getElementById('cache-trace-reason').textContent = '';
+                document.getElementById('trace-stat-n').textContent = '0';
+                document.getElementById('trace-stat-hits').textContent = '0';
+                document.getElementById('trace-stat-misses').textContent = '0';
+                document.getElementById('trace-stat-h').textContent = '—';
+                document.getElementById('trace-stat-ta').textContent = '—';
+                return;
+            }
+
+            const tc = cacheTc();
+            const tm = cacheTm();
+
+            let html = `<thead>`;
+            html += `<tr class="bg-slate-900 text-white">`;
+            html += `<th class="sticky left-0 z-20 bg-slate-900 py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider border-r border-slate-700 min-w-[125px]">Reference</th>`;
+            cacheTrace.refs.forEach((b, col) => {
+                html += `<th class="py-2.5 px-2 font-bold text-base border-r border-slate-700 last:border-r-0 min-w-[54px] ${col === idx ? 'bg-amber-400 text-slate-950' : ''}">${b}</th>`;
+            });
+            html += `</tr>`;
+
+            html += `<tr class="bg-slate-100 border-b border-slate-200">`;
+            html += `<th class="sticky left-0 z-20 bg-slate-100 py-2 px-3 text-left text-xs font-bold text-slate-700 border-r border-slate-200">Status</th>`;
+            cacheTrace.steps.forEach((st, col) => {
+                if (col > idx) {
+                    html += `<td class="py-2 px-2 text-xs text-slate-300 border-r border-slate-200 last:border-r-0">&middot;</td>`;
+                } else if (st.isHit) {
+                    html += `<td class="py-2 px-2 text-xs font-bold text-emerald-700 bg-emerald-50 border-r border-slate-200 last:border-r-0">&#10003; Hit</td>`;
+                } else {
+                    html += `<td class="py-2 px-2 text-xs font-bold text-rose-700 bg-rose-50 border-r border-slate-200 last:border-r-0">* Miss</td>`;
+                }
+            });
+            html += `</tr></thead><tbody>`;
+
+            for (let r = 0; r < cacheTrace.slotCount; r++) {
+                html += `<tr class="border-b border-slate-200 last:border-b-0 bg-white">`;
+                html += `<td class="sticky left-0 z-10 py-2.5 px-3 text-left text-xs font-bold text-slate-600 bg-slate-50 border-r border-slate-200">Slot ${r + 1}</td>`;
+                cacheTrace.steps.forEach((st, col) => {
+                    if (col > idx) {
+                        html += `<td class="py-2.5 px-2 text-slate-300 border-r border-slate-200 last:border-r-0">—</td>`;
+                        return;
+                    }
+                    const block = st.slots[r];
+                    const isTarget = col === idx && st.slotIdx === r;
+                    let cls = "py-2.5 px-2 font-bold text-slate-900 border-r border-slate-200 last:border-r-0";
+                    if (isTarget) cls += st.isHit ? " bg-emerald-100 text-emerald-950" : " bg-amber-100 text-amber-950";
+                    if (block === null) {
+                        html += `<td class="${cls} text-slate-300">—</td>`;
+                    } else {
+                        html += `<td class="${cls}">${block}</td>`;
+                    }
+                });
+                html += `</tr>`;
+            }
+
+            html += `<tr class="bg-white">`;
+            html += `<td class="sticky left-0 z-10 py-1.5 px-3 text-left text-xs font-bold text-rose-700 bg-rose-50 border-r border-slate-200">Evicted</td>`;
+            cacheTrace.steps.forEach((st, col) => {
+                if (col > idx) {
+                    html += `<td class="py-1.5 px-2 text-slate-300 border-r border-slate-200 last:border-r-0">—</td>`;
+                } else if (st.evicted !== null) {
+                    html += `<td class="py-1.5 px-2 text-sm font-semibold italic text-rose-700 line-through decoration-rose-500 border-r border-slate-200 last:border-r-0">${st.evicted}</td>`;
+                } else {
+                    html += `<td class="py-1.5 px-2 border-r border-slate-200 last:border-r-0"></td>`;
+                }
+            });
+            html += `</tr></tbody>`;
+            table.innerHTML = html;
+
+            const st = cacheTrace.steps[idx];
+            document.getElementById('cache-trace-reason').textContent =
+                `Step ${idx + 1}: ${st.reason} Pay ${st.isHit ? 't_c' : 't_m'} = ${st.isHit ? tc : tm} ns.`;
+
+            const revealed = cacheTrace.steps.slice(0, idx + 1);
+            const n = revealed.length;
+            const hits = revealed.filter(s => s.isHit).length;
+            const misses = n - hits;
+            const ta = (hits * tc + misses * tm) / n;
+
+            document.getElementById('trace-stat-n').textContent = n;
+            document.getElementById('trace-stat-hits').textContent = hits;
+            document.getElementById('trace-stat-misses').textContent = misses;
+            document.getElementById('trace-stat-h').textContent = ((hits / n) * 100).toFixed(1) + '%';
+            document.getElementById('trace-stat-ta').textContent = ta.toFixed(2) + ' ns';
+        }
+
+        function cacheTraceNext() {
+            if (cacheTrace.index < cacheTrace.steps.length - 1) {
+                cacheTrace.index++;
+                renderCacheTrace();
+            }
+        }
+
+        function cacheTracePrev() {
+            if (cacheTrace.index > 0) {
+                cacheTrace.index--;
+                renderCacheTrace();
+            }
+        }
+
+        function cacheTraceReset() {
+            if (cacheTrace.steps.length === 0) return;
+            cacheTrace.index = 0;
+            renderCacheTrace();
+        }
+
+        function cacheTraceSolveAll() {
+            if (cacheTrace.steps.length === 0) return;
+            cacheTrace.index = cacheTrace.steps.length - 1;
+            renderCacheTrace();
         }
 
         function escapeHtml(unsafe) {
@@ -2785,6 +3797,11 @@
             generateAccessProblem();
             runCustomCalc();
             rebuildReplacementSession();
+            restoreCacheDefaults();
+            resetCacheDemo();
+            selectHierarchyLevel(1);
+            rebuildCacheTrace();
+            rebuildCacheGuide();
         };
     </script>
 </body>
