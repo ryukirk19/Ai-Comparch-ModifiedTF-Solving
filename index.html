@@ -64,7 +64,7 @@
                             <span class="hidden sm:inline">IT51 Computer Architecture &mdash; All-in-One Study Hub</span>
                         </h1>
                         <p class="hidden sm:block text-xs text-slate-500 font-medium">
-                            Modified T/F (64 Items) &bull; Cache Problem Solving &bull; Cache &amp; Memory Basics
+                            Modified T/F (100 Items) &bull; Cache Problem Solving &bull; Cache &amp; Memory Basics
                         </p>
                     </div>
                 </div>
@@ -87,7 +87,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <span class="md:hidden leading-tight">Part 1: True or False</span>
-                    <span class="hidden md:inline">Part 1: Modified T/F (64 Items)</span>
+                    <span class="hidden md:inline">Part 1: Modified T/F (100 Items)</span>
                 </button>
                 <button type="button" id="main-tab-solver" onclick="switchPrimaryMode('solver')"
                     class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2">
@@ -110,7 +110,7 @@
     </header>
 
     <!-- ========================================================================= -->
-    <!-- PART 1: MODIFIED TRUE OR FALSE EXAM (ALL 4 MODULES — 64 ITEMS)            -->
+    <!-- PART 1: MODIFIED TRUE OR FALSE EXAM (ALL 4 MODULES — 100 ITEMS)            -->
     <!-- ========================================================================= -->
     <main id="section-exam" class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
 
@@ -137,7 +137,7 @@
             <div class="flex flex-wrap items-center gap-2 pb-1">
                 <button type="button" id="pill-ALL" onclick="selectExamFilter('ALL')"
                     class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white border border-slate-900">
-                    All Modules (64)
+                    All Modules (100)
                 </button>
                 <button type="button" id="pill-QUICK" onclick="selectExamFilter('QUICK')"
                     class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
@@ -145,19 +145,19 @@
                 </button>
                 <button type="button" id="pill-Instruction Set" onclick="selectExamFilter('Instruction Set')"
                     class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
-                    Instruction Set (16)
+                    Instruction Set (25)
                 </button>
                 <button type="button" id="pill-CPU Pipelining" onclick="selectExamFilter('CPU Pipelining')"
                     class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
-                    CPU Pipelining (16)
+                    CPU Pipelining (25)
                 </button>
                 <button type="button" id="pill-Memory" onclick="selectExamFilter('Memory')"
                     class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
-                    Memory (16)
+                    Memory (25)
                 </button>
                 <button type="button" id="pill-Cache Memory" onclick="selectExamFilter('Cache Memory')"
                     class="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
-                    Cache Memory (16)
+                    Cache Memory (25)
                 </button>
             </div>
         </div>
@@ -170,7 +170,7 @@
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
                     <div class="flex items-center gap-2">
                         <span id="question-counter" class="text-xs font-bold uppercase tracking-wider text-slate-800">
-                            Question 1 of 64
+                            Question 1 of 100
                         </span>
                         <span id="module-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">
                             Instruction Set
@@ -181,7 +181,7 @@
                     </span>
                 </div>
                 <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                    <div id="progress-bar" class="bg-slate-900 h-1.5 rounded-full transition-all duration-200" style="width: 1.56%"></div>
+                    <div id="progress-bar" class="bg-slate-900 h-1.5 rounded-full transition-all duration-200" style="width: 1%"></div>
                 </div>
             </div>
 
@@ -290,7 +290,7 @@
                     </button>
                     <button type="button" onclick="selectExamFilter('ALL')"
                         class="flex-1 px-5 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-sm sm:text-base">
-                        Load All 64 Items
+                        Load All 100 Items
                     </button>
                 </div>
 
@@ -1156,10 +1156,10 @@
         }
 
         // =========================================================================
-        // PART 1: EXACT 64-QUESTION BANK (16 PER MODULE)
+        // PART 1: EXACT 100-QUESTION BANK (25 PER MODULE)
         // =========================================================================
         const masterQuestionBank = [
-            // MODULE 1: INSTRUCTION SET (16 items)
+            // MODULE 1: INSTRUCTION SET (25 items)
             {
                 id: 1,
                 module: "Instruction Set",
@@ -1189,12 +1189,12 @@
                 module: "Instruction Set",
                 slide: "Slide 2",
                 beforeText: "Machine Interpretation translates Machine Language programs into ",
-                boldText: "Control Signal Specification",
+                boldText: "Assembly Language",
                 afterText: ".",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 2: At the lowest level, Machine Interpretation generates the Control Signal Specification for hardware execution."
+                isTrue: false,
+                answer: "Control Signal Specification",
+                accepted: ["control signal specification", "control signals", "css"],
+                explanation: "Slide 2: At the lowest level, Machine Interpretation generates the Control Signal Specification; it is the Compiler that produces Assembly Language."
             },
             {
                 id: 4,
@@ -1297,12 +1297,12 @@
                 module: "Instruction Set",
                 slide: "Slide 12",
                 beforeText: "Decoding in microprogrammed control involves obtaining the starting address in the control store of the first ",
-                boldText: "control word",
+                boldText: "machine instruction",
                 afterText: " (or microinstruction).",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 12: The Instruction Register feeds address select logic to locate the starting address of the first control word in microprogram memory."
+                isTrue: false,
+                answer: "control word",
+                accepted: ["control word", "microinstruction", "micro-instruction"],
+                explanation: "Slide 12: Address select logic locates the first control word (microinstruction) in the control store; a machine instruction is the macro-level instruction being decoded."
             },
             {
                 id: 13,
@@ -1321,11 +1321,11 @@
                 module: "Instruction Set",
                 slide: "Slide 14",
                 beforeText: "Microprogrammed control units saw widespread use after being introduced by ",
-                boldText: "IBM",
+                boldText: "Intel",
                 afterText: " in 1964.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
+                isTrue: false,
+                answer: "IBM",
+                accepted: ["ibm"],
                 explanation: "Slide 14: IBM introduced microprogrammed control units in 1964, popularizing them due to lower cost and ease of modifying instructions."
             },
             {
@@ -1333,12 +1333,12 @@
                 module: "Instruction Set",
                 slide: "Slide 18",
                 beforeText: "According to the ",
-                boldText: "80/20 rule",
+                boldText: "50/50 rule",
                 afterText: " in CISC analysis, 80% of the instructions executed use only 20% of the instruction set.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 18: Empirical studies of CISC machines showed that 80% of executed instructions come from just 20% of the instruction set."
+                isTrue: false,
+                answer: "80/20 rule",
+                accepted: ["80/20 rule", "80/20", "80-20 rule", "80-20"],
+                explanation: "Slide 18: Empirical studies of CISC machines showed the 80/20 rule — 80% of executed instructions come from just 20% of the instruction set."
             },
             {
                 id: 16,
@@ -1352,10 +1352,118 @@
                 accepted: ["risc", "reduced instruction set computers", "reduced instruction set computer"],
                 explanation: "Slides 20–22: Reduced Instruction Set Computers (RISC) use fewer instructions, more CPU registers, and simpler addressing modes."
             },
-
-            // MODULE 2: CPU PIPELINING (16 items)
             {
                 id: 17,
+                module: "Instruction Set",
+                slide: "Slide 2",
+                beforeText: "In the levels of representation, an Assembler translates Assembly Language programs into ",
+                boldText: "Control Signal Specification",
+                afterText: ".",
+                isTrue: false,
+                answer: "Machine Language",
+                accepted: ["machine language", "machine code"],
+                explanation: "Slide 2: The Assembler translates Assembly Language into Machine Language; it is Machine Interpretation that produces the Control Signal Specification."
+            },
+            {
+                id: 18,
+                module: "Instruction Set",
+                slide: "Slides 5–6",
+                beforeText: "In the standard instruction cycle, Instruction Decode is performed as the ",
+                boldText: "fourth",
+                afterText: " step, following Operand Fetch.",
+                isTrue: false,
+                answer: "second",
+                accepted: ["second", "2nd"],
+                explanation: "Slides 5–6: The cycle runs Instruction Fetch, Instruction Decode, Operand Fetch, Execute, Result Store—Decode is second, before Operand Fetch."
+            },
+            {
+                id: 19,
+                module: "Instruction Set",
+                slide: "Slides 9–10",
+                beforeText: "Hardwired control involves a ",
+                boldText: "simple",
+                afterText: " circuit design and is permanent, making it fast but costly to modify.",
+                isTrue: false,
+                answer: "complex",
+                accepted: ["complex"],
+                explanation: "Slides 9–10: Hardwired control is fast and permanent, but it involves complex circuit design and is difficult and costly to modify."
+            },
+            {
+                id: 20,
+                module: "Instruction Set",
+                slide: "Slide 11",
+                beforeText: "Microprogrammed control breaks each machine instruction into a series of ",
+                boldText: "macrosteps",
+                afterText: " that are stored in the control store and executed sequentially.",
+                isTrue: false,
+                answer: "microinstructions",
+                accepted: ["microinstructions", "microinstruction", "microcode", "micro-instructions"],
+                explanation: "Slide 11: Microprogrammed control decomposes each instruction into microinstructions (microcode) stored in a ROM control store."
+            },
+            {
+                id: 21,
+                module: "Instruction Set",
+                slide: "Slide 16",
+                beforeText: "A defining goal of CISC is ",
+                boldText: "downward compatibility",
+                afterText: ", ensuring new processors remain compatible with older software.",
+                isTrue: false,
+                answer: "upward compatibility",
+                accepted: ["upward compatibility", "upward-compatibility", "backward compatibility", "backward-compatibility"],
+                explanation: "Slide 16: CISC designs pursued upward compatibility—new processors added power while staying compatible with older software."
+            },
+            {
+                id: 22,
+                module: "Instruction Set",
+                slide: "Slide 17",
+                beforeText: "Because CISC offers more powerful instructions, fewer instructions are needed, which ",
+                boldText: "increases",
+                afterText: " memory and bandwidth requirements.",
+                isTrue: false,
+                answer: "reduces",
+                accepted: ["reduces", "reduce", "lowers"],
+                explanation: "Slide 17: More powerful CISC instructions mean fewer instructions are needed, reducing memory space and bandwidth requirements."
+            },
+            {
+                id: 23,
+                module: "Instruction Set",
+                slide: "Slide 21",
+                beforeText: "Compared with CISC, RISC generally has ",
+                boldText: "higher",
+                afterText: " design effort and development cost.",
+                isTrue: false,
+                answer: "lower",
+                accepted: ["lower", "less"],
+                explanation: "Slide 21: RISC is simpler to implement, so its design effort and development cost are lower than CISC."
+            },
+            {
+                id: 24,
+                module: "Instruction Set",
+                slide: "Slide 21",
+                beforeText: "In RISC, complex operations are carried out by breaking them into ",
+                boldText: "a single complex instruction",
+                afterText: " rather than several simpler ones.",
+                isTrue: false,
+                answer: "several simpler operations",
+                accepted: ["several simpler operations", "simpler operations", "simple operations"],
+                explanation: "Slide 21: RISC performs complex operations using several simpler operations rather than a single complex CISC-style instruction."
+            },
+            {
+                id: 25,
+                module: "Instruction Set",
+                slide: "Slide 19",
+                beforeText: "Part of CISC's instruction-set growth came from designers adding instructions because they were easy to implement or because ",
+                boldText: "customers demanded them",
+                afterText: ".",
+                isTrue: false,
+                answer: "competitors did",
+                accepted: ["competitors did", "competitors", "competitors had them"],
+                explanation: "Slide 19: CISC instruction bloat partly arose because designers added instructions that were easy to implement or because competitors included them."
+            },
+
+            // MODULE 2: CPU PIPELINING (25 items)
+            {
+                id: 26,
                 module: "CPU Pipelining",
                 slide: "Slides 3–4",
                 beforeText: "In the laundry analogy, sequential laundry takes ",
@@ -1367,7 +1475,7 @@
                 explanation: "Slides 3–4: Sequential execution of four 2-hour loads takes 8 hours; overlapping stages via pipelining cuts total time to 3.5 hours."
             },
             {
-                id: 18,
+                id: 27,
                 module: "CPU Pipelining",
                 slide: "Slides 6 & 10",
                 beforeText: "Pipelining improves the ",
@@ -1379,7 +1487,7 @@
                 explanation: "Slides 6 & 10: Pipelining does not reduce the latency (time per instruction) of a single task; it increases overall instruction throughput."
             },
             {
-                id: 19,
+                id: 28,
                 module: "CPU Pipelining",
                 slide: "Slide 6",
                 beforeText: "Under ideal conditions, the potential speedup of a pipeline equals the ",
@@ -1391,7 +1499,7 @@
                 explanation: "Slide 6: Ideal potential speedup is equal to the number of pipeline stages (N)."
             },
             {
-                id: 20,
+                id: 29,
                 module: "CPU Pipelining",
                 slide: "Slide 7",
                 beforeText: "The overall rate of a pipeline is limited by the ",
@@ -1403,7 +1511,7 @@
                 explanation: "Slide 7: Because all stages advance together on the clock cycle, the slowest stage dictates the clock period and limits the pipeline rate."
             },
             {
-                id: 21,
+                id: 30,
                 module: "CPU Pipelining",
                 slide: "Slide 8",
                 beforeText: "In the 5-stage instruction cycle recap (F-D-O-E-S), ",
@@ -1415,31 +1523,31 @@
                 explanation: "Slide 8: The five stages shown are Fetch (F), Decode (D), Operand Fetch (O), Execute (E), and Result Store (S)."
             },
             {
-                id: 22,
+                id: 31,
                 module: "CPU Pipelining",
                 slide: "Slide 10",
                 beforeText: "The ",
-                boldText: "depth",
+                boldText: "width",
                 afterText: " of a pipeline is the number of instructions it can overlap simultaneously.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 10: Pipeline depth refers to the number of stages / overlapped instructions in flight."
+                isTrue: false,
+                answer: "depth",
+                accepted: ["depth"],
+                explanation: "Slide 10: Pipeline depth (not width) refers to the number of stages / overlapped instructions in flight."
             },
             {
-                id: 23,
+                id: 32,
                 module: "CPU Pipelining",
                 slide: "Slide 12",
                 beforeText: "To support pipelining hardware requirements, an extra ",
-                boldText: "incrementer",
+                boldText: "decoder",
                 afterText: " is used to update the PC more often instead of relying on the ALU.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 12: Pipelined datapaths add a dedicated PC incrementer so the ALU is free for execution stages."
+                isTrue: false,
+                answer: "incrementer",
+                accepted: ["incrementer", "pc incrementer"],
+                explanation: "Slide 12: Pipelined datapaths add a dedicated PC incrementer (not a decoder) so the ALU is free for execution stages."
             },
             {
-                id: 24,
+                id: 33,
                 module: "CPU Pipelining",
                 slide: "Slide 14",
                 beforeText: "",
@@ -1451,31 +1559,31 @@
                 explanation: "Slide 14: Structural hazards arise from hardware resource conflicts (e.g., single memory used for both instruction fetch and data access)."
             },
             {
-                id: 25,
+                id: 34,
                 module: "CPU Pipelining",
                 slide: "Slide 15",
                 beforeText: "In a pipelined datapath, each functional unit can only be used ",
-                boldText: "once",
+                boldText: "twice",
                 afterText: " per instruction and at the same stage for all instructions.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
+                isTrue: false,
+                answer: "once",
+                accepted: ["once", "one time"],
                 explanation: "Slide 15: To avoid structural conflicts, each functional unit must be used at most once per instruction and in a consistent stage."
             },
             {
-                id: 26,
+                id: 35,
                 module: "CPU Pipelining",
                 slide: "Slides 18–19",
                 beforeText: "Inserting a ",
-                boldText: "pipeline bubble",
+                boldText: "pipeline flush",
                 afterText: " (or NOP stage) adds idle time into the pipeline to prevent structural conflicts such as two simultaneous memory stores.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slides 18–19: Inserting a bubble or NOP delays an instruction's stage to prevent resource collisions."
+                isTrue: false,
+                answer: "pipeline bubble",
+                accepted: ["pipeline bubble", "bubble", "nop stage", "nop"],
+                explanation: "Slides 18–19: A pipeline bubble (NOP stage) adds idle time to prevent resource collisions; a flush discards in-flight instructions instead."
             },
             {
-                id: 27,
+                id: 36,
                 module: "CPU Pipelining",
                 slide: "Slides 20–21",
                 beforeText: "",
@@ -1487,7 +1595,7 @@
                 explanation: "Slides 20–21: Data hazards stem from true data dependencies between instructions in the pipeline."
             },
             {
-                id: 28,
+                id: 37,
                 module: "CPU Pipelining",
                 slide: "Slides 22–23",
                 beforeText: "",
@@ -1499,31 +1607,31 @@
                 explanation: "Slides 22–23: Forwarding (bypassing) routes ALU results directly to dependent instructions without waiting for the Store stage."
             },
             {
-                id: 29,
+                id: 38,
                 module: "CPU Pipelining",
                 slide: "Slide 24",
                 beforeText: "",
-                boldText: "Pipeline scheduling",
+                boldText: "Loop unrolling",
                 afterText: " occurs when a compiler reorders compiled machine instructions to prevent data hazards and avoid stalls.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 24: Compilers perform static pipeline scheduling by rearranging independent instructions to fill delay slots."
+                isTrue: false,
+                answer: "Pipeline scheduling",
+                accepted: ["pipeline scheduling", "static scheduling", "scheduling"],
+                explanation: "Slide 24: Compilers perform static pipeline scheduling by rearranging independent instructions to fill delay slots; loop unrolling is a different optimization."
             },
             {
-                id: 30,
+                id: 39,
                 module: "CPU Pipelining",
                 slide: "Slide 25",
                 beforeText: "A ",
-                boldText: "pipeline interlock",
+                boldText: "branch predictor",
                 afterText: " is special hardware used to detect data dependencies and automatically insert a stall when forwarding cannot eliminate the hazard.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 25: Hardware pipeline interlocks detect unresolved dependencies (such as load-use hazards) and stall the pipeline."
+                isTrue: false,
+                answer: "pipeline interlock",
+                accepted: ["pipeline interlock", "interlock"],
+                explanation: "Slide 25: A pipeline interlock (not a branch predictor) detects unresolved dependencies such as load-use hazards and stalls the pipeline."
             },
             {
-                id: 31,
+                id: 40,
                 module: "CPU Pipelining",
                 slide: "Slides 26–27",
                 beforeText: "",
@@ -1535,21 +1643,129 @@
                 explanation: "Slides 26–27: Control hazards (branch hazards) occur when branch decisions change the PC after subsequent instructions were already fetched."
             },
             {
-                id: 32,
+                id: 41,
                 module: "CPU Pipelining",
                 slide: "Slide 30",
                 beforeText: "Computing the branch target address in advance and determining whether a branch is taken beforehand are solutions to ",
-                boldText: "control hazards",
+                boldText: "structural hazards",
                 afterText: ".",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 30: Early branch resolution and target address pre-calculation minimize branch penalties in control hazards."
+                isTrue: false,
+                answer: "control hazards",
+                accepted: ["control hazards", "control hazard", "branch hazards"],
+                explanation: "Slide 30: Early branch resolution and target address pre-calculation address control hazards; structural hazards are hardware resource conflicts."
+            },
+            {
+                id: 42,
+                module: "CPU Pipelining",
+                slide: "Slide 5",
+                beforeText: "Pipelining is an implementation technique in which multiple instructions are ",
+                boldText: "executed strictly one at a time",
+                afterText: ".",
+                isTrue: false,
+                answer: "overlapped in execution",
+                accepted: ["overlapped in execution", "overlapped", "overlapped during execution"],
+                explanation: "Slide 5: Pipelining overlaps multiple instructions in execution rather than running them strictly one at a time."
+            },
+            {
+                id: 43,
+                module: "CPU Pipelining",
+                slide: "Slide 7",
+                beforeText: "The time needed to fill the pipeline and to drain it ",
+                boldText: "increases",
+                afterText: " the achievable speedup.",
+                isTrue: false,
+                answer: "reduces",
+                accepted: ["reduces", "reduce", "lowers"],
+                explanation: "Slide 7: Fill and drain time reduce the achievable speedup; only the steady-state portion benefits fully."
+            },
+            {
+                id: 44,
+                module: "CPU Pipelining",
+                slide: "Slide 9",
+                beforeText: "In a non-pipelined datapath, ",
+                boldText: "separate units perform",
+                afterText: " both fetching and executing, making the process slow.",
+                isTrue: false,
+                answer: "a single unit performs",
+                accepted: ["a single unit performs", "single unit performs", "one unit performs"],
+                explanation: "Slide 9: Without pipelining, one unit performs both fetch and execute sequentially, which is slow."
+            },
+            {
+                id: 45,
+                module: "CPU Pipelining",
+                slide: "Slide 11",
+                beforeText: "The basic idea of pipelining is to split the datapath into stages because the needed resources are ",
+                boldText: "not yet available",
+                afterText: ".",
+                isTrue: false,
+                answer: "already there",
+                accepted: ["already there", "already present", "already available"],
+                explanation: "Slide 11: Pipelining splits the datapath into stages using resources that are already present in the CPU."
+            },
+            {
+                id: 46,
+                module: "CPU Pipelining",
+                slide: "Slide 12",
+                beforeText: "Pipelining hardware requires a ",
+                boldText: "single shared MDR",
+                afterText: " for loads (memory to CPU) and stores (CPU to memory).",
+                isTrue: false,
+                answer: "separate MDR",
+                accepted: ["separate mdr", "separate mdr for loads and stores", "dedicated mdr"],
+                explanation: "Slide 12: Pipelined designs use a separate MDR for loads and stores, plus an extra PC incrementer and high memory bandwidth."
+            },
+            {
+                id: 47,
+                module: "CPU Pipelining",
+                slide: "Slide 14",
+                beforeText: "Structural hazards are caused by ",
+                boldText: "data dependencies between registers",
+                afterText: ", such as a single memory serving both instruction fetch and data access.",
+                isTrue: false,
+                answer: "resource conflicts",
+                accepted: ["resource conflicts", "resource conflict", "hardware resource conflicts", "hardware conflicts"],
+                explanation: "Slide 14: Structural hazards arise from hardware resource conflicts; register dependencies cause data hazards."
+            },
+            {
+                id: 48,
+                module: "CPU Pipelining",
+                slide: "Slide 17",
+                beforeText: "Stalling allows the instruction in question to proceed without conflict but ",
+                boldText: "preserves",
+                afterText: " the overlap of instructions for a stage.",
+                isTrue: false,
+                answer: "ruins",
+                accepted: ["ruins", "destroys", "breaks"],
+                explanation: "Slide 17: Stalling prevents succeeding instructions from advancing, so it ruins the overlap for that stage."
+            },
+            {
+                id: 49,
+                module: "CPU Pipelining",
+                slide: "Slide 19",
+                beforeText: "Solution 2, delaying the store cycle, works by ",
+                boldText: "flushing the entire pipeline",
+                afterText: ".",
+                isTrue: false,
+                answer: "adding a NOP stage",
+                accepted: ["adding a nop stage", "adding a nop", "nop stage", "a nop stage"],
+                explanation: "Slide 19: The delay-store-cycle solution inserts a NOP (No Operation) stage rather than flushing the pipeline."
+            },
+            {
+                id: 50,
+                module: "CPU Pipelining",
+                slide: "Slide 26",
+                beforeText: "Control hazards, caused by instruction branches, are the ",
+                boldText: "easiest",
+                afterText: " class of hazards to address.",
+                isTrue: false,
+                answer: "most challenging",
+                accepted: ["most challenging", "most difficult", "hardest"],
+                explanation: "Slide 26: Control hazards are caused by branches and are described as the most challenging class to address."
             },
 
-            // MODULE 3: MEMORY (16 items)
+            // MODULE 3: MEMORY (25 items)
             {
-                id: 33,
+                id: 51,
                 module: "Memory",
                 slide: "Slide 3",
                 beforeText: "The memory hierarchy combines the ",
@@ -1561,7 +1777,7 @@
                 explanation: "Slide 3: Memory hierarchy leverages temporal/spatial locality alongside the speed advantage of smaller memories."
             },
             {
-                id: 34,
+                id: 52,
                 module: "Memory",
                 slide: "Slide 4",
                 beforeText: "As you move away from the CPU down the memory hierarchy, memory becomes ",
@@ -1573,7 +1789,7 @@
                 explanation: "Slide 4: Moving away from the CPU (Registers -> Cache -> Main Memory -> Disk), access time slows down and capacity increases."
             },
             {
-                id: 35,
+                id: 53,
                 module: "Memory",
                 slide: "Slide 4",
                 beforeText: "Level 2 Cache in the memory hierarchy is typically implemented using on-chip CMOS ",
@@ -1585,7 +1801,7 @@
                 explanation: "Slide 4: Cache memory uses fast on-chip CMOS SRAM, whereas Main Memory uses CMOS DRAM."
             },
             {
-                id: 36,
+                id: 54,
                 module: "Memory",
                 slide: "Slide 5",
                 beforeText: "",
@@ -1597,7 +1813,7 @@
                 explanation: "Slide 5: Memory access time is measured from the start of a read cycle until the data becomes available."
             },
             {
-                id: 37,
+                id: 55,
                 module: "Memory",
                 slide: "Slide 6",
                 beforeText: "In the primary memory subsystem, the ",
@@ -1609,19 +1825,19 @@
                 explanation: "Slide 6: The diagram places L1/L2 cache inside the CPU oval, with L3 as a separate cache block outside the CPU and Main Memory beyond that."
             },
             {
-                id: 38,
+                id: 56,
                 module: "Memory",
                 slide: "Slide 7",
                 beforeText: "A memory system with 4,096 locations, each storing 12 bits, is named a ",
-                boldText: "4K word 12-bit",
+                boldText: "12K word 4-bit",
                 afterText: " memory.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 7: Since 4096 = 4K words, a 4096 x 12-bit memory is called a 4K word 12-bit memory."
+                isTrue: false,
+                answer: "4K word 12-bit",
+                accepted: ["4k word 12-bit", "4k x 12", "4k word 12 bit"],
+                explanation: "Slide 7: Since 4096 = 4K words, a 4096 x 12-bit memory is called a 4K word 12-bit memory, not 12K word 4-bit."
             },
             {
-                id: 39,
+                id: 57,
                 module: "Memory",
                 slide: "Slide 8",
                 beforeText: "When reading data from Main Memory, the CPU places the target memory address into the ",
@@ -1633,7 +1849,7 @@
                 explanation: "Slide 8: The Memory Address Register (MAR) holds the address sent over the Address Bus; the MDR receives the data from the Data Bus."
             },
             {
-                id: 40,
+                id: 58,
                 module: "Memory",
                 slide: "Slide 10",
                 beforeText: "",
@@ -1645,7 +1861,7 @@
                 explanation: "Slide 10: EPROM is erased via ultraviolet light, whereas EEPROM (Electrically Erasable PROM) is erased via an electrical charge."
             },
             {
-                id: 41,
+                id: 59,
                 module: "Memory",
                 slide: "Slide 12",
                 beforeText: "",
@@ -1657,7 +1873,7 @@
                 explanation: "Slide 12: SRAM uses flip-flops that hold data without constant refresh cycles, making it faster and more expensive than DRAM."
             },
             {
-                id: 42,
+                id: 60,
                 module: "Memory",
                 slide: "Slide 12",
                 beforeText: "",
@@ -1669,7 +1885,7 @@
                 explanation: "Slide 12: DRAM stores bits as charges in capacitors that leak, requiring constant periodic refresh cycles."
             },
             {
-                id: 43,
+                id: 61,
                 module: "Memory",
                 slide: "Slide 13",
                 beforeText: "",
@@ -1681,19 +1897,19 @@
                 explanation: "Slide 13: Volatile memory (like RAM) loses data without continuous power; non-volatile memory (like hard disks and flash drives) retains data."
             },
             {
-                id: 44,
+                id: 62,
                 module: "Memory",
                 slide: "Slide 14",
                 beforeText: "",
-                boldText: "Destructive read",
+                boldText: "Non-destructive read",
                 afterText: " is a characteristic of all DRAMs, requiring a two-phase read cycle and restore cycle to rewrite the original value back to the cell.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 14: Reading a DRAM capacitor discharges it, so memory circuitry immediately executes a restore cycle to rewrite the data."
+                isTrue: false,
+                answer: "Destructive read",
+                accepted: ["destructive read", "destructive"],
+                explanation: "Slide 14: Reading a DRAM capacitor discharges it, so the read is destructive and a restore cycle rewrites the data."
             },
             {
-                id: 45,
+                id: 63,
                 module: "Memory",
                 slide: "Slide 15",
                 beforeText: "Optical disks, USB drives, and hot swappable disks are examples of ",
@@ -1705,19 +1921,19 @@
                 explanation: "Slide 15: Removable elements (optical disks, USB drives, hot swappable disks) can be removed without powering off; permanent components such as RAM and hard disks cannot."
             },
             {
-                id: 46,
+                id: 64,
                 module: "Memory",
                 slide: "Slide 17",
                 beforeText: "",
-                boldText: "SO-DIMM",
+                boldText: "SIMM",
                 afterText: " (Small Outline DIMM) memory modules are compact form-factor modules designed specifically for laptops.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 17: SO-DIMM modules provide a smaller footprint than desktop DIMMs for use in laptops."
+                isTrue: false,
+                answer: "SO-DIMM",
+                accepted: ["so-dimm", "sodimm", "small outline dimm"],
+                explanation: "Slide 17: Compact laptop modules are SO-DIMMs (Small Outline DIMMs), not the older SIMM form factor."
             },
             {
-                id: 47,
+                id: 65,
                 module: "Memory",
                 slide: "Slide 19",
                 beforeText: "DDR4 (fourth-generation Double Data Rate) RAM is ",
@@ -1729,21 +1945,129 @@
                 explanation: "Slide 19: DDR4 has different pinouts, notch positions, and voltage specifications, making it incompatible with earlier DDR generations."
             },
             {
-                id: 48,
+                id: 66,
                 module: "Memory",
                 slide: "Slide 20",
                 beforeText: "",
-                boldText: "Video RAM (VRAM)",
+                boldText: "Static RAM (SRAM)",
                 afterText: ", also known as MPDRAM (Multiport Dynamic RAM), is specialized memory used by video adapters and 3D accelerators.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 20: VRAM / MPDRAM allows simultaneous read/write access for graphics rendering and display output."
+                isTrue: false,
+                answer: "Video RAM (VRAM)",
+                accepted: ["video ram", "vram", "video ram (vram)"],
+                explanation: "Slide 20: VRAM / MPDRAM is the graphics memory; SRAM is fast cache memory and is not the video-adapter memory."
+            },
+            {
+                id: 67,
+                module: "Memory",
+                slide: "Slide 4",
+                beforeText: "In the memory hierarchy, Level 1 registers are managed by the ",
+                boldText: "operating system",
+                afterText: ".",
+                isTrue: false,
+                answer: "compiler",
+                accepted: ["compiler"],
+                explanation: "Slide 4: Registers (Level 1) are managed by the compiler; cache is managed by hardware and main memory by the operating system."
+            },
+            {
+                id: 68,
+                module: "Memory",
+                slide: "Slide 4",
+                beforeText: "Level 3 main memory in the memory hierarchy is managed by the ",
+                boldText: "compiler",
+                afterText: ".",
+                isTrue: false,
+                answer: "operating system",
+                accepted: ["operating system", "os"],
+                explanation: "Slide 4: Main memory is managed by the operating system, while registers are managed by the compiler."
+            },
+            {
+                id: 69,
+                module: "Memory",
+                slide: "Slide 4",
+                beforeText: "Level 2 cache is managed by ",
+                boldText: "software",
+                afterText: ".",
+                isTrue: false,
+                answer: "hardware",
+                accepted: ["hardware"],
+                explanation: "Slide 4: Cache is managed by hardware; the compiler manages registers and the OS manages main memory."
+            },
+            {
+                id: 70,
+                module: "Memory",
+                slide: "Slide 9",
+                beforeText: "The BIOS ROM holds startup instructions and constants that specify the ",
+                boldText: "cache replacement policy",
+                afterText: ".",
+                isTrue: false,
+                answer: "system's configuration",
+                accepted: ["system's configuration", "system configuration", "system config", "configuration"],
+                explanation: "Slide 9: BIOS contains instructions for starting up the computer and constants that specify the system's configuration."
+            },
+            {
+                id: 71,
+                module: "Memory",
+                slide: "Slide 10",
+                beforeText: "PROM stands for ",
+                boldText: "Permanent Read-Only Memory",
+                afterText: ".",
+                isTrue: false,
+                answer: "Programmable ROM",
+                accepted: ["programmable rom", "programmable read-only memory", "programmable read only memory"],
+                explanation: "Slide 10: PROM stands for Programmable Read-Only Memory."
+            },
+            {
+                id: 72,
+                module: "Memory",
+                slide: "Slide 11",
+                beforeText: "RAM is classified by ",
+                boldText: "logical",
+                afterText: " characteristics such as static vs. dynamic and volatile vs. nonvolatile.",
+                isTrue: false,
+                answer: "physical",
+                accepted: ["physical"],
+                explanation: "Slide 11: RAM's physical characteristics include static vs. dynamic, volatile vs. nonvolatile, destructive vs. nondestructive, and removable vs. permanent."
+            },
+            {
+                id: 73,
+                module: "Memory",
+                slide: "Slide 13",
+                beforeText: "DVD-Rs, hard disks, and flash drives are examples of ",
+                boldText: "volatile",
+                afterText: " memory.",
+                isTrue: false,
+                answer: "nonvolatile",
+                accepted: ["nonvolatile", "non-volatile"],
+                explanation: "Slide 13: These devices retain data without power and are nonvolatile; RAMs are volatile."
+            },
+            {
+                id: 74,
+                module: "Memory",
+                slide: "Slide 21",
+                beforeText: "Virtual memory is an imaginary memory area whose purpose is to ",
+                boldText: "reduce",
+                afterText: " main memory using a disk cache.",
+                isTrue: false,
+                answer: "extend",
+                accepted: ["extend", "expand"],
+                explanation: "Slide 21: Virtual memory extends main memory by combining it with disk cache, supported by the OS and hardware."
+            },
+            {
+                id: 75,
+                module: "Memory",
+                slide: "Slide 22",
+                beforeText: "To facilitate copying portions of virtual memory into main memory, the OS divides VM into ",
+                boldText: "sectors",
+                afterText: ", with swapping occurring between main memory and disk cache.",
+                isTrue: false,
+                answer: "pages",
+                accepted: ["pages", "page"],
+                explanation: "Slide 22: The OS divides virtual memory into pages; swapping moves pages between main memory and disk cache."
             },
 
-            // MODULE 4: CACHE MEMORY (16 items)
+            // MODULE 4: CACHE MEMORY (25 items)
             {
-                id: 49,
+                id: 76,
                 module: "Cache Memory",
                 slide: "Slide 2",
                 beforeText: "Data blocks are copied from Main Memory into cache so the system can avoid fetching data repeatedly from ",
@@ -1755,19 +2079,19 @@
                 explanation: "Slide 2: Caching keeps frequently accessed blocks in fast SRAM so the CPU avoids slow Main Memory accesses."
             },
             {
-                id: 50,
+                id: 77,
                 module: "Cache Memory",
                 slide: "Slide 2",
                 beforeText: "In the average access time formula t_a = (n·t_c + x·t_m) / n, the variable ",
-                boldText: "x",
+                boldText: "n",
                 afterText: " represents the number of times data is not found in the cache (misses).",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 2: n is total references, x is cache misses, t_c is cache access time, and t_m is main memory access time."
+                isTrue: false,
+                answer: "x",
+                accepted: ["x"],
+                explanation: "Slide 2: n is the total number of references; x is the number of cache misses."
             },
             {
-                id: 51,
+                id: 78,
                 module: "Cache Memory",
                 slide: "Slide 3",
                 beforeText: "The ",
@@ -1779,7 +2103,7 @@
                 explanation: "Slide 3: h = (Number of times required word found in cache) / (Total number of references)."
             },
             {
-                id: 52,
+                id: 79,
                 module: "Cache Memory",
                 slide: "Slide 4",
                 beforeText: "In the formula t_a = t_c + (1 − h)t_m, the term (1 − h) represents the ",
@@ -1791,7 +2115,7 @@
                 explanation: "Slide 4: Since h is the hit ratio, (1 - h) is the miss ratio (probability of a cache miss)."
             },
             {
-                id: 53,
+                id: 80,
                 module: "Cache Memory",
                 slide: "Slide 5",
                 beforeText: "",
@@ -1803,19 +2127,19 @@
                 explanation: "Slide 5: Demand fetch loads a block on demand after a miss; Prefetch speculatively loads blocks before they are requested."
             },
             {
-                id: 54,
+                id: 81,
                 module: "Cache Memory",
                 slide: "Slide 5",
                 beforeText: "",
-                boldText: "Selective fetch",
+                boldText: "Prefetch",
                 afterText: " means not always fetching blocks into cache, leaving certain blocks stored in main memory instead.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 5: Selective fetch avoids polluting the cache with low-locality data by keeping those blocks in main memory."
+                isTrue: false,
+                answer: "Selective fetch",
+                accepted: ["selective fetch", "selective"],
+                explanation: "Slide 5: Selective fetch avoids polluting the cache with low-locality data; prefetch loads blocks early in anticipation of use."
             },
             {
-                id: 55,
+                id: 82,
                 module: "Cache Memory",
                 slide: "Slide 7",
                 beforeText: "Under the ",
@@ -1827,31 +2151,31 @@
                 explanation: "Slide 7: Write-through updates main memory on every write; write-back updates main memory only when a dirty block is replaced."
             },
             {
-                id: 56,
+                id: 83,
                 module: "Cache Memory",
                 slide: "Slide 10",
                 beforeText: "",
-                boldText: "Usage-based",
+                boldText: "Recency-based",
                 afterText: " cache replacement algorithms choose which page or block to replace based on how many times each page/block has been referenced.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 10: Usage-based policies (like LFU and MFU) track reference counts to select replacement victims."
+                isTrue: false,
+                answer: "Usage-based",
+                accepted: ["usage-based", "usage based", "frequency-based", "frequency based"],
+                explanation: "Slide 10: Usage-based policies (like LFU and MFU) track reference counts; recency-based policies (like LRU) use time since last use."
             },
             {
-                id: 57,
+                id: 84,
                 module: "Cache Memory",
                 slide: "Slide 12",
                 beforeText: "The sequence of page numbers requested by the CPU after reducing full memory addresses by page size is called the ",
-                boldText: "reference string",
+                boldText: "page frame",
                 afterText: ".",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 12: Dividing memory addresses by page size yields the sequence of page numbers known as the reference string."
+                isTrue: false,
+                answer: "reference string",
+                accepted: ["reference string", "reference"],
+                explanation: "Slide 12: The page-number sequence is the reference string; a page frame is a physical slot in memory."
             },
             {
-                id: 58,
+                id: 85,
                 module: "Cache Memory",
                 slide: "Slide 15",
                 beforeText: "In the FIFO replacement policy, incoming pages are inserted at the tail of the queue and evicted pages are removed from the ",
@@ -1863,7 +2187,7 @@
                 explanation: "Slide 15: FIFO treats memory as a queue—new pages enter at the tail and the oldest entry at the head is deleted."
             },
             {
-                id: 59,
+                id: 86,
                 module: "Cache Memory",
                 slide: "Slide 18",
                 beforeText: "",
@@ -1875,7 +2199,7 @@
                 explanation: "Slide 18: Belady's anomaly proves that more page frames do not always guarantee fewer page faults."
             },
             {
-                id: 60,
+                id: 87,
                 module: "Cache Memory",
                 slide: "Slide 19",
                 beforeText: "The ",
@@ -1887,7 +2211,7 @@
                 explanation: "Slide 19: The Optimal algorithm looks forward in the reference string and evicts the page that will not be used for the longest period in the future. Slide 21: LRU only approximates it using past use."
             },
             {
-                id: 61,
+                id: 88,
                 module: "Cache Memory",
                 slide: "Slide 21",
                 beforeText: "",
@@ -1899,7 +2223,7 @@
                 explanation: "Slide 21: LRU uses past recency to approximate Optimal, moving referenced pages to the tail of the queue."
             },
             {
-                id: 62,
+                id: 89,
                 module: "Cache Memory",
                 slide: "Slide 23",
                 beforeText: "In Least Frequently Used (LFU) replacement, when two pages tie for the smallest reference count, ",
@@ -1911,28 +2235,136 @@
                 explanation: "Slide 23: LFU breaks ties among pages with the lowest frequency count using FIFO (oldest resident page)."
             },
             {
-                id: 63,
+                id: 90,
                 module: "Cache Memory",
                 slide: "Slide 23",
                 beforeText: "A known problem with LFU is that a page heavily referenced early on may never be used again yet stay in cache; this is solved by using a ",
-                boldText: "decaying counter",
+                boldText: "reference counter",
                 afterText: ".",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 23: A decaying counter periodically reduces old reference counts so stale pages can eventually be evicted."
+                isTrue: false,
+                answer: "decaying counter",
+                accepted: ["decaying counter", "decay counter", "decaying"],
+                explanation: "Slide 23: A decaying counter periodically reduces old reference counts so stale pages can eventually be evicted; a plain reference counter would keep them forever."
             },
             {
-                id: 64,
+                id: 91,
                 module: "Cache Memory",
                 slide: "Slide 26",
                 beforeText: "",
-                boldText: "Most Frequently Used (MFU)",
+                boldText: "Least Recently Used (LRU)",
                 afterText: " replaces the page with the highest reference count based on the argument that a page with the smallest count was just brought in and has yet to be used.",
-                isTrue: true,
-                answer: "TRUE",
-                accepted: ["true", "t"],
-                explanation: "Slide 26: MFU operates opposite to LFU, evicting the highest-count page (with FIFO tie-breaking)."
+                isTrue: false,
+                answer: "Most Frequently Used (MFU)",
+                accepted: ["most frequently used", "mfu", "most frequently used (mfu)"],
+                explanation: "Slide 26: MFU evicts the page with the highest reference count; LRU evicts the least recently used page."
+            },
+            {
+                id: 92,
+                module: "Cache Memory",
+                slide: "Slide 7",
+                beforeText: "In the write-back mechanism, a write to main memory is performed ",
+                boldText: "on every cache write",
+                afterText: ".",
+                isTrue: false,
+                answer: "only during block replacement",
+                accepted: ["only during block replacement", "during block replacement", "at block replacement time", "on block replacement"],
+                explanation: "Slide 7: Write-back defers the main-memory update until the modified block is replaced; write-through cascades every write."
+            },
+            {
+                id: 93,
+                module: "Cache Memory",
+                slide: "Slide 8",
+                beforeText: "Replacement in cache is needed when the CPU requests new data and the ",
+                boldText: "cache is empty",
+                afterText: ".",
+                isTrue: false,
+                answer: "cache is full",
+                accepted: ["cache is full", "cache full"],
+                explanation: "Slide 8: Replacement is needed when the cache is full and a new block must be brought in."
+            },
+            {
+                id: 94,
+                module: "Cache Memory",
+                slide: "Slide 9",
+                beforeText: "A ",
+                boldText: "page hit",
+                afterText: " (cache miss) occurs when a page or block is not found in the cache.",
+                isTrue: false,
+                answer: "page fault",
+                accepted: ["page fault", "page-fault"],
+                explanation: "Slide 9: A page fault (cache miss) happens when the requested page or block is absent from the cache."
+            },
+            {
+                id: 95,
+                module: "Cache Memory",
+                slide: "Slide 14",
+                beforeText: "Random replacement selects the page to evict using a ",
+                boldText: "FIFO queue",
+                afterText: " at page fault time.",
+                isTrue: false,
+                answer: "random number generator",
+                accepted: ["random number generator", "random generator", "rng"],
+                explanation: "Slide 14: Random replacement uses a random number generator and assumes no relationship between pages or their use."
+            },
+            {
+                id: 96,
+                module: "Cache Memory",
+                slide: "Slide 15",
+                beforeText: "FIFO is easy to understand and program, but its performance is ",
+                boldText: "consistently optimal",
+                afterText: " and depends on the reference string.",
+                isTrue: false,
+                answer: "not consistently good",
+                accepted: ["not consistently good", "inconsistent", "not always good"],
+                explanation: "Slide 15: FIFO is simple but its performance is not consistently good and varies with the reference string."
+            },
+            {
+                id: 97,
+                module: "Cache Memory",
+                slide: "Slide 19",
+                beforeText: "The Optimal algorithm guarantees the lowest page fault rate but requires ",
+                boldText: "past access history",
+                afterText: " of the reference string, making it hard to implement.",
+                isTrue: false,
+                answer: "future knowledge",
+                accepted: ["future knowledge", "knowledge of the future", "future reference knowledge"],
+                explanation: "Slide 19: Optimal needs future knowledge of the reference string; LRU instead approximates it using past history."
+            },
+            {
+                id: 98,
+                module: "Cache Memory",
+                slide: "Slide 21",
+                beforeText: "In LRU, a referenced page is placed at the ",
+                boldText: "head",
+                afterText: " of the queue to indicate it has been recently accessed.",
+                isTrue: false,
+                answer: "tail",
+                accepted: ["tail", "end"],
+                explanation: "Slide 21: LRU moves a referenced page to the tail of the queue, so the least recently used page drifts to the head."
+            },
+            {
+                id: 99,
+                module: "Cache Memory",
+                slide: "Slide 23",
+                beforeText: "LFU replaces the page with the ",
+                boldText: "largest",
+                afterText: " reference count, using FIFO to break ties.",
+                isTrue: false,
+                answer: "smallest",
+                accepted: ["smallest", "lowest", "least"],
+                explanation: "Slide 23: LFU evicts the page with the smallest reference count; MFU evicts the largest."
+            },
+            {
+                id: 100,
+                module: "Cache Memory",
+                slide: "Slide 11",
+                beforeText: "In cache analysis, cache size is represented by the ",
+                boldText: "number of bytes",
+                afterText: " it is capable of holding (page frames).",
+                isTrue: false,
+                answer: "number of pages",
+                accepted: ["number of pages", "pages", "page count"],
+                explanation: "Slide 11: For a given page size, cache size is expressed as the number of pages (page frames) it can hold."
             }
         ];
 
