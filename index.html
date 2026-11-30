@@ -64,7 +64,7 @@
                             <span class="hidden sm:inline">IT51 Computer Architecture &mdash; All-in-One Study Hub</span>
                         </h1>
                         <p class="hidden sm:block text-xs text-slate-500 font-medium">
-                            Modified T/F (100 Items) &bull; Cache Problem Solving &bull; Cache &amp; Memory Basics
+                            Modified T/F (100 Items) &bull; Cache Problem Solving &bull; Cache &amp; Memory Basics &bull; Final Test Exam
                         </p>
                     </div>
                 </div>
@@ -80,7 +80,7 @@
             </div>
 
             <!-- Primary Mode Tabs -->
-            <nav class="grid grid-cols-3 gap-2 -mb-px md:flex md:space-x-6 overflow-x-auto no-scrollbar" aria-label="Primary Tabs">
+            <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 -mb-px md:flex md:space-x-6 overflow-x-auto no-scrollbar" aria-label="Primary Tabs">
                 <button type="button" id="main-tab-exam" onclick="switchPrimaryMode('exam')"
                     class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2">
                     <svg class="hidden md:block w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,6 +104,14 @@
                     </svg>
                     <span class="md:hidden leading-tight">Part 3: Cache Basics</span>
                     <span class="hidden md:inline">Part 3: Cache &amp; Memory Basics</span>
+                </button>
+                <button type="button" id="main-tab-final" onclick="switchPrimaryMode('final')"
+                    class="min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2">
+                    <svg class="hidden md:block w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                    <span class="md:hidden leading-tight">Final Test Exam</span>
+                    <span class="hidden md:inline">Final Test Exam</span>
                 </button>
             </nav>
         </div>
@@ -1127,6 +1135,178 @@
 
     </main>
 
+    <!-- ========================================================================= -->
+    <!-- FINAL TEST EXAM (50 MODIFIED T/F + ALL 6 REPLACEMENT ALGORITHMS)          -->
+    <!-- ========================================================================= -->
+    <main id="section-final" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Start / Rules Screen -->
+        <div id="final-start-card" class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 sm:px-8 py-7 sm:py-9">
+                <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-slate-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Final Test Exam
+                </span>
+                <h2 class="text-xl sm:text-3xl font-extrabold mt-2">IT51 Computer Architecture</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
+                    50 modified true/false items covering all four modules, plus six page/block-replacement problems &mdash; one for every algorithm.
+                </p>
+            </div>
+            <div class="p-5 sm:p-8 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="border border-slate-200 rounded-lg p-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Part I</span>
+                        <p class="text-sm font-bold text-slate-900 mt-1">50 Modified True or False</p>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Items 1&ndash;50, drawn from all modules. Type <span class="font-mono font-bold">TRUE</span> or the exact replacement phrase. No feedback while answering.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg p-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Part II</span>
+                        <p class="text-sm font-bold text-slate-900 mt-1">6 Replacement Problems</p>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">FIFO, Optimal, LRU, LFU, MFU, and Random. Same reference string, same randomly chosen frame count &mdash; one interactive table each.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg p-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Timer</span>
+                        <p class="text-sm font-bold text-slate-900 mt-1">2 Hours</p>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">The countdown starts the moment you click Start. When it reaches 0:00:00, the exam submits automatically.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg p-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Grading</span>
+                        <p class="text-sm font-bold text-slate-900 mt-1">Only After Submission</p>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong>Submit Final Exam</strong> reveals your score, every wrong item with the corrected statement, and the answer key for all six tables.</p>
+                    </div>
+                </div>
+                <div class="bg-amber-50 border border-amber-300 rounded-lg p-4 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                    Nothing tells you whether an answer is correct before you submit &mdash; not after typing, and not after pressing Next. Check your work carefully; you can jump between items with the number palette.
+                </div>
+                <button type="button" onclick="startFinalExam()"
+                    class="w-full sm:w-auto px-6 py-3 rounded-lg bg-slate-900 text-white font-bold text-sm sm:text-base hover:bg-slate-800 inline-flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Start Final Exam
+                </button>
+            </div>
+        </div>
+
+        <!-- Active Exam -->
+        <div id="final-exam-area" class="hidden space-y-6">
+
+            <!-- Sticky Status Bar -->
+            <div class="sticky top-0 z-30 bg-white/95 backdrop-blur border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="final-timer" class="font-mono text-lg font-extrabold text-slate-900">2:00:00</span>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500">Answered: <span id="final-answered-count" class="font-mono text-slate-900">0 / 50</span></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="hidden lg:inline text-[11px] font-semibold text-slate-500">No feedback until you submit</span>
+                    <button type="button" onclick="submitFinalExam(false)"
+                        class="px-4 py-2 rounded-lg bg-rose-700 text-white text-xs sm:text-sm font-bold hover:bg-rose-800">
+                        Submit Final Exam
+                    </button>
+                </div>
+            </div>
+
+            <!-- PART I: 50 MODIFIED T/F -->
+            <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Part I</span>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Modified True or False &mdash; 50 Items</h3>
+                        </div>
+                        <span class="font-mono text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-md">No feedback until submission</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden mt-3">
+                        <div id="final-progress-bar" class="bg-slate-900 h-1.5 rounded-full transition-all duration-200" style="width: 2%"></div>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- Question Palette -->
+                    <div>
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Jump to an item</span>
+                        <div id="final-palette" class="grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+                    </div>
+
+                    <!-- Current Item -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span id="final-question-counter" class="text-xs font-bold uppercase tracking-wider text-slate-800">Item 1 of 50</span>
+                                <span id="final-module-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">Instruction Set</span>
+                            </div>
+                            <span id="final-slide-tag" class="font-mono text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md">Slide 2</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6">
+                        <p id="final-question-text" class="text-base sm:text-xl font-medium text-slate-900 leading-relaxed"></p>
+                    </div>
+
+                    <div>
+                        <label for="final-answer-input" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">
+                            Your Answer (type <span class="font-mono font-bold text-slate-900">TRUE</span>, or replace the highlighted phrase)
+                        </label>
+                        <input type="text" id="final-answer-input" autocomplete="off" spellcheck="false" oninput="onFinalAnswerInput(this.value)"
+                            placeholder="Type TRUE or the exact replacement word/phrase..."
+                            class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-slate-900 font-semibold text-base placeholder:text-slate-400 placeholder:font-normal outline-none">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                        <button type="button" id="final-prev" onclick="finalPrevQuestion()"
+                            class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed">
+                            &larr; Previous
+                        </button>
+                        <button type="button" id="final-next" onclick="finalNextQuestion()"
+                            class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold">
+                            Next &rarr;
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PART II: ALL SIX REPLACEMENT ALGORITHMS -->
+            <section id="final-part-two" class="space-y-5">
+                <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Part II</span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Page / Block Replacement &mdash; All 6 Algorithms</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">One problem per algorithm. Every table uses the same reference string and the same number of frames.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Reference String</span>
+                            <p id="final-ref-chips" class="font-mono text-sm font-bold text-slate-900 mt-1 break-words"></p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Page Frames (same for all)</span>
+                            <p id="final-frame-count" class="font-mono text-sm font-bold text-slate-900 mt-1"></p>
+                        </div>
+                    </div>
+                    <p class="text-[11px] font-medium text-slate-500 leading-relaxed">
+                        Click each column's status cell to set <strong class="text-slate-700">Fault (*)</strong> or <strong class="text-slate-700">Hit (&#10003;)</strong>, and type the resident page numbers in the frame slots.
+                        <strong class="text-slate-700">Frame 1 holds the newest page</strong> (for LRU, the most recently used). Every cell is graded when you submit.
+                    </p>
+                </div>
+
+                <div id="final-rep-grids" class="space-y-5"></div>
+            </section>
+
+        </div>
+
+        <!-- Results (rendered after submission) -->
+        <div id="final-results" class="hidden space-y-6"></div>
+
+    </main>
+
     <!-- Footer -->
     <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-8">
         IT51 Computer Architecture &bull; Complete Review &amp; Problem-Solving Hub
@@ -1140,7 +1320,7 @@
             const tabActive = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-slate-900 font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2";
             const tabIdle = "min-w-0 justify-center md:justify-start whitespace-normal md:whitespace-nowrap text-center md:text-left pb-3 px-1 border-b-2 border-transparent font-semibold text-xs sm:text-sm text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
 
-            ['exam', 'solver', 'cache'].forEach(m => {
+            ['exam', 'solver', 'cache', 'final'].forEach(m => {
                 const tab = document.getElementById('main-tab-' + m);
                 const section = document.getElementById('section-' + m);
                 if (m === mode) {
@@ -4213,6 +4393,503 @@
             if (cacheTrace.steps.length === 0) return;
             cacheTrace.index = cacheTrace.steps.length - 1;
             renderCacheTrace();
+        }
+
+        // =========================================================================
+        // FINAL TEST EXAM (50 MODIFIED T/F + ALL 6 REPLACEMENT ALGORITHMS)
+        // =========================================================================
+        const FINAL_TIME_LIMIT = 7200;
+        const FINAL_ALGOS = ['FIFO', 'OPT', 'LRU', 'LFU', 'MFU', 'RANDOM'];
+        const FINAL_ALGO_INFO = {
+            FIFO: { name: 'First-In First-Out', rule: 'Evict the page that has been in the cache the longest.' },
+            OPT: { name: 'Optimal', rule: 'Evict the page whose next use is farthest away (or never comes).' },
+            LRU: { name: 'Least Recently Used', rule: 'Evict the page that has gone unused the longest.' },
+            LFU: { name: 'Least Frequently Used', rule: 'Evict the page with the lowest reference count; the older page breaks a tie.' },
+            MFU: { name: 'Most Frequently Used', rule: 'Evict the page with the highest reference count; the older page breaks a tie.' },
+            RANDOM: { name: 'Random', rule: 'Evict a page chosen at random; the fixed random sequence lets the table be graded.' }
+        };
+        let finalExam = null;
+
+        function formatFinalTime(totalSeconds) {
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function updateFinalTimerDisplay() {
+            const el = document.getElementById('final-timer');
+            if (!el || !finalExam) return;
+            el.textContent = formatFinalTime(finalExam.remaining);
+            if (finalExam.remaining <= 300) {
+                el.className = 'font-mono text-lg font-extrabold text-rose-600';
+            } else if (finalExam.remaining <= 900) {
+                el.className = 'font-mono text-lg font-extrabold text-amber-600';
+            } else {
+                el.className = 'font-mono text-lg font-extrabold text-slate-900';
+            }
+        }
+
+        function startFinalTimer() {
+            clearInterval(finalExam.timerId);
+            updateFinalTimerDisplay();
+            finalExam.timerId = setInterval(function () {
+                if (!finalExam || finalExam.submitted) return;
+                finalExam.remaining--;
+                if (finalExam.remaining <= 0) {
+                    finalExam.remaining = 0;
+                    updateFinalTimerDisplay();
+                    clearInterval(finalExam.timerId);
+                    submitFinalExam(true);
+                    return;
+                }
+                updateFinalTimerDisplay();
+            }, 1000);
+        }
+
+        function startFinalExam() {
+            if (finalExam && finalExam.active && !finalExam.submitted) return;
+
+            const modulePlan = [
+                ['Instruction Set', 13],
+                ['CPU Pipelining', 13],
+                ['Memory', 12],
+                ['Cache Memory', 12]
+            ];
+            let picked = [];
+            modulePlan.forEach(function (entry) {
+                const pool = shuffleArray(masterQuestionBank.filter(function (q) { return q.module === entry[0]; }));
+                picked = picked.concat(pool.slice(0, entry[1]));
+            });
+            picked = shuffleArray(picked);
+
+            const frameCount = 3 + Math.floor(Math.random() * 3);
+            const pages = [0, 1, 2, 3, 4, 5, 6, 7];
+            let refString = [];
+            let tries = 0;
+            do {
+                refString = [];
+                const length = 12 + Math.floor(Math.random() * 3);
+                for (let i = 0; i < length; i++) {
+                    refString.push(pages[Math.floor(Math.random() * pages.length)]);
+                }
+                tries++;
+            } while (new Set(refString).size < 4 && tries < 30);
+
+            finalExam = {
+                active: true,
+                submitted: false,
+                remaining: FINAL_TIME_LIMIT,
+                timerId: null,
+                questions: picked,
+                answers: picked.map(function () { return ''; }),
+                current: 0,
+                refString: refString,
+                frameCount: frameCount,
+                gridFaults: {},
+                steps: {}
+            };
+
+            document.getElementById('final-start-card').classList.add('hidden');
+            document.getElementById('final-results').classList.add('hidden');
+            document.getElementById('final-exam-area').classList.remove('hidden');
+
+            renderFinalPalette();
+            renderFinalQuestion();
+            buildFinalReplacementGrids();
+            startFinalTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderFinalPalette() {
+            const palette = document.getElementById('final-palette');
+            if (!palette || !finalExam) return;
+            let html = '';
+            for (let i = 0; i < finalExam.questions.length; i++) {
+                const answered = finalExam.answers[i].trim() !== '';
+                const current = i === finalExam.current;
+                let cls = 'h-8 rounded border text-xs font-bold ';
+                if (current) {
+                    cls += 'bg-slate-900 text-white border-slate-900 ring-2 ring-slate-900/20 ';
+                } else if (answered) {
+                    cls += 'bg-slate-200 text-slate-900 border-slate-400 hover:bg-slate-300 ';
+                } else {
+                    cls += 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50 ';
+                }
+                html += '<button type="button" onclick="jumpFinalQuestion(' + i + ')" class="' + cls + '">' + (i + 1) + '</button>';
+            }
+            palette.innerHTML = html;
+            const answeredCount = finalExam.answers.filter(function (a) { return a.trim() !== ''; }).length;
+            document.getElementById('final-answered-count').textContent = answeredCount + ' / ' + finalExam.questions.length;
+        }
+
+        function renderFinalQuestion() {
+            if (!finalExam) return;
+            const q = finalExam.questions[finalExam.current];
+            document.getElementById('final-question-counter').textContent = 'Item ' + (finalExam.current + 1) + ' of ' + finalExam.questions.length;
+            document.getElementById('final-module-badge').textContent = q.module;
+            document.getElementById('final-slide-tag').textContent = q.slide;
+            document.getElementById('final-question-text').innerHTML =
+                escapeHtml(q.beforeText) +
+                '<span class="bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded border border-amber-300">' + escapeHtml(q.boldText) + '</span>' +
+                escapeHtml(q.afterText);
+            document.getElementById('final-answer-input').value = finalExam.answers[finalExam.current];
+            document.getElementById('final-prev').disabled = finalExam.current === 0;
+            document.getElementById('final-next').textContent =
+                finalExam.current === finalExam.questions.length - 1 ? 'Go to Part II →' : 'Next →';
+            document.getElementById('final-progress-bar').style.width =
+                (((finalExam.current + 1) / finalExam.questions.length) * 100) + '%';
+        }
+
+        function onFinalAnswerInput(value) {
+            if (!finalExam || finalExam.submitted) return;
+            finalExam.answers[finalExam.current] = value;
+            renderFinalPalette();
+        }
+
+        function jumpFinalQuestion(index) {
+            if (!finalExam || finalExam.submitted) return;
+            finalExam.current = index;
+            renderFinalQuestion();
+            renderFinalPalette();
+        }
+
+        function finalPrevQuestion() {
+            if (!finalExam || finalExam.current === 0) return;
+            jumpFinalQuestion(finalExam.current - 1);
+        }
+
+        function finalNextQuestion() {
+            if (!finalExam) return;
+            if (finalExam.current < finalExam.questions.length - 1) {
+                jumpFinalQuestion(finalExam.current + 1);
+            } else {
+                document.getElementById('final-part-two').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function finalAlgoCardHTML(algo) {
+            const info = FINAL_ALGO_INFO[algo];
+            return `<div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                    <div>
+                        <h4 class="text-sm sm:text-base font-bold text-slate-900">${algo} &mdash; ${info.name}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">${info.rule}</p>
+                        ${algo === 'RANDOM' ? '<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded p-2 mt-2">The random frame chosen for each fault is given in the table, so you can work out the statuses and resident pages.</p>' : ''}
+                    </div>
+                    <span class="text-xs font-mono font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-1 rounded-md whitespace-nowrap self-start">${finalExam.frameCount} frames</span>
+                </div>
+                <p class="flex items-center gap-1 text-[11px] font-medium text-slate-500 lg:hidden">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-4 5 4 5m8-10l4 5-4 5"></path>
+                    </svg>
+                    Swipe the table sideways to see every reference column.
+                </p>
+                <div class="overflow-x-auto scroll-x border border-slate-200 rounded-lg">
+                    <table id="final-table-${algo}" class="w-full border-collapse text-center font-mono text-sm"></table>
+                </div>
+            </div>`;
+        }
+
+        function buildFinalAlgoTable(algo) {
+            const table = document.getElementById('final-table-' + algo);
+            let html = '<thead><tr class="bg-slate-900 text-white">';
+            html += '<th class="sticky left-0 z-20 bg-slate-900 py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider border-r border-slate-700 min-w-[125px]">Reference</th>';
+            finalExam.refString.forEach(function (page) {
+                html += '<th class="py-2.5 px-2 font-bold text-base border-r border-slate-700 last:border-r-0 min-w-[54px]">' + page + '</th>';
+            });
+            html += '</tr><tr class="bg-slate-100 border-b border-slate-200">';
+            html += '<th class="sticky left-0 z-20 bg-slate-100 py-2 px-3 text-left text-xs font-bold text-slate-700 border-r border-slate-200">Status (Click)</th>';
+            finalExam.refString.forEach(function (_, col) {
+                html += '<td id="final-status-cell-' + algo + '-' + col + '" class="p-1.5 border-r border-slate-200 last:border-r-0">' +
+                    '<button type="button" id="final-fault-btn-' + algo + '-' + col + '" onclick="toggleFinalFault(\'' + algo + '\',' + col + ')" title="Click to set Fault (*) or Hit (✓)" ' +
+                    'class="w-full py-1 px-1.5 rounded text-xs font-bold bg-white text-slate-500 border border-slate-300 hover:bg-slate-50">? Set</button></td>';
+            });
+            html += '</tr>';
+            if (algo === 'RANDOM') {
+                html += '<tr class="bg-white border-b border-slate-200">';
+                html += '<th class="sticky left-0 z-20 bg-white py-2 px-3 text-left text-xs font-bold text-slate-500 border-r border-slate-200">Random pick (given)</th>';
+                finalExam.steps.RANDOM.forEach(function (step) {
+                    html += '<td class="py-2 px-1 border-r border-slate-200 last:border-r-0 text-xs font-semibold text-slate-600">' +
+                        (step.isFault && step.evicted !== null ? 'Frame ' + (step.targetSlot + 1) : '—') + '</td>';
+                });
+                html += '</tr>';
+            }
+            html += '</thead><tbody>';
+            for (let r = 0; r < finalExam.frameCount; r++) {
+                html += '<tr class="border-b border-slate-200 last:border-b-0 bg-white">';
+                html += '<td class="sticky left-0 z-10 py-2.5 px-3 text-left text-xs font-bold text-slate-600 bg-slate-50 border-r border-slate-200">Frame ' + (r + 1) + '</td>';
+                finalExam.refString.forEach(function (_, col) {
+                    html += '<td id="final-cell-' + algo + '-' + r + '-' + col + '" class="p-1.5 border-r border-slate-200 last:border-r-0">' +
+                        '<input type="text" inputmode="numeric" maxlength="3" id="final-input-' + algo + '-' + r + '-' + col + '" placeholder="—" ' +
+                        'class="w-11 h-9 text-center rounded border border-slate-300 font-mono text-sm font-bold text-slate-900 focus:border-slate-900 outline-none"></td>';
+                });
+                html += '</tr>';
+            }
+            table.innerHTML = html + '</tbody>';
+        }
+
+        function toggleFinalFault(algo, col) {
+            if (!finalExam || finalExam.submitted) return;
+            const state = finalExam.gridFaults[algo][col];
+            finalExam.gridFaults[algo][col] = state === null ? true : (state === true ? false : true);
+            styleFinalFaultButton(algo, col);
+        }
+
+        function styleFinalFaultButton(algo, col) {
+            const btn = document.getElementById('final-fault-btn-' + algo + '-' + col);
+            if (!btn) return;
+            const state = finalExam.gridFaults[algo][col];
+            if (state === true) {
+                btn.className = 'w-full py-1 px-1.5 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200';
+                btn.textContent = '* Fault';
+            } else if (state === false) {
+                btn.className = 'w-full py-1 px-1.5 rounded text-xs font-bold bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50';
+                btn.textContent = '✓ Hit';
+            } else {
+                btn.className = 'w-full py-1 px-1.5 rounded text-xs font-bold bg-white text-slate-500 border border-slate-300 hover:bg-slate-50';
+                btn.textContent = '? Set';
+            }
+        }
+
+        function buildFinalReplacementGrids() {
+            document.getElementById('final-ref-chips').textContent = finalExam.refString.join(', ');
+            document.getElementById('final-frame-count').textContent = finalExam.frameCount + ' frames';
+            const container = document.getElementById('final-rep-grids');
+            container.innerHTML = '';
+            FINAL_ALGOS.forEach(function (algo) {
+                finalExam.steps[algo] = simulateReplacement(finalExam.refString, finalExam.frameCount, algo);
+                finalExam.gridFaults[algo] = finalExam.steps[algo].map(function () { return null; });
+                container.insertAdjacentHTML('beforeend', finalAlgoCardHTML(algo));
+                buildFinalAlgoTable(algo);
+            });
+        }
+
+        function gradeFinalItem(q, raw) {
+            if (raw === '') return false;
+            const norm = normalizeExamText(raw);
+            if (q.isTrue) return norm === 'true' || norm === 't';
+            if (norm === 'true' || norm === 't') return false;
+            const pool = [q.answer].concat(q.accepted).map(normalizeExamText);
+            return pool.indexOf(norm) !== -1;
+        }
+
+        function finalStepOrder(step, algo) {
+            const key = algo === 'LRU' ? 'lastUsed' : 'loadedAt';
+            return step.slots.filter(Boolean).sort(function (a, b) { return b[key] - a[key]; });
+        }
+
+        function finalStatementHTML(q) {
+            return escapeHtml(q.beforeText) +
+                '<strong class="font-bold text-amber-800">' + escapeHtml(q.boldText) + '</strong>' +
+                escapeHtml(q.afterText);
+        }
+
+        function finalCorrectedStatementHTML(q) {
+            if (q.isTrue) {
+                return escapeHtml(q.beforeText) +
+                    '<strong class="font-bold text-emerald-800">' + escapeHtml(q.boldText) + '</strong>' +
+                    escapeHtml(q.afterText);
+            }
+            return escapeHtml(q.beforeText) +
+                '<strong class="font-bold text-emerald-800">' + escapeHtml(q.answer) + '</strong>' +
+                escapeHtml(q.afterText);
+        }
+
+        function finalSolutionTableHTML(algo) {
+            const steps = finalExam.steps[algo];
+            const orders = steps.map(function (step) { return finalStepOrder(step, algo); });
+            let html = '<div class="overflow-x-auto border border-slate-200 rounded-lg"><table class="w-full border-collapse text-center font-mono text-xs">';
+            html += '<thead><tr class="bg-slate-100 text-slate-700">';
+            html += '<th class="sticky left-0 z-10 bg-slate-100 py-2 px-3 text-left font-bold border-r border-slate-200 min-w-[110px]">Answer Key</th>';
+            steps.forEach(function (step) {
+                html += '<th class="py-2 px-2 font-bold border-r border-slate-200 last:border-r-0">' + step.page + '</th>';
+            });
+            html += '</tr><tr class="bg-white"><th class="sticky left-0 z-10 bg-white py-1.5 px-3 text-left font-bold text-slate-600 border-r border-slate-200">Status</th>';
+            steps.forEach(function (step) {
+                html += '<td class="py-1.5 px-1 border-r border-slate-200 last:border-r-0">' +
+                    '<span class="' + (step.isFault ? 'text-amber-700' : 'text-emerald-700') + ' font-bold">' +
+                    (step.isFault ? '* Fault' : '✓ Hit') + '</span></td>';
+            });
+            html += '</tr><tr class="bg-white"><th class="sticky left-0 z-10 bg-white py-1.5 px-3 text-left font-bold text-slate-600 border-r border-slate-200">Evicted</th>';
+            steps.forEach(function (step) {
+                html += '<td class="py-1.5 px-1 border-r border-slate-200 last:border-r-0 text-slate-600">' +
+                    (step.evicted === null ? '—' : step.evicted) + '</td>';
+            });
+            html += '</tr></thead><tbody>';
+            for (let r = 0; r < finalExam.frameCount; r++) {
+                html += '<tr class="border-t border-slate-200">';
+                html += '<td class="sticky left-0 z-10 bg-slate-50 py-1.5 px-3 text-left font-bold text-slate-600 border-r border-slate-200">Frame ' + (r + 1) + '</td>';
+                steps.forEach(function (_, col) {
+                    const order = orders[col];
+                    html += '<td class="py-1.5 px-1 border-r border-slate-200 last:border-r-0 font-bold text-slate-900">' +
+                        (order[r] ? order[r].page : '') + '</td>';
+                });
+                html += '</tr>';
+            }
+            html += '</tbody></table></div>';
+            return html;
+        }
+
+        function submitFinalExam(autoSubmitted) {
+            if (!finalExam || !finalExam.active || finalExam.submitted) return;
+            if (!autoSubmitted && !confirm('Submit your final exam? You cannot change your answers after this.')) return;
+
+            finalExam.answers[finalExam.current] = document.getElementById('final-answer-input').value;
+            finalExam.submitted = true;
+            clearInterval(finalExam.timerId);
+
+            const part1 = finalExam.questions.map(function (q, i) {
+                const raw = finalExam.answers[i].trim();
+                return { q: q, raw: raw, correct: gradeFinalItem(q, raw) };
+            });
+            const part1Correct = part1.filter(function (r) { return r.correct; }).length;
+            const unanswered = part1.filter(function (r) { return r.raw === ''; }).length;
+
+            const part2 = FINAL_ALGOS.map(function (algo) {
+                const steps = finalExam.steps[algo];
+                let checks = 0;
+                let correct = 0;
+                steps.forEach(function (step, col) {
+                    checks++;
+                    if (finalExam.gridFaults[algo][col] === step.isFault) correct++;
+                    const order = finalStepOrder(step, algo);
+                    for (let r = 0; r < finalExam.frameCount; r++) {
+                        checks++;
+                        const inp = document.getElementById('final-input-' + algo + '-' + r + '-' + col);
+                        const raw = inp.value.trim();
+                        const parsed = raw === '' ? null : (Number.isInteger(Number(raw)) ? Number(raw) : NaN);
+                        const expected = order[r] ? order[r].page : null;
+                        if (expected === null ? raw === '' : parsed === expected) correct++;
+                    }
+                });
+                return {
+                    algo: algo,
+                    checks: checks,
+                    correct: correct,
+                    accuracy: Math.round((correct / checks) * 100),
+                    perfect: correct === checks,
+                    faults: steps.filter(function (s) { return s.isFault; }).length,
+                    hits: steps.filter(function (s) { return !s.isFault; }).length
+                };
+            });
+
+            document.getElementById('final-exam-area').classList.add('hidden');
+            const results = document.getElementById('final-results');
+            results.innerHTML = finalResultsHTML(part1, part1Correct, unanswered, part2, autoSubmitted);
+            results.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function finalResultsHTML(part1, part1Correct, unanswered, part2, autoSubmitted) {
+            const wrong = part1.filter(function (r) { return !r.correct; });
+            const total = part1.length;
+            const pct = Math.round((part1Correct / total) * 100);
+            const part2Checks = part2.reduce(function (sum, r) { return sum + r.checks; }, 0);
+            const part2Correct = part2.reduce(function (sum, r) { return sum + r.correct; }, 0);
+            const part2Pct = Math.round((part2Correct / part2Checks) * 100);
+            const perfectCount = part2.filter(function (r) { return r.perfect; }).length;
+            const timeUsed = FINAL_TIME_LIMIT - finalExam.remaining;
+
+            let html = `<div class="bg-slate-900 text-white rounded-xl p-6 sm:p-8">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-slate-300">Final Test Exam &mdash; Results</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Part I: ${part1Correct} / ${total} <span class="text-base font-bold text-slate-300">(${pct}%)</span></h2>
+                <p class="text-sm text-slate-300 mt-1.5">Part II: ${perfectCount} of ${FINAL_ALGOS.length} algorithms perfect &bull; ${part2Pct}% of replacement cells correct</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+                    <div class="bg-white/10 border border-white/15 rounded-lg p-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block">Correct Items</span>
+                        <p class="font-mono text-xl font-extrabold mt-0.5">${part1Correct}</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-lg p-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block">Wrong Items</span>
+                        <p class="font-mono text-xl font-extrabold mt-0.5">${wrong.length}</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-lg p-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block">Unanswered</span>
+                        <p class="font-mono text-xl font-extrabold mt-0.5">${unanswered}</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-lg p-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block">Time Used</span>
+                        <p class="font-mono text-xl font-extrabold mt-0.5">${formatFinalTime(timeUsed)}</p>
+                    </div>
+                </div>
+                ${autoSubmitted ? '<p class="mt-4 text-xs font-bold text-amber-300">Time expired &mdash; the exam was submitted automatically.</p>' : ''}
+                <div class="mt-5 flex flex-wrap gap-2">
+                    <button type="button" onclick="resetFinalExam()" class="px-4 py-2.5 rounded-lg bg-white text-slate-900 text-xs sm:text-sm font-bold hover:bg-slate-100">Retake Final Exam</button>
+                    <button type="button" onclick="switchPrimaryMode('exam')" class="px-4 py-2.5 rounded-lg border border-white/30 text-white text-xs sm:text-sm font-semibold hover:bg-white/10">Back to Part 1 Practice</button>
+                </div>
+            </div>`;
+
+            html += `<section class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Part I &mdash; Wrong Answers &amp; Corrections</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">${wrong.length === 0 ? 'Every item was answered correctly.' : wrong.length + ' item(s) to review, each shown with the corrected statement.'}</p>
+                    </div>
+                    <span class="font-mono text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">${part1Correct} / ${total} correct</span>
+                </div>`;
+
+            if (wrong.length === 0) {
+                html += `<div class="bg-emerald-50 border border-emerald-300 rounded-lg p-4 text-sm font-semibold text-emerald-900">Perfect Part I score &mdash; all ${total} modified true/false items are correct.</div>`;
+            } else {
+                wrong.forEach(function (r) {
+                    const q = r.q;
+                    const number = part1.indexOf(r) + 1;
+                    html += `<div class="border border-rose-200 rounded-lg p-4 bg-white space-y-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-xs font-bold text-slate-500">#${number}</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white">${escapeHtml(q.module)}</span>
+                            <span class="font-mono text-xs font-semibold text-slate-500">${escapeHtml(q.slide)}</span>
+                        </div>
+                        <p class="text-sm text-slate-900 leading-relaxed">${finalStatementHTML(q)}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <p class="bg-rose-50 border border-rose-200 rounded p-2"><span class="font-bold text-rose-800">Your answer:</span> <span class="font-mono">${r.raw === '' ? '(blank)' : escapeHtml(r.raw)}</span></p>
+                            <p class="bg-emerald-50 border border-emerald-200 rounded p-2"><span class="font-bold text-emerald-800">Correct answer:</span> <span class="font-mono font-bold">${escapeHtml(q.answer)}</span></p>
+                        </div>
+                        <p class="text-xs bg-slate-50 border border-slate-200 rounded p-2.5 text-slate-900 leading-relaxed">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">Corrected statement</span>
+                            ${finalCorrectedStatementHTML(q)}
+                            ${q.isTrue ? ' <span class="font-semibold text-slate-600">(this statement is already true)</span>' : ''}
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(q.explanation)}</p>
+                    </div>`;
+                });
+            }
+            html += `</section>`;
+
+            html += `<section class="space-y-4">
+                <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Part II &mdash; Replacement Results</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Reference string: <span class="font-mono font-semibold text-slate-700">${finalExam.refString.join(', ')}</span> &bull; <span class="font-mono font-semibold text-slate-700">${finalExam.frameCount} frames</span></p>
+                    <p class="text-xs text-slate-500 mt-1">Each algorithm is graded on its status row and every frame cell. The answer key below shows the expected Fault/Hit sequence and resident pages.</p>
+                </div>`;
+
+            part2.forEach(function (r) {
+                const info = FINAL_ALGO_INFO[r.algo];
+                html += `<div class="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">${r.algo} &mdash; ${info.name}</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Page faults: ${r.faults} &bull; Hits: ${r.hits} &bull; Cells: ${r.correct} / ${r.checks}</p>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded ${r.perfect ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">${r.perfect ? 'Perfect' : r.accuracy + '% cells correct'}</span>
+                    </div>
+                    ${finalSolutionTableHTML(r.algo)}
+                </div>`;
+            });
+            html += `</section>`;
+
+            return html;
+        }
+
+        function resetFinalExam() {
+            if (finalExam && finalExam.timerId) clearInterval(finalExam.timerId);
+            finalExam = null;
+            document.getElementById('final-results').classList.add('hidden');
+            document.getElementById('final-results').innerHTML = '';
+            document.getElementById('final-exam-area').classList.add('hidden');
+            document.getElementById('final-start-card').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function escapeHtml(unsafe) {
